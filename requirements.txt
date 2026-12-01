@@ -1,0 +1,20 @@
+# Runtime dependencies, pinned to the versions this build was verified against.
+#
+# On linux-x86_64 the default PyPI `torch` wheel is the CUDA build and pulls its
+# own nvidia-* runtime libraries, so the container needs only an NVIDIA driver on
+# the host plus the NVIDIA container toolkit -- no CUDA install inside the image.
+#
+# For a CPU-only machine (laptop, CI) install instead with:
+#   pip install -r requirements.txt \
+#       --index-url https://download.pytorch.org/whl/cpu \
+#       --extra-index-url https://pypi.org/simple
+
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.24.1
+gradio==6.32.0
+opencv-python-headless==5.1.0.95
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.5.5
+pillow==13.0.0

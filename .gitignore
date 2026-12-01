@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Model / HF cache
+.cache/
+hf_cache/
+
+# Runtime artifacts
+outputs/*
+!outputs/.gitkeep
+samples/*
+!samples/.gitkeep
+*.mp4
+*.avi
+*.csv
+*.zip
+
+# Secrets — never commit credentials to this (public) repo
+.env
+*.pem
+credentials*
+secrets*
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

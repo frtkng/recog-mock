@@ -1,0 +1,30 @@
+services:
+  recog-mock:
+    build:
+      context: .
+      args:
+        PREFETCH_MODEL: "true"
+    image: recog-mock:0.1.0
+    # Bind to localhost only. Reach it over an SSH tunnel:
+    #   ssh -i key.pem -L 7860:localhost:7860 ubuntu@<ec2-host>
+    ports:
+      - "127.0.0.1:7860:7860"
+    volumes:
+      # Exports survive container replacement.
+      - ./outputs:/app/outputs
+      # Optional: reuse a warm model cache instead of the baked-in one.
+      # - ./hf_cache:/opt/hf-cache
+    environment:
+      GRADIO_ANALYTICS_ENABLED: "False"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      # Forbid all outbound Hub traffic once the cache is warm.
+      HF_HUB_OFFLINE: "1"
+    shm_size: "2gb"
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
