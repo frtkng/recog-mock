@@ -18,10 +18,10 @@
 | 2 | person の認識、BBox・Confidence 表示 | 画像・動画に BBox と信頼度を描画。実映像=青、生成映像=橙 |
 | 3 | Confidence 閾値の変更 | スライダー。**再推論なし**で即時反映（§4 参照） |
 | 4 | 実映像と生成映像の並列比較 | 左右 2 面の比較ビューア＋比較 MP4。相手側の BBox を細線で重畳 |
-| 5 | 検知有無 / IoU / 中心座標差 / Confidence 差 | フレーム単位で算出し、系列全体を集計（§3） |
+| 5 | 検知有無 / IoU / 中心座標差 / Confidence 差 | フレーム単位で算出し、系列全体を集計（§3）。**Single Target Mode**（§3.4）と IoU マッチングの両方を算出 |
 | 6 | 時系列グラフ | IoU・中心座標差・Confidence の 3 段グラフ＋検知ステータスのタイムライン（Plotly） |
 | 7 | CSV・BBox 付き MP4 出力 | `frames.csv` / `summary.csv` / `detections.csv` / `manifest.json` / `comparison.mp4` |
-| 8 | GPU 推論・起動時ロード | サーバ起動時に 1 回だけロード（`main.py`）。`--device auto\|cuda\|cpu` |
+| 8 | GPU 推論・起動時ロード | サーバ起動時に 1 回だけロード（`main.py`）。`--device auto\|cuda\|cpu`。Docker（AWS 向け）は GPU 必須 |
 
 ---
 
@@ -40,6 +40,7 @@ app/
   detector.py    RT-DETRv2-L ラッパ（起動時ロード）      ← PyTorch / Transformers
   plots.py       Plotly 図                              ← Plotly
   report.py      CSV / JSON 出力・Markdown 整形
+  housekeeping.py 出力先の書込確認・保持期間・アップロード削除方針 ← 純粋
   pipeline.py    上記を束ねるオーケストレーション       ← UI 非依存
   ui.py          Gradio のみ（計算は一切しない）
 main.py          エントリポイント（モデルロード → 起動）
@@ -51,6 +52,9 @@ main.py          エントリポイント（モデルロード → 起動）
 
 ## 3. 評価指標の定義
 
+> **Ground Truth は使いません。** 本ツールが測るのは「同じ検出器の出力が、実映像と生成映像でどれだけ一致するか」です。
+> 実映像の検出結果も正解ではないため、「見落とし率」「誤検知率」とは**表現しません**。
+
 ### 3.1 フレームごとの判定
 
 各サンプル時刻について、実映像・生成映像それぞれの検出（閾値適用後）を分類します。
@@ -58,8 +62,8 @@ main.py          エントリポイント（モデルロード → 起動）
 | status | 意味 | 評価対象 |
 |---|---|---|
 | `both` | 両方が person を検出 | ✅ |
-| `real_only` | 実映像のみ検出（= 生成映像が**見落とし**） | ✅ |
-| `gen_only` | 生成映像のみ検出（= 生成映像の**誤検出**） | ✅ |
+| `real_only` | 実映像でのみ検出（生成映像では未検出） | ✅ |
+| `gen_only` | 生成映像でのみ検出（実映像では未検出） | ✅ |
 | `neither` | **両方とも未検出** | ❌ **除外** |
 | `out_of_range` | 対応するフレームが存在しない／デコード不能 | ❌ **除外** |
 
@@ -68,37 +72,66 @@ main.py          エントリポイント（モデルロード → 起動）
 `neither` は一致の根拠として数えません。ただし *黙って捨てる* のではなく、
 件数と除外理由を CSV・サマリ・グラフすべてに明示します。
 
-### 3.2 指標
+### 3.2 検知有無の指標
 
-すべての比率の**分母は「評価対象サンプル数」**（`neither` と `out_of_range` を除いた数）です。
+| 指標 | 定義 | 分母 |
+|---|---|---|
+| **`detection_retention_rate`** | `both` ÷ (`both` + `real_only`)。実映像で検知できた時刻のうち、生成映像でも検知できた割合 | 実映像で検知のあったサンプル |
+| `real_detection_rate` | (`both` + `real_only`) ÷ 有効サンプル。実映像の検知率 | 有効サンプル（`out_of_range` 以外。`neither` を含む） |
+| `gen_detection_rate` | (`both` + `gen_only`) ÷ 有効サンプル。生成映像の検知率 | 同上 |
+| `evaluable_rate` | 評価対象サンプル ÷ 全サンプル。評価対象率 | 全サンプル |
+| `detection_agreement_rate` | `both` ÷ 評価対象 | 評価対象（`neither`・`out_of_range` 除外） |
+| `real_only_rate` | `real_only` ÷ 評価対象（**見落とし率ではない**） | 同上 |
+| `gen_only_rate` | `gen_only` ÷ 評価対象（**誤検知率ではない**） | 同上 |
+| `count_agreement_rate` | 人数が一致したサンプルの割合 | 同上 |
+
+旧名 `miss_rate` / `false_detection_rate` は Ground Truth を前提とした誤解を招く名前のため、
+CSV・UI からは削除しました（Python API では `real_only_rate` / `gen_only_rate` の別名として残しています）。
+
+### 3.3 位置・信頼度の指標
 
 | 指標 | 定義 |
 |---|---|
-| `detection_agreement_rate` | `both` ÷ 評価対象 |
-| `miss_rate` | `real_only` ÷ 評価対象（生成映像の見落とし率） |
-| `false_detection_rate` | `gen_only` ÷ 評価対象（生成映像の誤検出率） |
-| `count_agreement_rate` | 人数が一致したサンプルの割合 |
-| `match_rate_within_both` | `both` のうち BBox が IoU 閾値以上で対応づいた割合 |
-| `iou_*` | マッチしたペアの IoU（mean / median / min / max / p05 / p95） |
+| `iou_*` / `single_iou_*` | IoU（mean / median / min / max / p05 / p95） |
 | `center_distance_*` | BBox 中心間のユークリッド距離（px） |
-| `center_distance_norm_*` | 上記をフレーム対角長で正規化（**解像度が異なる場合はこちらを見る**） |
+| `center_distance_norm_*` | 上記をフレーム対角長で割った値（**同一解像度での単位換算のみ**。解像度差を補正するものではない） |
 | `conf_diff_*` | **生成 − 実**の符号付き信頼度差 |
 | `conf_abs_diff_*` | その絶対値 |
 
 `center_dx` / `center_dy` / `conf_diff` の符号はすべて **生成 − 実** です。
 
-### 3.3 対応づけ（マッチング）
+### 3.4 Single Target Mode（既定 ON）
+
+対象人物が 1 名の評価シーンを想定したモードです。
+
+| target_case | 条件 | 扱い |
+|---|---|---|
+| `single` | 実・生成ともに検知が**ちょうど 1 件** | **IoU 閾値に関係なく** IoU・中心座標差・Confidence 差を算出。**IoU = 0 も集計対象** |
+| `ambiguous` | 両方検知したが、どちらかが **2 件以上** | 曖昧なケースとして区別し、Single Target の集計から除外（件数は表示） |
+| `n/a` | `both` 以外 | 対象外 |
+
+IoU マッチング（§3.5）では閾値未満のペアが集計から落ちるため、大きくずれた検知が平均 IoU を
+良く見せてしまいます。Single Target Mode はこれを防ぎます（`n_single_target_iou_zero` で IoU=0 の件数も出力）。
+UI のチェックボックスは**どちらを主表示にするか**だけを切り替え、両モードの値は常に算出・CSV 出力されます。
+
+### 3.5 IoU マッチング（複数人の場合）
 
 複数人が写る場合、実映像と生成映像の検出を **IoU 降順の貪欲法で 1 対 1 に対応づけ**ます。
 同点時は添字順で決めるため結果は完全に決定的です。
-重なりが 0 のペアは IoU 閾値を 0 にしても対応づきません
-（それは「最近傍中心でのマッチング」という別の問題だからです）。
+重なりが 0 のペアは IoU 閾値を 0 にしても対応づきません。
 
 「両方が人物を検出したが、BBox が IoU 閾値を満たさない」ケースは
 `detected_but_unmatched` として**独立に集計**します。
-検知有無は一致していて位置だけがずれている状態を、見落としと混同しないためです。
 
----
+### 3.6 解像度が異なる映像ペア（幾何指標の評価禁止）
+
+実映像と生成映像の解像度が 1 画素でも異なる場合、**IoU・中心座標差・`center_distance_norm`・
+BBox マッチングを一切算出しません**（CSV では空欄、`geometry_comparable=false`）。
+
+解像度が違うということは、画角・クロップ・アスペクト比が違う可能性があり、座標の拡大縮小や
+対角長での正規化では正しく比較できません。誤った正規化で「比較可能」と表示することを避けるため、
+アスペクト比が同じでも禁止します。この場合も**検知有無と Confidence 差は評価**されます。
+比較ビューアでも相手側 BBox の重ね描きを行いません。
 
 ## 4. 信頼度閾値の扱い（重要）
 
@@ -116,22 +149,29 @@ main.py          エントリポイント（モデルロード → 起動）
 
 ## 5. 時刻対応の確認
 
-2 本の動画をフレーム番号で突き合わせると、fps や長さが違うだけで「別の瞬間」を
-比較してしまいます。そのため本アプリは:
+### 5.1 前提条件（必須・ツールでは検証しません）
+
+動画の時刻対応は次の前提の上に成り立ちます。**満たさない入力では結果が無意味になります。**
+
+1. **固定フレームレート（CFR）であること。** フレーム i の時刻を `i / fps` として扱います。
+   可変フレームレート（VFR）の動画は検出できず、誤ったフレーム同士を比較します。
+   必要なら事前に `ffmpeg -i in.mp4 -vsync cfr -r <fps> out.mp4` 等で CFR に変換してください。
+2. **同期済みであること。** 両動画の t=0 が同じ瞬間であること（定数の時刻オフセットのみ補正可能）。
+   時間とともに増えるずれ（ドリフト）は補正しません。
+3. コンテナが報告する fps・フレーム数（OpenCV のメタデータ）を正しいものとして扱います。
+
+これらは UI の「Time correspondence check」、`manifest.json` の `alignment.preconditions` にも常に記載されます。
+
+### 5.2 仕組み
 
 1. 両ストリームが実際に重なっている時間区間に、**共通タイムベース**（既定 = 2 本の fps の小さい方）を張り、
 2. 各サンプル時刻に対して**各ストリームの最近傍フレーム**を選び、
 3. 置いた仮定をすべて **findings** として UI に表示します。
 
 検査項目: fps 差 / 長さ差 / フレーム数差 / 解像度差 / オフセット適用 / サブサンプリング率 /
-対応フレームなしのサンプル数。警告は「Time correspondence check」パネルに出ます。
+対応フレームなしのサンプル数。生成側の時刻ずれは **Time offset**（秒）で補正できます（正 = 生成映像が遅れている）。
 
-生成側の時刻ずれは **Time offset** （秒）で補正できます（正 = 生成映像が遅れている）。
-
-> 解像度が異なる場合、px 単位の中心距離は比較できません。警告が出たら
-> `center_distance_norm` 列、またはグラフの「正規化」チェックボックスを使ってください。
-
----
+解像度差がある場合は警告とともに幾何指標が無効化されます（§3.6）。
 
 ## 6. セットアップ
 
@@ -156,17 +196,21 @@ python main.py --device cpu
 
 CPU でも動作しますが、推論は 1 フレームあたり 0.6〜0.8 秒程度かかります（16 コア実測）。
 
-### 6.3 Docker
+### 6.3 Docker（AWS GPU 向け・GPU 必須）
 
 ```bash
-docker build -t recog-mock .
-docker run --gpus all -p 127.0.0.1:7860:7860 -v "$PWD/outputs:/app/outputs" recog-mock
-# または
-docker compose up --build
+scripts/build_image.sh                                  # GIT_COMMIT / APP_UID / APP_GID を自動設定
+export GIT_COMMIT=$(git rev-parse HEAD) APP_UID=$(id -u) APP_GID=$(id -g)
+docker compose up -d
 ```
 
-モデル重みはビルド時にイメージへ焼き込まれるため、実行時はネットワーク不要です
-（`HF_HUB_OFFLINE=1` で完全に遮断できます）。
+* イメージは **GPU 必須**です（`RECOG_DEVICE=cuda` / `RECOG_REQUIRE_GPU=1`）。GPU がなければ終了コード 2 で停止します。
+  CPU で試す場合は Docker ではなく §6.2 の venv を使ってください。
+* モデル重みは**固定コミット SHA** でビルド時に焼き込まれ、実行時は `HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` で外部通信しません。
+* アプリの Git コミット SHA（完全な 40 桁）をイメージに埋め込み、すべての `manifest.json` に記録します。
+  `GIT_COMMIT` なし・短縮 SHA ではビルドが失敗します。
+
+詳細は [docs/deploy_ec2.md](docs/deploy_ec2.md)。
 
 ### 6.4 主なオプション
 
@@ -176,18 +220,26 @@ docker compose up --build
 | `--port` | `7860` | |
 | `--device` | `auto` | `auto` / `cpu` / `cuda` / `cuda:0` |
 | `--batch-size` | `8` | 1 回の forward に渡すフレーム数 |
-| `--require-gpu` | off | CPU にフォールバックしたら起動を中止（本番用） |
+| `--require-gpu` | off（Docker では on） | CUDA で動かなければ起動を中止。環境変数 `RECOG_REQUIRE_GPU=1` でも有効 |
 | `--auth user:pass` | なし | Basic 認証 |
 | `--max-file-size` | `2gb` | アップロード上限 |
+
+| 環境変数 | 既定 | 説明 |
+|---|---|---|
+| `RECOG_OUTPUT_DIR` | `./outputs` | 出力先。起動時に書き込み可否を確認し、不可なら終了コード 3 |
+| `RECOG_UPLOAD_TTL_SEC` | `86400` | アップロードファイルの保持秒数（Gradio キャッシュ）。0 で無効 |
+| `RECOG_OUTPUT_RETENTION_DAYS` | `0` | > 0 なら起動時にそれより古い実行ディレクトリを削除。0 は保持 |
+| `RECOG_MODEL_REVISION` | 固定 SHA | 上書きする場合も 40 桁のコミット SHA のみ受け付け |
 
 ---
 
 ## 7. 使い方
 
 1. **Real vs generated** タブで実映像と生成映像を 2 本アップロードします（画像 2 枚でも可）。
+   動画は**固定フレームレート・同期済み**であること（§5.1）。
 2. 必要なら評価レート（fps）・評価秒数・時刻オフセットを設定し、**Run evaluation**。
 3. **Time correspondence check** で時刻対応の警告を確認します。
-4. Confidence / IoU スライダーで閾値を調整します（即時反映）。
+4. Confidence / IoU スライダー、Single Target Mode の切替で調整します（即時反映・再推論なし）。
 5. 時系列グラフと Side-by-side ビューアで、ずれている箇所を特定します。
 6. **Export CSV + MP4** で成果物を書き出します。
 
@@ -195,10 +247,10 @@ docker compose up --build
 
 | ファイル | 内容 |
 |---|---|
-| `frames.csv` | サンプル時刻ごとの判定と全指標（30 列） |
+| `frames.csv` | サンプル時刻ごとの判定と全指標（41 列。既存 30 列の後ろに `geometry_comparable`・`target_case`・`single_*` を追加） |
 | `summary.csv` | 系列全体の集計値（metric / value 形式） |
 | `detections.csv` | 検出 1 件 = 1 行の生データ |
-| `manifest.json` | モデル・推論設定・評価設定・入力の SHA-256・ライブラリ版数・時刻対応の記録 |
+| `manifest.json` | アプリの Git コミット SHA・モデルのリビジョン SHA・推論設定・評価設定・入力の SHA-256・ライブラリ版数・オフライン設定・時刻対応の記録と前提条件 |
 | `comparison.mp4` | BBox 付き左右比較動画（静止画入力時は `comparison.png`） |
 
 ---
@@ -207,11 +259,16 @@ docker compose up --build
 
 `manifest.json` に以下を固定・記録します。
 
-* モデル ID とリビジョン、`RT-DETRv2-L` の別名、クラス名から解決した `person` のラベル ID
+* モデル ID と **Hugging Face リビジョン（コミット SHA `282494075698cab9faa1096ae26856890030c817` に固定）**。
+  `main` などのブランチ名は拒否します。ロード後、実際に読み込んだスナップショットの SHA が一致することを検証し、
+  `resolved.model_revision_loaded` に記録します。Dockerfile の `MODEL_REVISION` も同じ値で、単体テストが一致を保証します
+* **アプリの Git コミット SHA**（`app_git_commit`）。Docker ではビルド時に埋め込んだ値、それ以外では
+  `git rev-parse HEAD` と未コミット変更の有無（`runtime.git.dirty`）
+* `RT-DETRv2-L` の別名、クラス名から解決した `person` のラベル ID
 * 入力解像度・前処理設定・デコーダクエリ数
 * 固定 raw スコア下限（`0.05`）、dtype（fp32）、デバイス名
 * 乱数シード、`cudnn.deterministic=True` / `cudnn.benchmark=False`
-* torch / transformers / gradio / numpy などの版数、git コミット
+* torch / transformers / gradio / numpy などの版数、`HF_HUB_OFFLINE` 等のオフライン設定
 * 入力ファイルの SHA-256、解像度、fps、フレーム数、長さ
 * 評価設定（閾値・IoU 閾値・サンプリング fps・オフセット）と時刻対応の findings
 
@@ -224,7 +281,7 @@ docker compose up --build
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                      # 98 tests
+pytest                      # 188 tests
 ```
 
 比較ロジックのテストは **torch も OpenCV も Gradio も必要としません**（実行 ~1.5 秒）。
@@ -236,72 +293,87 @@ pytest                      # 98 tests
 | `tests/test_alignment.py` | fps / 長さ / 解像度 / フレーム数の不一致検出、オフセット、最終フレーム境界、サンプル数上限 |
 | `tests/test_pipeline.py` | キャッシュからの再閾値化、デコード不能フレームの除外、短い生成映像での区間切り詰め |
 | `tests/test_report.py` | CSV スキーマ、`None` の空セル化、manifest 往復、Markdown 整形 |
+| `tests/test_single_target.py` | Single Target Mode：IoU 閾値未満・IoU=0 の算入、複数検知の `ambiguous` 区別、CSV 列 |
+| `tests/test_resolution_guard.py` | 解像度差での幾何指標の禁止（同アスペクト比も含む）、重ね描きなし、警告文言 |
+| `tests/test_rates.py` | Detection Retention Rate・各検知率・評価対象率、Ground Truth を前提とした文言の排除、時刻対応の前提条件 |
+| `tests/test_provenance.py` | モデルリビジョンの SHA 固定と検証、アプリ Git SHA の取得元、manifest への記録 |
+| `tests/test_housekeeping.py` | 出力先の書込確認、保持期間による削除、アップロード TTL、中間ファイル削除、サンプル画像の SHA-256 検証 |
+| `tests/test_deploy_config.py` | Dockerfile/compose の静的検査（SHA 一致・GPU 必須・オフライン・権限）、AWS アカウント固有値の混入検出 |
+
+既存 98 件のうち `test_normalised_distance_uses_the_real_stream_frame_size` は、実 300×400 と生成 640×480
+という**解像度の異なる**ペアで幾何指標が出ることを前提にしており、要件「解像度差での幾何評価禁止」と矛盾するため、
+生成側も 300×400 にする fixture の修正のみ行いました（検証内容＝正規化は実映像サイズ基準、は不変）。
 
 ### 動作確認スクリプト
 
 ```bash
-python scripts/make_sample_videos.py --image <人物が写った写真>.jpg --outdir samples
+python scripts/prepare_smoke_samples.py      # 固定 URL の公開画像を取得・SHA-256 検証し samples/ に動画ペアを生成
+python scripts/prepare_smoke_samples.py --image <承認済みの人物写真>.jpg   # 閉域ではこちら
 python scripts/smoke_test.py                 # CPU
-python scripts/smoke_test.py --device cuda   # EC2 での GPU 確認
+python scripts/smoke_test.py --device cuda   # AWS での GPU 確認（GPU でなければ FAIL）
 ```
 
 `smoke_test.py` はモデルロードから CSV/MP4 出力までを通しで実行し、
-15 項目のアサーションを検証して失敗時に非ゼロ終了します（デプロイのゲートに使えます）。
+21 項目（GPU 指定時 22 項目）のアサーションを検証して失敗時に非ゼロ終了します（デプロイのゲートに使えます）。
 
 ---
 
-## 10. セキュリティ / プライバシー
+## 10. セキュリティ / プライバシー / データの取り扱い
 
-* **画像・動画は外部に送信しません。** 外向き通信はモデル重みの初回ダウンロードのみで、
-  Docker ではビルド時に完了します。`HF_HUB_OFFLINE=1` で以後の通信を禁止できます。
-* **Gradio の公開共有は無効**です。`share=False` を明示し、`GRADIO_ANALYTICS_ENABLED=False` と
-  `HF_HUB_DISABLE_TELEMETRY=1` を import 前に設定してテレメトリも止めています。
-* 既定の待ち受けは `127.0.0.1` です。EC2 では SSH トンネル経由での利用を推奨します（§ `docs/deploy_ec2.md`）。
-* 認証が必要なら `--auth user:password`。ただし平文 HTTP では TLS 終端を必ず前段に置いてください。
-
----
+* **画像・動画は外部に送信しません。** Docker イメージはモデル重みを焼き込み、`HF_HUB_OFFLINE=1` /
+  `TRANSFORMERS_OFFLINE=1` で実行時の外部通信を行いません。venv 運用では初回のみ重みを取得します。
+* **Gradio の公開共有は無効**です（`share=False`、`GRADIO_ANALYTICS_ENABLED=False`、`HF_HUB_DISABLE_TELEMETRY=1`）。
+* 既定の待ち受けは `127.0.0.1` です。AWS ではポートフォワード経由で利用します。
+* **アップロードファイル**: Gradio キャッシュ（Docker では `/tmp/gradio`）に置かれ、`RECOG_UPLOAD_TTL_SEC`
+  （既定 24 時間）経過で自動削除、サーバ停止時にも削除されます。
+* **中間ファイル**: MP4 書き出し時の一時ファイルは成否にかかわらず書き出し完了時に削除します。
+* **出力**: `outputs/` は成果物として保持します。`RECOG_OUTPUT_RETENTION_DAYS` を設定すると起動時に古い実行ディレクトリ
+  （`YYYYMMDD-HHMMSS_*` のみ）を削除します。起動時に書き込み権限を確認し、不可なら推論前に終了します。
+* **AWS アカウント固有の情報はリポジトリに含めません**（`docs/aws.env.example` のプレースホルダのみ）。
+  単体テストがアカウント ID・アクセスキー ID などの混入を検出します。
 
 ## 11. AWS EC2 へのデプロイ
 
-→ **[docs/deploy_ec2.md](docs/deploy_ec2.md)**（インスタンス選定、ドライバ、Docker、SSH トンネル、コスト、停止手順）
+→ **[docs/deploy_ec2.md](docs/deploy_ec2.md)**（認証・接続方式、インスタンス選定、ビルド、スモークテスト、データ取り扱い、コスト）
+
+> **社内 AWS の認証・接続方法は未確定です。** 社内標準に従う構成とし、本リポジトリでは特定の方式を前提にしていません。
 
 ---
 
-## 12. 既知の制約・未確認事項
+## 12. 既知の制約・確認済み事項・未確認事項
 
-本 MVP で **確認済み**のことと **未確認**のことを明示します。
+### 確認済み（WSL2 / CPU / Python 3.12 / torch 2.15.0+cpu / transformers 5.24.1、Docker・GPU・FFmpeg なし）
 
-### 確認済み（CPU 実機 / Python 3.12 / torch 2.15.0+cpu）
+* 単体テスト **188 件すべて成功**（既存 98 件＋追加 90 件）
+* 固定 SHA `282494075698cab9faa1096ae26856890030c817` のモデルを**オフライン**（`HF_HUB_OFFLINE=1`）でロードでき、
+  読み込んだスナップショットの SHA が一致すること
+* `prepare_smoke_samples.py`: 固定画像の取得と SHA-256 検証、ローカル画像指定の両経路でサンプル生成
+* `smoke_test.py --device cpu` の **21/21 項目通過**（Detection Retention Rate 80.0%、Single Target 12 件・曖昧 0 件、
+  平均 IoU 0.981、`manifest.json` に `app_git_commit`・`model_revision` を記録）
+* UI ハンドラ（比較実行・Single Target Mode 切替・再閾値化・エクスポート）を Python から直接呼び出しての動作、
+  `delete_cache` 付きでの Gradio サーバ起動（HTTP 200）
+* 起動時の失敗経路: GPU 必須設定で CUDA なし → 終了コード 2、出力先が書込不可 → 終了コード 3（いずれもモデル推論前）
 
-* RT-DETRv2-L のロードと `person` 検出、同一入力に対する出力の一致（決定性）
-* 動画ペアの通し評価: 15 サンプル × 2 系統、一致率 80%、平均 IoU 0.981、見落とし 3 サンプル
-* 閾値 0.5 → 0.3 の再評価が**再推論ゼロ・0 ms**で完了すること
-* CSV 4 種・`manifest.json`・比較 MP4・左右比較 PNG の生成
-* Gradio サーバの起動（モデルは待ち受け開始前にロード）と、HTTP 経由での
-  動画比較／静止画比較／単体解析／エラー処理の各ハンドラ
-* 98 件の pytest
+### 未確認
 
-### 未確認（この環境では検証できていません）
-
-1. **GPU 推論** — 本機に NVIDIA GPU がなく、`--device cuda` 経路は未実行です。
-   コードパスは `resolve_device()` と `--require-gpu` で明示していますが、
-   EC2 上で `python scripts/smoke_test.py --device cuda` による確認が必要です。
-2. **Docker イメージのビルド・実行** — 本機に Docker がないため未ビルドです。
-   `Dockerfile` / `docker-compose.yml` はレビュー済みですが実行検証はしていません。
-3. **FFmpeg による H.264 変換** — 本機に FFmpeg がなく、出力 MP4 は mp4v のままです
-   （ブラウザ内プレビューで再生できない可能性があります。ダウンロードすれば再生可）。
-   Docker イメージには FFmpeg を同梱しているため、そちらでの確認が必要です。
-4. **AWS へのデプロイ実行** — 手順書は作成しましたが、実際の起動・課金は行っていません。
-5. **ブラウザ上での操作** — ハンドラは HTTP API 経由で検証しましたが、
-   実ブラウザでのスライダー操作・`gr.State` のセッション挙動は未確認です。
-6. **実際の NuRec 生成映像** — 入手していないため、COCO 写真をパン＋劣化処理した
-   合成ペアで検証しています。実データでの閾値や IoU 閾値の妥当性は再調整が必要です。
-7. **長尺動画** — 検証は 3 秒・60 フレームです。フレーム書き出しはストリーミングで
-   メモリ一定ですが、検出キャッシュはサンプル数に比例して増えます。
+1. **AWS 上での動作一切** — インスタンス起動・GPU 推論・接続・コストは未実施（指示によりリソース作成なし）。
+2. **Docker イメージのビルド・実行** — この環境に Docker がありません。Dockerfile / compose は静的テストのみです
+   （`APP_UID` によるユーザー作成、bind mount 権限、GPU 予約、`docker compose run` でのサンプル生成は未検証）。
+3. **GPU 推論** — `--device cuda` 経路は未実行。AWS で `scripts/smoke_test.py --device cuda` による確認が必要です。
+4. **FFmpeg による H.264 変換** — この環境に FFmpeg がなく、出力 MP4 は mp4v のままです（Docker には同梱）。
+5. **Gradio のアップロード自動削除の実挙動** — `delete_cache` の設定受け渡しのみ確認。TTL 経過後の削除は未観察。
+6. **ブラウザ上での操作** — 実ブラウザでのスライダー・チェックボックス操作、`gr.State` のセッション挙動は未確認。
+7. **実際の NuRec 生成映像** — 入手していないため、公開写真をパン＋劣化処理した合成ペアで検証しています。
+8. **可変フレームレート・非同期の入力** — 前提条件として明記したのみで、検出機能はありません（§5.1）。
+9. **社内 AWS の認証・接続方式** — 未確定。
+10. **公開画像のライセンス** — スモークテスト用の COCO 画像（Flickr 由来）はローカル検証用途に限定し、
+    リポジトリ・イメージには含めません。利用規約の最終確認は未実施です。
 
 ### 設計上の制約
 
 * 評価対象は `person` クラスのみです（`InferenceConfig.target_class` で変更可）。
-* 人物の**同一性追跡（tracking）は行いません**。対応づけはフレームごとに独立した IoU マッチングです。
-* 時刻オフセットは**定数**です。ドリフト（時間とともに増えるずれ）には対応しません。
+* 人物の**同一性追跡（tracking）は行いません**。対応づけはフレームごとに独立です。
+* 時刻オフセットは**定数**です。ドリフトには対応しません。
+* 解像度の異なるペアでは幾何指標を算出しません（§3.6）。比較したい場合は、生成側を実映像と**同じ解像度・同じ画角**で出力してください。
+* Ground Truth がないため、検知の正否（見落とし・誤検知）は判定しません。
 * UI はライトテーマ固定です（グラフの配色と背景を一致させるため）。

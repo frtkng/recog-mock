@@ -388,19 +388,27 @@ class AnnotatedVideoWriter:
         if self._writer is not None:
             self._writer.release()
             self._writer = None
-        if self.frames_written == 0:
-            return None
-        self.out_path.parent.mkdir(parents=True, exist_ok=True)
-        ok, message = transcode_h264(self._tmp, self.out_path)
-        self.messages.append(message)
-        if not ok:
-            shutil.copyfile(self._tmp, self.out_path)
-        return self.out_path
+        try:
+            if self.frames_written == 0:
+                return None
+            self.out_path.parent.mkdir(parents=True, exist_ok=True)
+            ok, message = transcode_h264(self._tmp, self.out_path)
+            self.messages.append(message)
+            if not ok:
+                shutil.copyfile(self._tmp, self.out_path)
+            return self.out_path
+        finally:
+            self.cleanup()
+
+    def cleanup(self) -> None:
+        """Remove the intermediate mp4v file and its private temp directory."""
+        if self._writer is not None:
+            self._writer.release()
+            self._writer = None
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
 
     def __enter__(self) -> "AnnotatedVideoWriter":
         return self
 
     def __exit__(self, *exc: Any) -> None:
-        if self._writer is not None:
-            self._writer.release()
-            self._writer = None
+        self.cleanup()

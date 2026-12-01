@@ -1,26 +1,42 @@
+# AWS GPU deployment profile. Build through scripts/build_image.sh (it exports
+# GIT_COMMIT / APP_UID / APP_GID), or export them yourself:
+#
+#   export GIT_COMMIT=$(git rev-parse HEAD) APP_UID=$(id -u) APP_GID=$(id -g)
+#   docker compose up -d --build
+#
 services:
   recog-mock:
     build:
       context: .
       args:
         PREFETCH_MODEL: "true"
-    image: recog-mock:0.1.0
-    # Bind to localhost only. Reach it over an SSH tunnel:
-    #   ssh -i key.pem -L 7860:localhost:7860 ubuntu@<ec2-host>
+        GIT_COMMIT: "${GIT_COMMIT:?set GIT_COMMIT to the full commit SHA - see scripts/build_image.sh}"
+        APP_UID: "${APP_UID:-10001}"
+        APP_GID: "${APP_GID:-10001}"
+    image: "recog-mock:${GIT_COMMIT:-unset}"
+    # Bind to localhost only. Reach it over an SSH / SSM port-forward.
     ports:
       - "127.0.0.1:7860:7860"
     volumes:
-      # Exports survive container replacement.
+      # Exports survive container replacement. Must be writable by APP_UID.
       - ./outputs:/app/outputs
-      # Optional: reuse a warm model cache instead of the baked-in one.
-      # - ./hf_cache:/opt/hf-cache
+      # Smoke-test inputs (scripts/prepare_smoke_samples.py writes here).
+      - ./samples:/app/samples
     environment:
       GRADIO_ANALYTICS_ENABLED: "False"
       HF_HUB_DISABLE_TELEMETRY: "1"
-      # Forbid all outbound Hub traffic once the cache is warm.
+      # No outbound Hub traffic: the pinned weights are baked into the image.
       HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      # GPU is mandatory on AWS: the app exits (code 2) rather than run on CPU.
+      RECOG_DEVICE: "cuda"
+      RECOG_REQUIRE_GPU: "1"
+      # Data handling (see README §10).
+      RECOG_UPLOAD_TTL_SEC: "86400"
+      RECOG_OUTPUT_RETENTION_DAYS: "0"
     shm_size: "2gb"
-    restart: unless-stopped
+    # Do not restart-loop a container that refused to start for lack of a GPU.
+    restart: on-failure:3
     deploy:
       resources:
         reservations:

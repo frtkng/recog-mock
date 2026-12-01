@@ -90,6 +90,7 @@ def _eval_config(
     sample_fps: float,
     max_seconds: float,
     offset_sec: float,
+    single_target_mode: bool = True,
 ) -> EvalConfig:
     return EvalConfig(
         score_threshold=float(score_threshold),
@@ -97,6 +98,20 @@ def _eval_config(
         sample_fps=(float(sample_fps) if sample_fps and float(sample_fps) > 0 else None),
         max_seconds=float(max_seconds or 0.0),
         offset_sec=float(offset_sec or 0.0),
+        single_target_mode=bool(single_target_mode),
+    )
+
+
+def _rescore_config(run: ComparisonRun, score_threshold: float, iou_threshold: float,
+                    single_target_mode: bool) -> EvalConfig:
+    """Thresholds/mode from the widgets; sampling settings from the cached run."""
+    return EvalConfig(
+        score_threshold=float(score_threshold),
+        iou_match_threshold=float(iou_threshold),
+        sample_fps=run.eval_cfg.sample_fps,
+        max_seconds=run.eval_cfg.max_seconds,
+        offset_sec=run.eval_cfg.offset_sec,
+        single_target_mode=bool(single_target_mode),
     )
 
 
@@ -184,6 +199,7 @@ def _run_comparison(
     max_seconds: float,
     offset_sec: float,
     normalized_distance: bool,
+    single_target_mode: bool,
     state_key: str | None,
     progress: gr.Progress = gr.Progress(),
 ) -> tuple:
@@ -196,7 +212,9 @@ def _run_comparison(
             None, pd.DataFrame(), gr.update(), state_key,
         )
 
-    eval_cfg = _eval_config(score_threshold, iou_threshold, sample_fps, max_seconds, offset_sec)
+    eval_cfg = _eval_config(
+        score_threshold, iou_threshold, sample_fps, max_seconds, offset_sec, single_target_mode
+    )
     detector = get_detector()
 
     previous: ComparisonRun | None = _fetch(state_key)
@@ -233,12 +251,13 @@ def _run_comparison(
     return (
         status,
         alignment_markdown(run.plan),
-        summary_markdown(result.summary, distance_unit="px"),
+        summary_markdown(result.summary, distance_unit="px", single_target_mode=eval_cfg.single_target_mode),
         build_timeseries_figure(
             result.frames,
             score_threshold=eval_cfg.score_threshold,
             iou_threshold=eval_cfg.iou_match_threshold,
             normalized_distance=bool(normalized_distance),
+            single_target_mode=eval_cfg.single_target_mode,
         ),
         build_status_figure(result.frames),
         preview,
@@ -265,6 +284,7 @@ def _rescore_comparison(
     score_threshold: float,
     iou_threshold: float,
     normalized_distance: bool,
+    single_target_mode: bool,
     sample_index: int,
     state_key: str | None,
 ) -> tuple:
@@ -274,22 +294,17 @@ def _rescore_comparison(
         return (
             gr.update(), gr.update(), gr.update(), gr.update(), gr.update(),
         )
-    eval_cfg = EvalConfig(
-        score_threshold=float(score_threshold),
-        iou_match_threshold=float(iou_threshold),
-        sample_fps=run.eval_cfg.sample_fps,
-        max_seconds=run.eval_cfg.max_seconds,
-        offset_sec=run.eval_cfg.offset_sec,
-    )
+    eval_cfg = _rescore_config(run, score_threshold, iou_threshold, single_target_mode)
     result = evaluate_comparison(run, eval_cfg)
     preview, _ = build_comparison_preview(run, result, sample_index=int(sample_index or 0))
     return (
-        summary_markdown(result.summary, distance_unit="px"),
+        summary_markdown(result.summary, distance_unit="px", single_target_mode=eval_cfg.single_target_mode),
         build_timeseries_figure(
             result.frames,
             score_threshold=eval_cfg.score_threshold,
             iou_threshold=eval_cfg.iou_match_threshold,
             normalized_distance=bool(normalized_distance),
+            single_target_mode=eval_cfg.single_target_mode,
         ),
         build_status_figure(result.frames),
         preview,
@@ -301,20 +316,14 @@ def _render_sample(
     sample_index: int,
     score_threshold: float,
     iou_threshold: float,
+    single_target_mode: bool,
     state_key: str | None,
 ):
     run: ComparisonRun | None = _fetch(state_key)
     if not isinstance(run, ComparisonRun):
         return None
     result = evaluate_comparison(
-        run,
-        EvalConfig(
-            score_threshold=float(score_threshold),
-            iou_match_threshold=float(iou_threshold),
-            sample_fps=run.eval_cfg.sample_fps,
-            max_seconds=run.eval_cfg.max_seconds,
-            offset_sec=run.eval_cfg.offset_sec,
-        ),
+        run, _rescore_config(run, score_threshold, iou_threshold, single_target_mode)
     )
     preview, _ = build_comparison_preview(run, result, sample_index=int(sample_index or 0))
     return preview
@@ -323,6 +332,7 @@ def _render_sample(
 def _export_comparison(
     score_threshold: float,
     iou_threshold: float,
+    single_target_mode: bool,
     want_video: bool,
     state_key: str | None,
     progress: gr.Progress = gr.Progress(),
@@ -330,13 +340,7 @@ def _export_comparison(
     run: ComparisonRun | None = _fetch(state_key)
     if not isinstance(run, ComparisonRun):
         return None, None, "⚠ Run an evaluation first."
-    eval_cfg = EvalConfig(
-        score_threshold=float(score_threshold),
-        iou_match_threshold=float(iou_threshold),
-        sample_fps=run.eval_cfg.sample_fps,
-        max_seconds=run.eval_cfg.max_seconds,
-        offset_sec=run.eval_cfg.offset_sec,
-    )
+    eval_cfg = _rescore_config(run, score_threshold, iou_threshold, single_target_mode)
     result = evaluate_comparison(run, eval_cfg)
     try:
         files, video, messages = export_comparison(
@@ -401,15 +405,30 @@ locally; nothing is uploaded anywhere.
 """
 
 PRIVACY_NOTE = """
-**Data handling.** Uploads stay on this host: the only outbound network access the
-app ever makes is downloading the model weights from Hugging Face the first time
-it starts (set `HF_HUB_OFFLINE=1` once the cache is warm to forbid even that).
+**Data handling.** Uploads stay on this host. The Docker image bakes the pinned model
+weights in and runs with `HF_HUB_OFFLINE=1`, so it makes no outbound request at all;
+outside Docker the weights are fetched once and `HF_HUB_OFFLINE=1` forbids further access.
 Gradio telemetry and public share tunnels are both disabled.
+Uploaded files are deleted from the server cache after `RECOG_UPLOAD_TTL_SEC`
+(default 24 h) and on shutdown; exports under `outputs/` are kept unless
+`RECOG_OUTPUT_RETENTION_DAYS` is set.
+
+**No ground truth.** "Detected in real only / generated only" are disagreements between
+two detector outputs, not miss or false-positive rates. Video timing assumes constant
+frame rate and pre-synchronised streams.
 """
 
 
-def build_ui(detector: PersonDetector | None = None) -> gr.Blocks:
-    """Assemble the interface. The detector should already be loaded."""
+def build_ui(
+    detector: PersonDetector | None = None,
+    *,
+    delete_cache: tuple[int, int] | None = None,
+) -> gr.Blocks:
+    """Assemble the interface. The detector should already be loaded.
+
+    ``delete_cache`` is passed straight to ``gr.Blocks`` (see
+    :func:`app.housekeeping.upload_cache_policy`).
+    """
     try:
         resolved = (detector or get_detector()).resolved_info()
         inference_cfg = (detector or get_detector()).cfg
@@ -421,7 +440,11 @@ def build_ui(detector: PersonDetector | None = None) -> gr.Blocks:
     device_badge = f"`{resolved.get('device', '?')}`"
     ffmpeg_badge = "available" if has_ffmpeg() else "**missing** (MP4 falls back to mp4v)"
 
-    with gr.Blocks(title="RT-DETRv2-L recognition evaluator", analytics_enabled=False) as demo:
+    with gr.Blocks(
+        title="RT-DETRv2-L recognition evaluator",
+        analytics_enabled=False,
+        delete_cache=delete_cache,
+    ) as demo:
         gr.Markdown(HEADER)
         gr.Markdown(
             f"Model `{inference_cfg.model_id}` · device {device_badge} · "
@@ -469,10 +492,17 @@ def build_ui(detector: PersonDetector | None = None) -> gr.Blocks:
                         label="IoU match threshold (same person in both streams)",
                         minimum=0.05, maximum=0.95, step=0.05, value=0.30,
                     )
-                normalized_distance = gr.Checkbox(
-                    label="Plot centre distance normalised by frame diagonal (use when resolutions differ)",
-                    value=False,
-                )
+                with gr.Row():
+                    single_target_mode = gr.Checkbox(
+                        label="Single Target Mode — 1 detection per stream, IoU/centre/confidence "
+                              "without the IoU gate (IoU 0 counts); multi-detection frames marked ambiguous",
+                        value=True,
+                    )
+                    normalized_distance = gr.Checkbox(
+                        label="Plot centre distance as a fraction of the frame diagonal "
+                              "(unit only; different resolutions are never compared)",
+                        value=False,
+                    )
 
                 status_md = gr.Markdown("Upload two inputs and press **Run evaluation**.")
 
@@ -547,7 +577,7 @@ def build_ui(detector: PersonDetector | None = None) -> gr.Blocks:
         # ------------------------------------------------------------ events
         run_inputs = [
             real_file, gen_file, score_slider, iou_slider,
-            sample_fps, max_seconds, offset_sec, normalized_distance, state_key,
+            sample_fps, max_seconds, offset_sec, normalized_distance, single_target_mode, state_key,
         ]
         run_outputs = [
             status_md, alignment_md, summary_md, timeseries_plot, status_plot,
@@ -555,21 +585,24 @@ def build_ui(detector: PersonDetector | None = None) -> gr.Blocks:
         ]
         run_btn.click(_run_comparison, inputs=run_inputs, outputs=run_outputs)
 
-        rescore_inputs = [score_slider, iou_slider, normalized_distance, sample_slider, state_key]
+        rescore_inputs = [
+            score_slider, iou_slider, normalized_distance, single_target_mode, sample_slider, state_key,
+        ]
         rescore_outputs = [summary_md, timeseries_plot, status_plot, comparison_image, frames_table]
         score_slider.release(_rescore_comparison, inputs=rescore_inputs, outputs=rescore_outputs)
         iou_slider.release(_rescore_comparison, inputs=rescore_inputs, outputs=rescore_outputs)
         normalized_distance.change(_rescore_comparison, inputs=rescore_inputs, outputs=rescore_outputs)
+        single_target_mode.change(_rescore_comparison, inputs=rescore_inputs, outputs=rescore_outputs)
 
         sample_slider.release(
             _render_sample,
-            inputs=[sample_slider, score_slider, iou_slider, state_key],
+            inputs=[sample_slider, score_slider, iou_slider, single_target_mode, state_key],
             outputs=comparison_image,
         )
 
         export_btn.click(
             _export_comparison,
-            inputs=[score_slider, iou_slider, want_video, state_key],
+            inputs=[score_slider, iou_slider, single_target_mode, want_video, state_key],
             outputs=[export_files, export_video, export_md],
         )
 

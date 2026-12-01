@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Sequence
 
-from .alignment import AlignmentPlan
+from .alignment import TIMING_PRECONDITIONS, AlignmentPlan
 from .evaluator import (
     FRAME_CSV_COLUMNS,
     FrameEvaluation,
@@ -23,7 +23,13 @@ from .evaluator import (
 )
 from .metrics import Detection
 
-OUTPUT_ROOT = Path(__file__).resolve().parent.parent / "outputs"
+import os
+
+#: Where run directories go. Override with RECOG_OUTPUT_DIR (the container sets
+#: /app/outputs, a bind-mounted host directory).
+OUTPUT_ROOT = Path(
+    os.environ.get("RECOG_OUTPUT_DIR") or Path(__file__).resolve().parent.parent / "outputs"
+)
 
 
 def slugify(text: str, *, max_length: int = 40) -> str:
@@ -135,8 +141,17 @@ def _num(value: float | None, digits: int = 3, suffix: str = "") -> str:
     return "n/a" if value is None else f"{value:.{digits}f}{suffix}"
 
 
-def summary_markdown(summary: SequenceSummary, *, distance_unit: str = "px") -> str:
-    """Headline agreement figures as Markdown."""
+def summary_markdown(
+    summary: SequenceSummary,
+    *,
+    distance_unit: str = "px",
+    single_target_mode: bool = True,
+) -> str:
+    """Headline agreement figures as Markdown.
+
+    Wording rule: there is no ground truth, so nothing is called a miss or a
+    false positive -- only "detected in real only" / "detected in generated only".
+    """
     s = summary.as_dict()
     excluded = summary.n_excluded_neither + summary.n_excluded_out_of_range
     lines = [
@@ -146,34 +161,87 @@ def summary_markdown(summary: SequenceSummary, *, distance_unit: str = "px") -> 
         f"({excluded} excluded: {summary.n_excluded_neither} with no person in either stream, "
         f"{summary.n_excluded_out_of_range} with no counterpart frame).",
         "",
+        "> No ground truth is used. *Real only* / *generated only* are disagreements between "
+        "two detector outputs, **not** miss or false-positive rates.",
+        "",
+        "#### Detection presence",
+        "",
         "| Metric | Value | Basis |",
         "| --- | --- | --- |",
-        f"| Detection agreement | **{_pct(summary.detection_agreement_rate)}** | {summary.n_both}/{summary.n_evaluable} evaluable samples |",
-        f"| Missed in generated | {_pct(summary.miss_rate)} | {summary.n_real_only}/{summary.n_evaluable} |",
-        f"| False in generated | {_pct(summary.false_detection_rate)} | {summary.n_gen_only}/{summary.n_evaluable} |",
+        f"| Detection retention rate | **{_pct(summary.detection_retention_rate)}** | "
+        f"both / (both + real only) = {summary.n_both}/{summary.n_both + summary.n_real_only} |",
+        f"| Real-stream detection rate | {_pct(summary.real_detection_rate)} | "
+        f"{summary.n_both + summary.n_real_only}/{summary.n_valid_samples} valid samples |",
+        f"| Generated-stream detection rate | {_pct(summary.gen_detection_rate)} | "
+        f"{summary.n_both + summary.n_gen_only}/{summary.n_valid_samples} valid samples |",
+        f"| Evaluable rate | {_pct(summary.evaluable_rate)} | "
+        f"{summary.n_evaluable}/{summary.n_samples} samples |",
+        f"| Detection agreement | {_pct(summary.detection_agreement_rate)} | "
+        f"{summary.n_both}/{summary.n_evaluable} evaluable samples |",
+        f"| Detected in real only | {_pct(summary.real_only_rate)} | {summary.n_real_only}/{summary.n_evaluable} |",
+        f"| Detected in generated only | {_pct(summary.gen_only_rate)} | {summary.n_gen_only}/{summary.n_evaluable} |",
         f"| Person-count agreement | {_pct(summary.count_agreement_rate)} | {summary.n_evaluable} evaluable samples |",
+        "",
+    ]
+
+    if not summary.geometry_comparable:
+        geometry_note = [
+            "> ⛔ **Geometric metrics are disabled**: the two inputs differ in resolution, so IoU, "
+            "centre offsets and box matching are not computed. Presence and confidence above "
+            "are still valid.",
+            "",
+        ]
+    else:
+        geometry_note = []
+
+    single_block = [
+        "#### Single Target Mode (exactly one detection per stream, no IoU gate)",
+        "",
+        "| Metric | Value | Basis |",
+        "| --- | --- | --- |",
+        f"| Single-target samples | {summary.n_single_target} | "
+        f"{_pct(summary.single_target_rate_within_both)} of {summary.n_both} both-detected |",
+        f"| Ambiguous (multiple detections) | {summary.n_ambiguous} | held out of single-target figures |",
+        f"| Mean IoU | **{_num(s.get('single_iou_mean'))}** | {s.get('single_iou_n', 0)} samples, IoU 0 included |",
+        f"| Samples with IoU = 0 | {summary.n_single_target_iou_zero} | non-overlapping boxes |",
+        f"| IoU 5th percentile | {_num(s.get('single_iou_p05'))} | |",
+        f"| Mean centre distance | {_num(s.get('single_center_distance_mean'), 2, f' {distance_unit}')} | |",
+        f"| 95th pct centre distance | {_num(s.get('single_center_distance_p95'), 2, f' {distance_unit}')} | |",
+        f"| Mean confidence difference | {_num(s.get('single_conf_diff_mean'))} | signed, generated − real |",
+        f"| Mean absolute conf. difference | {_num(s.get('single_conf_abs_diff_mean'))} | |",
+        "",
+    ]
+    matching_block = [
+        "#### IoU matching (all detections, one-to-one, IoU ≥ match threshold)",
+        "",
+        "| Metric | Value | Basis |",
+        "| --- | --- | --- |",
         f"| Localised when both detected | {_pct(summary.match_rate_within_both)} | {summary.n_both} both-detected samples |",
         f"| Mean IoU | **{_num(s.get('iou_mean'))}** | {s.get('iou_n', 0)} matched pairs |",
         f"| Median IoU | {_num(s.get('iou_median'))} | |",
         f"| IoU 5th percentile | {_num(s.get('iou_p05'))} | worst-case localisation |",
         f"| Mean centre distance | {_num(s.get('center_distance_mean'), 2, f' {distance_unit}')} | |",
         f"| 95th pct centre distance | {_num(s.get('center_distance_p95'), 2, f' {distance_unit}')} | |",
-        f"| Mean centre distance (norm.) | {_num(s.get('center_distance_norm_mean'), 4)} | fraction of frame diagonal |",
+        f"| Mean centre distance (norm.) | {_num(s.get('center_distance_norm_mean'), 4)} | fraction of frame diagonal (same resolution only) |",
         f"| Mean confidence difference | {_num(s.get('conf_diff_mean'))} | signed, generated − real |",
         f"| Mean absolute conf. difference | {_num(s.get('conf_abs_diff_mean'))} | |",
         f"| Mean confidence (real) | {_num(s.get('conf_real_matched_mean'))} | matched pairs |",
         f"| Mean confidence (generated) | {_num(s.get('conf_gen_matched_mean'))} | matched pairs |",
+        "",
     ]
+    lines += geometry_note
+    lines += (single_block + matching_block) if single_target_mode else (matching_block + single_block)
+
     if summary.n_detected_but_unmatched:
         lines += [
-            "",
             f"> ⚠ **{summary.n_detected_but_unmatched}** sample(s) had a person in both streams but no "
             f"box pair cleared the IoU match threshold — the streams agree someone is present "
             f"and disagree about where.",
+            "",
         ]
     if summary.n_evaluable == 0:
-        lines += ["", "> ⚠ Nothing was evaluable. Check the confidence threshold and the time alignment."]
-    return "\n".join(lines)
+        lines += ["> ⚠ Nothing was evaluable. Check the confidence threshold and the time alignment."]
+    return "\n".join(lines).rstrip()
 
 
 def alignment_markdown(plan: AlignmentPlan) -> str:
@@ -206,6 +274,11 @@ def alignment_markdown(plan: AlignmentPlan) -> str:
         lines.append("")
     else:
         lines += ["✅ No frame-rate, duration or resolution mismatch beyond tolerance.", ""]
+    if real.fps > 0 or gen.fps > 0:
+        lines.append("**Preconditions (assumed, not verified)**")
+        lines.append("")
+        lines += [f"- {text}" for text in TIMING_PRECONDITIONS]
+        lines.append("")
     if infos:
         lines.append("<details><summary>Notes</summary>")
         lines.append("")
@@ -225,7 +298,7 @@ def manifest_markdown(manifest: dict[str, Any]) -> str:
     packages = runtime.get("packages", {})
     rows = [
         ("Model", f"`{inference.get('model_id')}` ({inference.get('model_variant')})"),
-        ("Hub revision", f"`{inference.get('revision')}`"),
+        ("Hub revision (pinned SHA)", f"`{inference.get('revision')}` (loaded: `{resolved.get('model_revision_loaded')}`)"),
         ("Target class", f"`{resolved.get('target_class')}` → label id {resolved.get('target_label_id')}"),
         ("Raw score floor (fixed)", str(inference.get("raw_score_floor"))),
         ("Device", f"{resolved.get('device')} — {resolved.get('device_name')}"),
@@ -236,7 +309,8 @@ def manifest_markdown(manifest: dict[str, Any]) -> str:
         ("Determinism", f"seed={inference.get('seed')}, cudnn.deterministic={resolved.get('cudnn_deterministic')}, cudnn.benchmark={resolved.get('cudnn_benchmark')}"),
         ("torch", f"{torch_info.get('version')} (CUDA {torch_info.get('cuda_version')})"),
         ("transformers", str(packages.get("transformers"))),
-        ("App version", f"{runtime.get('app_version')} (git {runtime.get('git_commit')})"),
+        ("App version", f"{runtime.get('app_version')} (git `{runtime.get('git_commit')}`, source: {(runtime.get('git') or {}).get('source')})"),
+        ("Offline mode", f"HF_HUB_OFFLINE={(runtime.get('offline') or {}).get('HF_HUB_OFFLINE')}"),
     ]
     lines = ["### Fixed model & inference settings", "", "| Setting | Value |", "| --- | --- |"]
     lines += [f"| {k} | {v} |" for k, v in rows]

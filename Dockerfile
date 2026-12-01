@@ -1,14 +1,17 @@
 # syntax=docker/dockerfile:1
 #
-# RT-DETRv2-L recognition agreement evaluator.
+# RT-DETRv2-L recognition agreement evaluator -- AWS GPU image.
 #
 # Base is plain Debian/Python rather than an nvidia/cuda image: the PyPI torch
 # wheel already bundles the CUDA runtime it needs, so the only host requirement
 # is an NVIDIA driver plus the NVIDIA Container Toolkit (`docker run --gpus all`).
-# Stacking a CUDA base image on top would ship the toolkit twice.
 #
-#   docker build -t recog-mock .
-#   docker run --gpus all -p 7860:7860 recog-mock
+# Build with the helper, which supplies the git commit and the host uid/gid:
+#
+#   scripts/build_image.sh
+#
+# The image is GPU-only by default (RECOG_DEVICE=cuda, RECOG_REQUIRE_GPU=1):
+# started without a usable GPU, it exits instead of silently running on CPU.
 #
 FROM python:3.12-slim-bookworm
 
@@ -34,33 +37,65 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Bake the weights into the image so the container starts without network access
-# and the first request never waits on a download. Build with
-# `--build-arg PREFETCH_MODEL=false` to skip it and mount a warm cache instead.
+# Bake the weights into the image at the *pinned commit SHA*, so the container
+# needs no network and cannot pick up different weights later.
+# MODEL_REVISION must equal app/config.py:PINNED_MODEL_REVISION
+# (tests/test_deploy_config.py fails the build pipeline otherwise).
 ARG PREFETCH_MODEL=true
 ARG MODEL_ID=PekingU/rtdetr_v2_r50vd
-RUN if [ "$PREFETCH_MODEL" = "true" ]; then \
+ARG MODEL_REVISION=282494075698cab9faa1096ae26856890030c817
+RUN echo "${MODEL_REVISION}" | grep -Eq '^[0-9a-f]{40}$' \
+      || { echo "MODEL_REVISION must be a 40-hex commit SHA, got '${MODEL_REVISION}'" >&2; exit 1; } \
+    && if [ "$PREFETCH_MODEL" = "true" ]; then \
       python -c "from transformers import AutoImageProcessor, RTDetrV2ForObjectDetection; \
-m='${MODEL_ID}'; AutoImageProcessor.from_pretrained(m); RTDetrV2ForObjectDetection.from_pretrained(m); \
-print('prefetched', m)"; \
+m, r = '${MODEL_ID}', '${MODEL_REVISION}'; \
+AutoImageProcessor.from_pretrained(m, revision=r); RTDetrV2ForObjectDetection.from_pretrained(m, revision=r); \
+print('prefetched', m, r)"; \
     fi
+
+# From here on: offline. The runtime uses exactly the revision baked above.
+ENV RECOG_MODEL_REVISION=${MODEL_REVISION} \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
 
 COPY app/ ./app/
 COPY scripts/ ./scripts/
 COPY tests/ ./tests/
-COPY main.py pyproject.toml ./
+COPY main.py pyproject.toml Dockerfile docker-compose.yml ./
 
-# Run as a non-root user; give it the model cache and the output directory.
-RUN useradd --create-home --uid 10001 appuser \
-    && mkdir -p /app/outputs /app/samples \
-    && chown -R appuser:appuser /app /opt/hf-cache
-USER appuser
+# Non-root user. APP_UID/APP_GID default to 10001; scripts/build_image.sh passes
+# the host user's ids so the bind-mounted outputs/ and samples/ are writable
+# without chmod 777.
+ARG APP_UID=10001
+ARG APP_GID=10001
+RUN groupadd --gid "${APP_GID}" appuser 2>/dev/null || true \
+    && useradd --create-home --uid "${APP_UID}" --gid "${APP_GID}" appuser \
+    && mkdir -p /app/outputs /app/samples /tmp/gradio \
+    && chown -R "${APP_UID}:${APP_GID}" /app/outputs /app/samples /tmp/gradio /opt/hf-cache
+
+# Application provenance. Declared last so a new commit does not invalidate the
+# pip / model layers. An image without a real commit SHA is refused.
+ARG GIT_COMMIT=
+RUN echo "${GIT_COMMIT}" | grep -Eq '^[0-9a-f]{40}$' \
+    || { echo "GIT_COMMIT build arg must be the full 40-hex commit SHA (use scripts/build_image.sh)" >&2; exit 1; }
+LABEL org.opencontainers.image.title="recog-mock" \
+      org.opencontainers.image.revision="${GIT_COMMIT}" \
+      io.recog-mock.model-revision="${MODEL_REVISION}"
+ENV RECOG_GIT_COMMIT=${GIT_COMMIT} \
+    RECOG_IN_CONTAINER=1 \
+    RECOG_OUTPUT_DIR=/app/outputs \
+    GRADIO_TEMP_DIR=/tmp/gradio \
+    # AWS deployment profile: CUDA is mandatory.
+    RECOG_DEVICE=cuda \
+    RECOG_REQUIRE_GPU=1
+
+USER ${APP_UID}:${APP_GID}
 
 EXPOSE 7860
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
     CMD curl -fsS http://127.0.0.1:7860/ > /dev/null || exit 1
 
-# 0.0.0.0 inside the container only; publish it behind SSH or a reverse proxy,
-# never straight onto a public interface.
-CMD ["python", "main.py", "--host", "0.0.0.0", "--port", "7860", "--device", "auto"]
+# 0.0.0.0 inside the container only; the port is published on the host's
+# loopback (see docker-compose.yml) and reached over an SSH/SSM tunnel.
+CMD ["python", "main.py", "--host", "0.0.0.0", "--port", "7860"]

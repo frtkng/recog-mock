@@ -31,3 +31,12 @@ secrets*
 .DS_Store
 .idea/
 .vscode/
+
+# AWS / environment-specific deployment values -- keep them out of this public repo.
+# Copy docs/aws.env.example to deploy/aws.env (ignored) and fill it in locally.
+deploy/*.env
+*.env
+!docs/*.env.example
+.aws/
+*.tfvars
+*.tfstate*

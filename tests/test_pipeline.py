@@ -57,9 +57,12 @@ def test_evaluation_scores_every_sample_in_the_plan():
 def test_normalised_distance_uses_the_real_stream_frame_size():
     # A 3-4-5 shift of a large box: centres 5 px apart, IoU still well above the
     # default match threshold, on a 300x400 frame whose diagonal is exactly 500.
+    # Both streams share the resolution: geometry across different resolutions
+    # is refused by design (see test_geometry_is_refused_when_resolutions_differ).
     run = make_run(
         [[det(0, 0, 100, 100)]], [[det(3, 4, 103, 104)]],
         real_media=media("real.mp4", frames=1, width=300, height=400),
+        gen_media=media("gen.mp4", frames=1, width=300, height=400),
     )
     result = evaluate_comparison(run, EvalConfig())
     primary = result.frames[0].primary

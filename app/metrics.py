@@ -96,8 +96,10 @@ def center_distance(real: Box, gen: Box) -> float:
 def normalize_by_diagonal(value: float, width: float, height: float) -> float | None:
     """Scale a pixel distance by the frame diagonal.
 
-    Needed whenever the real and generated streams differ in resolution: raw
-    pixel distances are not comparable across resolutions, normalised ones are.
+    This is a unit change for readability *within one resolution only*. It
+    does **not** make streams of different resolutions comparable (a different
+    raster can mean a different crop, FOV or aspect ratio), so the evaluator
+    refuses geometric metrics outright when resolutions differ.
     Returns None when the frame size is unknown/degenerate.
     """
     diag = hypot(max(0.0, width), max(0.0, height))
@@ -179,6 +181,60 @@ def pair_metrics(
         area_ratio=(area_gen / area_real) if area_real > 0 else None,
         box_real=real.box,
         box_gen=gen.box,
+    )
+
+
+@dataclass(frozen=True)
+class SingleTargetMetrics:
+    """Agreement figures for a frame with exactly one detection on each side.
+
+    Unlike :class:`PairMetrics` this is computed **regardless of the IoU match
+    threshold** -- an IoU of 0 is a valid, informative value here (the one
+    person was found in both streams but in non-overlapping places).
+
+    Geometric fields are ``None`` when the two frames are not geometrically
+    comparable (different resolutions): pixel coordinates from different
+    rasters are never mixed or rescaled into a comparison.
+    """
+
+    iou: float | None
+    center_dx: float | None
+    center_dy: float | None
+    center_distance: float | None
+    center_distance_norm: float | None
+    conf_real: float
+    conf_gen: float
+    conf_diff: float          # generated - real (signed)
+    conf_abs_diff: float
+    box_real: Box
+    box_gen: Box
+    geometry_comparable: bool = True
+
+
+def single_target_metrics(
+    real: Detection,
+    gen: Detection,
+    *,
+    frame_size: tuple[float, float] | None = None,
+    geometry_comparable: bool = True,
+) -> SingleTargetMetrics:
+    """IoU / centre / confidence figures for a 1:1 frame, with no IoU gate."""
+    conf_diff = gen.score - real.score
+    if not geometry_comparable:
+        return SingleTargetMetrics(
+            iou=None, center_dx=None, center_dy=None, center_distance=None,
+            center_distance_norm=None,
+            conf_real=real.score, conf_gen=gen.score,
+            conf_diff=conf_diff, conf_abs_diff=abs(conf_diff),
+            box_real=real.box, box_gen=gen.box, geometry_comparable=False,
+        )
+    p = pair_metrics(real, gen, frame_size=frame_size)
+    return SingleTargetMetrics(
+        iou=p.iou, center_dx=p.center_dx, center_dy=p.center_dy,
+        center_distance=p.center_distance, center_distance_norm=p.center_distance_norm,
+        conf_real=p.conf_real, conf_gen=p.conf_gen,
+        conf_diff=p.conf_diff, conf_abs_diff=p.conf_abs_diff,
+        box_real=real.box, box_gen=gen.box, geometry_comparable=True,
     )
 
 

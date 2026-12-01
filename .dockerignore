@@ -17,3 +17,10 @@ docs
 *.png
 *.jpg
 README.md
+
+# Never bake environment-specific / secret files into the image
+deploy
+*.env
+.aws
+*.pem
+*.tfvars

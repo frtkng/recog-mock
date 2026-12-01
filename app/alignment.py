@@ -12,6 +12,12 @@ every downstream metric meaningless. So instead:
 2. Each sample timestamp is mapped to the **nearest frame** of each stream.
 3. Every assumption that had to be made is returned as an explicit finding, so
    a mismatch shows up in the UI instead of being absorbed into the averages.
+
+Preconditions (not verified by this module -- see :data:`TIMING_PRECONDITIONS`):
+frame timestamps are derived as ``index / fps``, which is only correct for
+**constant frame rate** streams, and the two streams are assumed to be
+**already synchronised** (t=0 is the same instant in both, up to the constant
+``offset_sec``). Variable-frame-rate files and clock drift are not detected.
 """
 
 from __future__ import annotations
@@ -20,6 +26,16 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 Level = Literal["info", "warning", "error"]
+
+#: Assumptions the time correspondence rests on. Shown in the UI, written to
+#: the manifest, and documented in the README. They are **not** checked.
+TIMING_PRECONDITIONS: tuple[str, ...] = (
+    "Both videos are constant frame rate (CFR): frame i is taken to sit at i / fps. "
+    "Variable frame rate (VFR) input is not detected and would mis-pair frames.",
+    "Both videos are already synchronised: t=0 is the same instant in both streams, "
+    "up to the constant time offset entered here. Clock drift is not corrected.",
+    "The container-reported fps and frame count are trusted as-is (OpenCV metadata).",
+)
 
 
 @dataclass(frozen=True)
@@ -112,6 +128,8 @@ class AlignmentPlan:
             "real": self.real.as_dict(),
             "gen": self.gen.as_dict(),
             "resolutions_differ": self.resolutions_differ,
+            "geometry_comparable": not self.resolutions_differ,
+            "preconditions": list(TIMING_PRECONDITIONS),
             "findings": [{"level": f.level, "message": f.message} for f in self.findings],
         }
 
@@ -191,8 +209,10 @@ def build_alignment(
             Finding(
                 "warning",
                 f"resolutions differ: {real.label}={real.width}x{real.height}, "
-                f"{gen.label}={gen.width}x{gen.height}. Pixel centre distances are not "
-                f"comparable across resolutions -- read center_distance_norm instead.",
+                f"{gen.label}={gen.width}x{gen.height}. Geometric metrics (IoU, centre offsets, "
+                f"center_distance_norm, box matching) are disabled for this pair: boxes from "
+                f"different rasters are not compared or rescaled. Only detection presence and "
+                f"confidence are evaluated.",
             )
         )
 

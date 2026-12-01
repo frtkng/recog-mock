@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import os
 import platform
+import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
@@ -35,9 +36,35 @@ APP_VERSION = "0.1.0"
 MODEL_ID = "PekingU/rtdetr_v2_r50vd"
 MODEL_VARIANT = "RT-DETRv2-L"
 
-# Pin the Hub revision so the weights cannot silently change between runs.
-# "main" is the default; set RECOG_MODEL_REVISION to a commit SHA to hard-pin.
-MODEL_REVISION = os.environ.get("RECOG_MODEL_REVISION", "main")
+# The Hub revision is pinned to a full 40-hex **commit SHA**, never a branch or
+# tag: "main" can move, a commit cannot. The Dockerfile's MODEL_REVISION build
+# arg must equal this value (tests/test_deploy_config.py enforces it), so the
+# weights baked into the image are exactly the ones the code asks for.
+#
+# Upgrading the weights is a deliberate code change: update this constant and
+# the Dockerfile ARG together, rebuild, and re-run the smoke test.
+PINNED_MODEL_REVISION = "282494075698cab9faa1096ae26856890030c817"
+
+_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def is_commit_sha(value: str | None) -> bool:
+    """True for a full, lower-case 40-hex git commit SHA."""
+    return bool(value) and bool(_SHA_RE.fullmatch(str(value)))
+
+
+def _resolve_model_revision() -> str:
+    """Pinned SHA, optionally overridden by RECOG_MODEL_REVISION (must also be a SHA)."""
+    value = os.environ.get("RECOG_MODEL_REVISION", "").strip() or PINNED_MODEL_REVISION
+    if not is_commit_sha(value):
+        raise ValueError(
+            f"RECOG_MODEL_REVISION={value!r} is not a 40-hex commit SHA. Branch or tag "
+            f"names (e.g. 'main') are refused because they can move between runs."
+        )
+    return value
+
+
+MODEL_REVISION = _resolve_model_revision()
 
 # The only class under evaluation for this MVP.
 TARGET_CLASS = "person"
@@ -66,6 +93,12 @@ class InferenceConfig:
     seed: int = 0
     deterministic: bool = True
 
+    def __post_init__(self) -> None:
+        if not is_commit_sha(self.revision):
+            raise ValueError(
+                f"InferenceConfig.revision={self.revision!r} must be a 40-hex commit SHA"
+            )
+
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -88,6 +121,11 @@ class EvalConfig:
     # Time-correspondence check tolerances.
     fps_tolerance: float = 0.01
     duration_tolerance_sec: float = 0.20
+    # Single Target Mode: headline IoU / centre / confidence figures come from
+    # frames with exactly one detection per stream, with no IoU gate (IoU 0
+    # counts). Both modes are always computed and exported; this only picks
+    # which one the summary, plot and video caption lead with.
+    single_target_mode: bool = True
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -115,27 +153,83 @@ def _pkg_version(name: str) -> str | None:
         return None
 
 
-def _git_commit() -> str | None:
+#: Values the Docker build may leave in RECOG_GIT_COMMIT when it was not told.
+_UNKNOWN_COMMITS = {"", "unknown", "none", "null"}
+
+
+def _git(*args: str) -> str | None:
     try:
         out = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
+            ["git", *args],
             cwd=Path(__file__).resolve().parent.parent,
             capture_output=True,
             text=True,
             timeout=5,
             check=False,
         )
-        return out.stdout.strip() or None
+        return out.stdout.strip() if out.returncode == 0 else None
     except Exception:
         return None
 
 
+def app_git_info() -> dict[str, Any]:
+    """The application's git commit, and where that fact came from.
+
+    Inside the Docker image there is no ``.git`` (it is in .dockerignore), so
+    the build bakes the full SHA into ``RECOG_GIT_COMMIT``; that wins. Outside
+    a container the working tree is asked directly, including whether it has
+    uncommitted changes (a dirty tree means the SHA alone does not reproduce
+    the run).
+    """
+    env = os.environ.get("RECOG_GIT_COMMIT", "").strip()
+    if env.lower() not in _UNKNOWN_COMMITS:
+        return {
+            "commit": env,
+            "source": "image" if os.environ.get("RECOG_IN_CONTAINER") == "1" else "env",
+            "is_full_sha": is_commit_sha(env),
+            "dirty": None,  # unknown: the build context is not a git tree
+        }
+    sha = _git("rev-parse", "HEAD")
+    if sha:
+        status = _git("status", "--porcelain", "--untracked-files=no")
+        return {
+            "commit": sha,
+            "source": "git",
+            "is_full_sha": is_commit_sha(sha),
+            "dirty": bool(status) if status is not None else None,
+        }
+    return {"commit": None, "source": None, "is_full_sha": False, "dirty": None}
+
+
+def _git_commit() -> str | None:
+    return app_git_info()["commit"]
+
+
+#: Environment switches that decide whether anything can leave the host.
+OFFLINE_ENV_VARS = (
+    "HF_HUB_OFFLINE",
+    "TRANSFORMERS_OFFLINE",
+    "HF_HUB_DISABLE_TELEMETRY",
+    "GRADIO_ANALYTICS_ENABLED",
+)
+
+
+def offline_settings() -> dict[str, Any]:
+    """Snapshot of the network-related environment, for the manifest."""
+    values = {name: os.environ.get(name) for name in OFFLINE_ENV_VARS}
+    values["offline"] = os.environ.get("HF_HUB_OFFLINE", "").strip().lower() in {"1", "true", "yes", "on"}
+    return values
+
+
 def runtime_info() -> dict[str, Any]:
     """Versions / hardware actually in use. Imports torch lazily on purpose."""
+    git = app_git_info()
     info: dict[str, Any] = {
         "app": APP_NAME,
         "app_version": APP_VERSION,
-        "git_commit": _git_commit(),
+        "git_commit": git["commit"],
+        "git": git,
+        "offline": offline_settings(),
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "packages": {
@@ -179,6 +273,9 @@ def build_manifest(
     """
     manifest: dict[str, Any] = {
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # Top-level so it is the first thing a reviewer sees.
+        "app_git_commit": app_git_info()["commit"],
+        "model_revision": inference_cfg.revision,
         "inference_config": inference_cfg.as_dict(),
         "eval_config": eval_cfg.as_dict(),
         "resolved": resolved or {},

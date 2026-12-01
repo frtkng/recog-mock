@@ -10,8 +10,9 @@ application promises:
 * frames where neither stream sees a person are excluded, not counted;
 * CSV / manifest / MP4 exports are produced.
 
+    python scripts/prepare_smoke_samples.py            # once: builds samples/
     python scripts/smoke_test.py                       # uses samples/
-    python scripts/smoke_test.py --device cuda         # GPU check on EC2
+    python scripts/smoke_test.py --device cuda         # GPU check on AWS (fails on CPU)
 
 Exits non-zero if any check fails, so it works as a deployment gate.
 """
@@ -19,6 +20,7 @@ Exits non-zero if any check fails, so it works as a deployment gate.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 import time
@@ -29,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 import cv2  # noqa: E402
 
-from app.config import EvalConfig, InferenceConfig  # noqa: E402
+from app.config import PINNED_MODEL_REVISION, EvalConfig, InferenceConfig  # noqa: E402
 from app.detector import load_detector  # noqa: E402
 from app.pipeline import (  # noqa: E402
     build_comparison_preview,
@@ -68,7 +70,12 @@ def main() -> int:
 
     for path in (args.real, args.generated):
         if not Path(path).exists():
-            print(f"missing input {path}\nGenerate one with scripts/make_sample_videos.py", file=sys.stderr)
+            print(
+                f"missing input {path}\n"
+                f"Build the smoke-test pair first:  python scripts/prepare_smoke_samples.py\n"
+                f"(in Docker: docker compose run --rm recog-mock python scripts/prepare_smoke_samples.py)",
+                file=sys.stderr,
+            )
             return 2
 
     print("=" * 72)
@@ -82,7 +89,11 @@ def main() -> int:
     check(info["target_label_id"] is not None, "person class resolved from the checkpoint label map",
           f"id={info['target_label_id']}")
     check(info["raw_score_floor"] == 0.05, "raw score floor is the fixed 0.05")
-    if args.device == "cuda":
+    check(info.get("model_revision_requested") == PINNED_MODEL_REVISION,
+          "model revision is the pinned commit SHA", str(info.get("model_revision_requested")))
+    check(info.get("model_revision_loaded") == PINNED_MODEL_REVISION,
+          "loaded snapshot is the pinned commit SHA", str(info.get("model_revision_loaded")))
+    if args.device.startswith("cuda"):
         check(str(info["device"]).startswith("cuda"), "running on GPU as requested")
 
     print()
@@ -130,6 +141,13 @@ def main() -> int:
         + strict.summary.n_excluded_out_of_range,
         "excluded samples are accounted for, not dropped",
     )
+    rr = strict.summary.detection_retention_rate
+    check(rr is None or 0.0 <= rr <= 1.0, "detection retention rate is in range",
+          "n/a" if rr is None else f"{rr:.3f}")
+    print(f"  single-target samples: {strict.summary.n_single_target}, "
+          f"ambiguous: {strict.summary.n_ambiguous}, IoU=0: {strict.summary.n_single_target_iou_zero}")
+    check(strict.summary.n_single_target + strict.summary.n_ambiguous == strict.summary.n_both,
+          "both-detected samples split into single-target + ambiguous")
     if strict.summary.n_matched_pairs:
         check(
             0.0 <= strict.summary.stats["iou_mean"] <= 1.0,
@@ -177,6 +195,10 @@ def main() -> int:
     check({"frames.csv", "summary.csv", "detections.csv", "manifest.json"} <= names,
           "CSV + manifest exports were written")
     check(all(p.stat().st_size > 0 for p in files), "no export is empty")
+    manifest = json.loads((files[0].parent / "manifest.json").read_text(encoding="utf-8"))
+    commit = manifest.get("app_git_commit")
+    check(bool(commit), "manifest records the app git commit", str(commit))
+    check(manifest.get("model_revision") == PINNED_MODEL_REVISION, "manifest records the pinned model SHA")
     if not args.no_video:
         check(video is not None and video.exists() and video.stat().st_size > 0,
               "annotated MP4 was written")

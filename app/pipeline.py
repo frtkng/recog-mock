@@ -194,7 +194,8 @@ def _still_image_plan(real: MediaInfo, gen: MediaInfo) -> AlignmentPlan:
             Finding(
                 "warning",
                 f"resolutions differ: real={real.width}x{real.height}, generated={gen.width}x{gen.height}. "
-                f"Read center_distance_norm rather than the pixel distance.",
+                f"Geometric metrics (IoU, centre offsets, center_distance_norm) are disabled; "
+                f"only detection presence and confidence are compared.",
             )
         )
     return AlignmentPlan(
@@ -364,6 +365,8 @@ def evaluate_comparison(run: ComparisonRun, eval_cfg: EvalConfig) -> ComparisonR
     """Apply the user thresholds to the cached detections and score each sample."""
     plan = run.plan
     frame_size = (float(run.real.media.width), float(run.real.media.height))
+    # Requirement: never compare boxes across different rasters.
+    geometry_comparable = not plan.resolutions_differ
     frames: list[FrameEvaluation] = []
     real_filtered: list[list[Detection]] = []
     gen_filtered: list[list[Detection]] = []
@@ -396,6 +399,7 @@ def evaluate_comparison(run: ComparisonRun, eval_cfg: EvalConfig) -> ComparisonR
                 real_frame_index=real_index,
                 gen_frame_index=gen_index,
                 out_of_range=bool(plan.out_of_range[i]) or undecodable,
+                geometry_comparable=geometry_comparable,
             )
         )
 
@@ -482,15 +486,28 @@ def single_manifest(run: SingleRun, result: SingleResult) -> dict[str, Any]:
 # Rendering & export
 # --------------------------------------------------------------------------
 
-def _status_caption(frame: FrameEvaluation) -> str:
+def _status_caption(frame: FrameEvaluation, *, single_target_mode: bool = True) -> str:
     if frame.status is DetectionStatus.NEITHER:
         return "no person in either stream — excluded"
     if frame.status is DetectionStatus.OUT_OF_RANGE:
         return "no counterpart frame — excluded"
+    # No ground truth: describe the disagreement, do not call it a miss / FP.
     if frame.status is DetectionStatus.REAL_ONLY:
-        return "MISSED in generated"
+        return "detected in real only"
     if frame.status is DetectionStatus.GEN_ONLY:
-        return "FALSE POSITIVE in generated"
+        return "detected in generated only"
+    if single_target_mode:
+        st = frame.single_target
+        if st is None:
+            return f"ambiguous: {frame.n_real} real / {frame.n_gen} generated detections"
+        if st.iou is None:
+            return f"single target | geometry n/a (resolution differs) | dconf {st.conf_diff:+.3f}"
+        return (
+            f"single target | IoU {st.iou:.3f} | dc {st.center_distance:.1f}px "
+            f"| dconf {st.conf_diff:+.3f}"
+        )
+    if not frame.geometry_comparable:
+        return "both detected | geometry n/a (resolution differs)"
     if frame.primary is None:
         return "both detected, no box match"
     p = frame.primary
@@ -506,6 +523,7 @@ def render_comparison_frame(
     *,
     fallback_size: tuple[int, int],
     overlay_counterpart: bool = True,
+    single_target_mode: bool = True,
 ) -> np.ndarray:
     """One side-by-side comparison frame with boxes, captions and metrics."""
     width, height = fallback_size
@@ -515,7 +533,8 @@ def render_comparison_frame(
     left = draw_detections(left, dets_real, color_bgr=COLOR_REAL_BGR, prefix="person")
     right = draw_detections(right, dets_gen, color_bgr=COLOR_GEN_BGR, prefix="person")
 
-    if overlay_counterpart:
+    # Never project one raster's boxes onto another of a different size.
+    if overlay_counterpart and frame.geometry_comparable:
         # Thin ghost of the other stream's boxes, so a localisation gap is visible.
         gen_size = (right.shape[1], right.shape[0])
         real_size = (left.shape[1], left.shape[0])
@@ -532,7 +551,7 @@ def render_comparison_frame(
     return add_banner(
         joined,
         f"t={frame.timestamp_sec:6.3f}s  [{frame.status.value}]",
-        _status_caption(frame),
+        _status_caption(frame, single_target_mode=single_target_mode),
         height=30,
         color_bgr=(20, 20, 20),
     )
@@ -581,6 +600,7 @@ def build_comparison_preview(
         result.real_filtered[sample_index], result.gen_filtered[sample_index],
         frame,
         fallback_size=(run.real.media.width or 640, run.real.media.height or 360),
+        single_target_mode=result.eval_cfg.single_target_mode,
     )
     return rendered, sample_index
 
@@ -656,6 +676,7 @@ def _write_comparison_video(
                 result.real_filtered[i], result.gen_filtered[i],
                 result.frames[i],
                 fallback_size=fallback,
+                single_target_mode=result.eval_cfg.single_target_mode,
             )
             writer.write(rendered)
             if i % 10 == 0:

@@ -15,10 +15,24 @@ import sys
 
 # Must precede the gradio import; app/__init__ sets the telemetry opt-outs.
 import app  # noqa: F401
-from app.config import APP_NAME, APP_VERSION, InferenceConfig
+from app.config import APP_NAME, APP_VERSION, InferenceConfig, app_git_info, offline_settings
 from app.detector import load_detector
+from app.housekeeping import (
+    OutputDirError,
+    check_writable,
+    output_retention_days,
+    purge_old_runs,
+    upload_cache_policy,
+)
+from app.report import OUTPUT_ROOT
 
 LOG_FORMAT = "%(asctime)s %(levelname)-7s %(name)s: %(message)s"
+
+_TRUE = {"1", "true", "yes", "on"}
+
+
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in _TRUE
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -34,8 +48,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="inference device (default auto: CUDA when available)")
     parser.add_argument("--batch-size", type=int, default=int(os.environ.get("RECOG_BATCH_SIZE", "8")),
                         help="frames per forward pass (default 8)")
-    parser.add_argument("--require-gpu", action="store_true",
-                        help="refuse to start on CPU (use in the EC2 deployment)")
+    parser.add_argument("--require-gpu", action="store_true", default=_env_flag("RECOG_REQUIRE_GPU"),
+                        help="refuse to start unless inference runs on CUDA "
+                             "(default on in the Docker image via RECOG_REQUIRE_GPU=1)")
     parser.add_argument("--auth", default=os.environ.get("RECOG_AUTH", ""),
                         help="optional 'user:password' basic auth")
     parser.add_argument("--max-file-size", default=os.environ.get("RECOG_MAX_FILE_SIZE", "2gb"),
@@ -50,10 +65,31 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=getattr(logging, args.log_level.upper(), logging.INFO), format=LOG_FORMAT)
     log = logging.getLogger("main")
 
+    # Fail fast on an unwritable output directory -- before minutes of model loading.
+    try:
+        check_writable(OUTPUT_ROOT)
+    except OutputDirError as exc:
+        log.error("%s", exc)
+        return 3
+    purge_old_runs(OUTPUT_ROOT, output_retention_days())
+
+    git = app_git_info()
+    log.info("app %s git=%s (source=%s, dirty=%s)", APP_VERSION, git["commit"], git["source"], git["dirty"])
+    log.info("network: %s", offline_settings())
+
+    if args.require_gpu and args.device == "cpu":
+        log.error("--require-gpu conflicts with --device cpu")
+        return 2
+
     cfg = InferenceConfig(device=args.device, batch_size=args.batch_size)
 
-    log.info("loading %s on device=%s ...", cfg.model_id, cfg.device)
-    detector = load_detector(cfg)
+    log.info("loading %s@%s on device=%s ...", cfg.model_id, cfg.revision, cfg.device)
+    try:
+        detector = load_detector(cfg)
+    except RuntimeError as exc:
+        # resolve_device("cuda") raises when CUDA is unavailable.
+        log.error("model load failed: %s", exc)
+        return 2
     info = detector.resolved_info()
     log.info("model ready: device=%s (%s), target=%s id=%s",
              info["device"], info["device_name"], info["target_class"], info["target_label_id"])
@@ -66,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from app.ui import build_ui, launch_kwargs
 
-    demo = build_ui(detector)
+    demo = build_ui(detector, delete_cache=upload_cache_policy())
     auth = None
     if args.auth:
         user, _, password = args.auth.partition(":")

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
@@ -39,6 +40,26 @@ def resolve_device(requested: str = "auto") -> str:
             "Use --device cpu, or fix the CUDA/driver setup (see README)."
         )
     return requested
+
+
+def _loaded_snapshot_commit(model_id: str, revision: str) -> str | None:
+    """Commit SHA of the cached snapshot ``from_pretrained`` read from.
+
+    The HF cache stores each download under ``snapshots/<commit-sha>/``, so the
+    directory name is the authoritative commit of the files that were loaded.
+    Returns None if it cannot be determined (e.g. a local directory model).
+    """
+    try:
+        from huggingface_hub import try_to_load_from_cache
+
+        path = try_to_load_from_cache(model_id, "config.json", revision=revision)
+        if isinstance(path, str):
+            parts = Path(path).parts
+            if "snapshots" in parts:
+                return parts[parts.index("snapshots") + 1]
+    except Exception:  # pragma: no cover - environment dependent
+        logger.debug("could not resolve the loaded snapshot commit", exc_info=True)
+    return None
 
 
 class PersonDetector:
@@ -70,6 +91,15 @@ class PersonDetector:
         )
         self.model.to(self.device)
         self.model.eval()
+
+        # Prove the weights on disk are the pinned commit, not whatever a
+        # mutable ref happened to resolve to.
+        self.loaded_commit_hash = _loaded_snapshot_commit(self.cfg.model_id, self.cfg.revision)
+        if self.loaded_commit_hash and self.loaded_commit_hash != self.cfg.revision:
+            raise RuntimeError(
+                f"loaded model snapshot {self.loaded_commit_hash} != pinned revision "
+                f"{self.cfg.revision}; refusing to run with unpinned weights"
+            )
 
         self.id2label: dict[int, str] = {
             int(k): str(v) for k, v in self.model.config.id2label.items()
@@ -123,6 +153,8 @@ class PersonDetector:
             "target_class": self.cfg.target_class,
             "target_label_id": self.target_label_id,
             "raw_score_floor": self.cfg.raw_score_floor,
+            "model_revision_requested": self.cfg.revision,
+            "model_revision_loaded": self.loaded_commit_hash,
             "cudnn_deterministic": bool(torch.backends.cudnn.deterministic),
             "cudnn_benchmark": bool(torch.backends.cudnn.benchmark),
         }

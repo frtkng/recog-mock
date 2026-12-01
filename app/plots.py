@@ -61,8 +61,8 @@ LABEL_GEN = "NuRec generated"
 #: Written labels + reserved status colours for the frame-status timeline.
 STATUS_DISPLAY: dict[DetectionStatus, tuple[str, str]] = {
     DetectionStatus.BOTH: ("both detected", "good"),
-    DetectionStatus.REAL_ONLY: ("real only — generated missed", "critical"),
-    DetectionStatus.GEN_ONLY: ("generated only — false positive", "serious"),
+    DetectionStatus.REAL_ONLY: ("detected in real only", "critical"),
+    DetectionStatus.GEN_ONLY: ("detected in generated only", "serious"),
     DetectionStatus.NEITHER: ("neither — excluded", "muted"),
     DetectionStatus.OUT_OF_RANGE: ("no counterpart — excluded", "muted"),
 }
@@ -173,9 +173,13 @@ def build_timeseries_figure(
     score_threshold: float,
     iou_threshold: float,
     normalized_distance: bool = False,
+    single_target_mode: bool = False,
     mode: str = "light",
 ) -> go.Figure:
     """Three stacked panels over a shared time axis.
+
+    ``single_target_mode`` plots the Single Target figures (1:1 frames, no IoU
+    gate, IoU 0 included) instead of the IoU-matched primary pair.
 
     Panel 1 IoU, panel 2 centre distance, panel 3 the two confidences. Gaps are
     real gaps: a frame with no matched pair breaks the line rather than being
@@ -186,15 +190,13 @@ def build_timeseries_figure(
         return empty_figure("No frames evaluated yet.", mode)
 
     t = [f.timestamp_sec for f in frames]
-    iou = [f.primary.iou if f.primary else None for f in frames]
+    source = [(f.single_target if single_target_mode else f.primary) for f in frames]
+    iou = [m.iou if m is not None else None for m in source]
     if normalized_distance:
-        dist = [
-            f.primary.center_distance_norm if (f.primary and f.primary.center_distance_norm is not None) else None
-            for f in frames
-        ]
+        dist = [m.center_distance_norm if m is not None else None for m in source]
         dist_title = "Centre distance (frame diagonals)"
     else:
-        dist = [f.primary.center_distance if f.primary else None for f in frames]
+        dist = [m.center_distance if m is not None else None for m in source]
         dist_title = "Centre distance (px)"
     conf_real = [f.top_conf_real for f in frames]
     conf_gen = [f.top_conf_gen for f in frames]
@@ -242,13 +244,15 @@ def build_timeseries_figure(
         row=3, col=1,
     )
 
-    # Reference hairlines for the two operating thresholds.
-    fig.add_hline(
-        y=iou_threshold, row=1, col=1, line={"color": theme.axis, "width": 1, "dash": "dot"},
-        annotation_text=f"match threshold {iou_threshold:.2f}",
-        annotation_position="top right",
-        annotation_font={"size": 10, "color": theme.ink2},
-    )
+    # Reference hairlines for the operating thresholds. The IoU match gate
+    # does not apply in Single Target Mode, so it is not drawn there.
+    if not single_target_mode:
+        fig.add_hline(
+            y=iou_threshold, row=1, col=1, line={"color": theme.axis, "width": 1, "dash": "dot"},
+            annotation_text=f"match threshold {iou_threshold:.2f}",
+            annotation_position="top right",
+            annotation_font={"size": 10, "color": theme.ink2},
+        )
     fig.add_hline(
         y=score_threshold, row=3, col=1, line={"color": theme.axis, "width": 1, "dash": "dot"},
         annotation_text=f"confidence threshold {score_threshold:.2f}",
@@ -258,8 +262,15 @@ def build_timeseries_figure(
 
     _base_layout(
         fig, theme, height=640,
-        title="Recognition agreement over time",
-        subtitle="Breaks in a line are frames with no matched person — not interpolated.",
+        title=(
+            "Recognition agreement over time — Single Target Mode"
+            if single_target_mode else "Recognition agreement over time — IoU matching"
+        ),
+        subtitle=(
+            "Breaks are frames without exactly one detection per stream (or no geometry) — not interpolated."
+            if single_target_mode
+            else "Breaks in a line are frames with no matched person — not interpolated."
+        ),
         margin={"l": 78, "r": 152, "t": 92, "b": 112},
         legend_y=-0.22,
     )
