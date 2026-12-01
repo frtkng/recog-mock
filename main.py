@@ -89,6 +89,13 @@ def main(argv: list[str] | None = None) -> int:
     except RuntimeError as exc:
         # resolve_device("cuda") raises when CUDA is unavailable.
         log.error("model load failed: %s", exc)
+        if args.require_gpu:
+            log.error(
+                "GPU is required in this deployment (--require-gpu / RECOG_REQUIRE_GPU=1); "
+                "CPU fallback is disabled. Check `nvidia-smi` on the host and that the "
+                "container was started with GPU access (docker compose GPU reservation "
+                "or `docker run --gpus all`)."
+            )
         return 2
     info = detector.resolved_info()
     log.info("model ready: device=%s (%s), target=%s id=%s",

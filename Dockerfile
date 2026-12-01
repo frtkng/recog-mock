@@ -58,6 +58,12 @@ ENV RECOG_MODEL_REVISION=${MODEL_REVISION} \
     HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1
 
+# Test runner for the in-image deployment gate (`python -m pytest`, see
+# docs/deploy_ec2.md section 6), so it works without network at run time.
+# Installed after the model layer so adding it does not refetch the weights.
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
 COPY app/ ./app/
 COPY scripts/ ./scripts/
 COPY tests/ ./tests/

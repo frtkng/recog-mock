@@ -65,6 +65,14 @@ def test_compose_requires_gpu():
     assert "driver: nvidia" in COMPOSE and "capabilities: [gpu]" in COMPOSE
 
 
+def test_image_ships_the_test_runner_for_the_deploy_gate():
+    # docs/deploy_ec2.md runs `python -m pytest` inside the image (found missing on AWS).
+    assert re.search(r"pip install .*-r requirements-dev\.txt", DOCKERFILE)
+    assert "pytest==" in (ROOT / "requirements-dev.txt").read_text()
+    # ...and after the model prefetch, so it never invalidates the weight layer.
+    assert DOCKERFILE.index("requirements-dev.txt") > DOCKERFILE.index("prefetched")
+
+
 def test_main_reads_require_gpu_from_env(monkeypatch):
     import main
 
@@ -80,6 +88,24 @@ def test_main_rejects_require_gpu_with_cpu(monkeypatch, tmp_path):
     monkeypatch.setattr(main, "OUTPUT_ROOT", tmp_path)
     monkeypatch.setattr(main, "load_detector", lambda *a, **k: pytest.fail("must not load the model"))
     assert main.main(["--require-gpu", "--device", "cpu"]) == 2
+
+
+def test_main_reports_missing_gpu_as_error_without_cpu_fallback(monkeypatch, tmp_path, caplog):
+    """Observed on AWS: a container started without --gpus must exit 2, never run on CPU."""
+    import main
+
+    calls = []
+
+    def no_cuda(cfg):
+        calls.append(cfg.device)
+        raise RuntimeError("device='cuda' was requested but torch.cuda.is_available() is False.")
+
+    monkeypatch.setattr(main, "OUTPUT_ROOT", tmp_path)
+    monkeypatch.setattr(main, "load_detector", no_cuda)
+    with caplog.at_level("ERROR"):
+        assert main.main(["--require-gpu", "--device", "cuda"]) == 2
+    assert calls == ["cuda"]                      # exactly one attempt, no CPU retry
+    assert "CPU fallback is disabled" in caplog.text
 
 
 def test_main_fails_fast_on_unwritable_outputs(monkeypatch, tmp_path):
@@ -155,6 +181,11 @@ def test_no_aws_account_specific_values_in_the_repo(pattern, what):
 
 
 def test_gitignore_excludes_environment_files():
-    gitignore = (ROOT / ".gitignore").read_text()
+    path = ROOT / ".gitignore"
+    if not path.exists() and not (ROOT / ".git").exists():
+        # Running inside the Docker image: VCS files are not copied in.
+        # In a source checkout a missing .gitignore is still a failure.
+        pytest.skip("not a source checkout (no .git / .gitignore)")
+    gitignore = path.read_text()
     for entry in ("*.env", ".aws/", "*.pem", "*.tfvars"):
         assert entry in gitignore
