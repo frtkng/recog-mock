@@ -110,6 +110,12 @@ def main(argv: list[str] | None = None) -> int:
     if not str(info["device"]).startswith("cuda"):
         log.warning("running on CPU — video evaluation will be slow. Pass --device cuda on a GPU host.")
 
+    # Before listening, so the first user request is not the slow one (see warmup()).
+    if os.environ.get("RECOG_WARMUP", "1").strip().lower() not in {"0", "false", "no", "off"}:
+        seconds = detector.warmup()
+        log.info("warm-up inference (1 frame + batch of %d) on %s: %.2fs",
+                 args.batch_size, info["device"], seconds)
+
     from app.ui import build_ui, launch_kwargs
 
     demo = build_ui(detector, delete_cache=upload_cache_policy())

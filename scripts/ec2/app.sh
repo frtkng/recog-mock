@@ -32,7 +32,8 @@ wait_healthy() {
     sleep 5
   done
   [ -n "$cid" ] || { echo "error: container not running" >&2; return 1; }
-  for _ in $(seq 1 60); do
+  # Up to 10 min: after an EC2 stop/start the app took 3.5 min to listen, plus warm-up.
+  for _ in $(seq 1 120); do
     status="$(docker inspect -f '{{.State.Health.Status}}' "$cid" 2>/dev/null || echo gone)"
     case "$status" in
       healthy) echo "healthy: http://127.0.0.1:7860 (commit $GIT_COMMIT)"; return 0 ;;

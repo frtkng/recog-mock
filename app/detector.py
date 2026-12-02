@@ -217,6 +217,28 @@ class PersonDetector:
         """Single-image convenience wrapper."""
         return self.detect_batch([image])[0]
 
+    def warmup(self) -> float:
+        """Pay for the first forward passes now, before the first request.
+
+        Loading the weights does not initialise CUDA kernels, cuDNN or cuBLAS; the
+        first inference does. Right after an EC2 stop/start (cold disk cache) that
+        first request took 54 s on a g4dn.xlarge, against 0.06 s once warm. One
+        single-frame pass (still images) and one full batch (videos) cover both UI
+        paths. Returns the seconds spent; the results are discarded.
+        """
+        import time
+
+        import torch
+
+        started = time.perf_counter()
+        frame = np.zeros((480, 640, 3), dtype=np.uint8)
+        self.detect_batch([frame])
+        if self.cfg.batch_size > 1:
+            self.detect_batch([frame] * self.cfg.batch_size)
+        if str(self.device).startswith("cuda"):
+            torch.cuda.synchronize()
+        return time.perf_counter() - started
+
     def detect_frames(
         self,
         frames: Sequence[np.ndarray],

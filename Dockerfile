@@ -103,7 +103,9 @@ USER ${APP_UID}:${APP_GID}
 
 EXPOSE 7860
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+# Start-up after an EC2 stop/start (cold disk) measured 3.5 min to listening, plus
+# the ~1 min warm-up inference; failures inside the start period do not count.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=600s --retries=3 \
     CMD curl -fsS http://127.0.0.1:7860/ > /dev/null || exit 1
 
 # 0.0.0.0 inside the container only; the port is published on the host's
