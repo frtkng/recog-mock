@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import re
 import sys
 import time
 import traceback
@@ -30,6 +31,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
 from playwright.sync_api import Page, expect, sync_playwright
+from playwright.sync_api import TimeoutError as PWTimeout
 
 #: Element ids this script relies on (app/ui.py defines them; a unit test keeps them in sync).
 ELEMENT_IDS = (
@@ -84,21 +86,30 @@ class Run:
         self.results["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         self.results["passed"] = sum(c["pass"] for s in self.results["steps"] for c in s["checks"])
         self.results["total"] = sum(len(s["checks"]) for s in self.results["steps"])
-        (self.out / "results.json").write_text(json.dumps(self.results, indent=2, ensure_ascii=False))
+        (self.out / "results.json").write_text(json.dumps(self.results, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 # ------------------------------------------------------------------ page helpers
 
 def upload(page: Page, elem_id: str, path: Path) -> float:
-    """Choose a file in the component's file input; return seconds until the upload POST finished."""
+    """Choose a file in the component's file input; return seconds until the upload POST finished.
+
+    A gr.File that already holds a file shows a preview instead of the file input,
+    so clear it first with its clear (x) button, as a user would.
+    """
+    comp = page.locator(f"#{elem_id}")
+    if comp.locator("input[type=file]").count() == 0:
+        comp.locator("button.icon-button").first.click()
+        comp.locator("input[type=file]").wait_for(state="attached", timeout=30_000)
     t0 = time.perf_counter()
-    with page.expect_response(lambda r: "/gradio_api/upload" in r.url and r.request.method == "POST",
-                              timeout=LONG) as info:
-        page.locator(f"#{elem_id} input[type=file]").set_input_files(str(path))
+    with page.expect_response(lambda r: r.url.split("?")[0].endswith("/gradio_api/upload")
+                              and r.request.method == "POST", timeout=LONG) as info:
+        comp.locator("input[type=file]").set_input_files(str(path))
     if not info.value.ok:
         raise RuntimeError(f"upload of {path.name} failed: HTTP {info.value.status}")
     elapsed = time.perf_counter() - t0
-    expect(page.locator(f"#{elem_id}")).to_contain_text(path.name, timeout=60_000)
+    # the preview renders the name as separate stem / extension spans; match the attribute
+    expect(comp.locator(f'td.filename[aria-label="{path.name}"]')).to_be_attached(timeout=60_000)
     return elapsed
 
 
@@ -106,11 +117,23 @@ def text_of(page: Page, elem_id: str) -> str:
     return page.locator(f"#{elem_id}").inner_text()
 
 
-def wait_changed(page: Page, elem_id: str, before: str, timeout: int = LONG) -> None:
-    page.wait_for_function(
-        "([id, prev]) => { const e = document.getElementById(id); return e && e.innerText.trim() && e.innerText !== prev; }",
-        arg=[elem_id, before], timeout=timeout,
-    )
+def run_job(page: Page, action, watch_id: str, timeout: int = LONG) -> float:
+    """Trigger an event and wait until Gradio finished updating `watch_id`; return seconds.
+
+    Every output component carries a status tracker that loses its `hide` class
+    while the event runs and gets it back when the result is rendered.
+    """
+    tracker = f"#{watch_id} [data-testid=status-tracker]"
+    busy = "sel => { const t = document.querySelector(sel); return !!t && !t.classList.contains('hide'); }"
+    idle = "sel => { const t = document.querySelector(sel); return !t || t.classList.contains('hide'); }"
+    t0 = time.perf_counter()
+    action()
+    try:
+        page.wait_for_function(busy, arg=tracker, timeout=15_000)
+    except PWTimeout:
+        pass   # finished before the first poll
+    page.wait_for_function(idle, arg=tracker, timeout=timeout)
+    return time.perf_counter() - t0
 
 
 def fetch(page: Page, url: str, dest_dir: Path) -> tuple[Path, int, float]:
@@ -155,17 +178,6 @@ def video_state(page: Page, elem_id: str, timeout: int = 120_000) -> dict:
     )
 
 
-def set_slider_with_mouse(page: Page, elem_id: str, target: float, lo: float, hi: float) -> float:
-    """Click on the slider track where `target` sits, as a user would; return the value the page took."""
-    rng = page.locator(f"#{elem_id} input[type=range]")
-    box = rng.bounding_box()
-    frac = (target - lo) / (hi - lo)
-    thumb = 16  # px; the track's usable width excludes roughly one thumb
-    x = box["x"] + thumb / 2 + frac * (box["width"] - thumb)
-    page.mouse.click(x, box["y"] + box["height"] / 2)
-    return float(rng.input_value())
-
-
 def open_tab(page: Page, name: str) -> None:
     page.get_by_role("tab", name=name).click()
 
@@ -175,7 +187,8 @@ def open_tab(page: Page, name: str) -> None:
 def step_home(run: Run, page: Page, url: str) -> None:
     run.begin("home", "Open the app in the browser")
     t0 = time.perf_counter()
-    page.goto(url, wait_until="networkidle", timeout=180_000)
+    # Not "networkidle": the Gradio page keeps a connection open, so that state never comes.
+    page.goto(url, wait_until="domcontentloaded", timeout=180_000)
     expect(page.locator("#run-info")).to_be_visible(timeout=120_000)
     run.timing("page_load", time.perf_counter() - t0)
     info = text_of(page, "run-info")
@@ -192,26 +205,25 @@ def step_single(run: Run, page: Page, inputs: Path, name: str, file: str, *, exp
     run.begin(name, f"Single input: {file}")
     open_tab(page, "Single input")
     run.timing("upload", upload(page, "single-file", inputs / file))
-    before = text_of(page, "single-md")
-    t0 = time.perf_counter()
-    page.locator("#single-btn").click()
-    wait_changed(page, "single-md", before)
-    expect(page.locator("#single-md")).to_contain_text("Detection summary", timeout=LONG)
-    run.timing("process_click_to_result", time.perf_counter() - t0)
+    run.timing("process_click_to_result",
+               run_job(page, lambda: page.locator("#single-btn").click(), "single-md"))
     summary = text_of(page, "single-md")
     run.step["notes"]["summary"] = summary
-    run.check("summary rendered", "Detection summary" in summary)
+    run.check("summary rendered for this file", "Detection summary" in summary and file in summary)
     img = page.locator("#single-image img")
     run.check("annotated frame (BBox + 'person <conf>') shown", img.count() > 0 and img.first.is_visible())
-    page.get_by_role("button", name="Detections").click()
     table = page.locator("#single-table")
+    if not table.is_visible():
+        page.get_by_role("button", name="Detections").click()
     expect(table).to_contain_text("person", timeout=30_000)
-    rows = page.eval_on_selector_all("#single-table tbody tr", "rs => rs.map(r => r.innerText)")
-    run.step["notes"]["table_rows"] = rows[:20]
-    run.check("detections table lists category 'person' with confidence", any("person" in r for r in rows),
-              f"{len(rows)} row(s)")
+    text = table.inner_text()
+    n_person = len(re.findall(r"\bperson\b", text))
+    confs = [float(x) for x in re.findall(r"\bperson\s+(0\.\d+)", text)]
+    run.step["notes"]["table_excerpt"] = text[:1500]
+    run.check("detections table lists category 'person' with its confidence", n_person > 0 and len(confs) == n_person,
+              f"{n_person} row(s), confidences {confs[:5]}")
     if expect_persons is not None:
-        run.check(f"{expect_persons} person(s) detected", len(rows) == expect_persons, f"rows={len(rows)}")
+        run.check(f"{expect_persons} person(s) detected", n_person == expect_persons, f"rows={n_person}")
     if video:
         state = video_state(page, "single-video")
         run.step["notes"]["video"] = state
@@ -231,12 +243,9 @@ def step_compare(run: Run, page: Page, inputs: Path, name: str, real: str, gen: 
     open_tab(page, "Real vs generated")
     run.timing("upload_real", upload(page, "real-file", inputs / real))
     run.timing("upload_gen", upload(page, "gen-file", inputs / gen))
-    before = text_of(page, "summary-md")
-    t0 = time.perf_counter()
-    page.locator("#run-btn").click()
-    wait_changed(page, "summary-md", before)
-    expect(page.locator("#summary-md")).to_contain_text("Agreement summary", timeout=LONG)
-    run.timing("process_click_to_result", time.perf_counter() - t0)
+    run.timing("process_click_to_result",
+               run_job(page, lambda: page.locator("#run-btn").click(), "summary-md"))
+    expect(page.locator("#summary-md")).to_contain_text("Agreement summary", timeout=60_000)
     summary = text_of(page, "summary-md")
     run.step["notes"]["status"] = text_of(page, "status-md")
     run.step["notes"]["alignment"] = text_of(page, "alignment-md")
@@ -264,26 +273,29 @@ def step_compare(run: Run, page: Page, inputs: Path, name: str, real: str, gen: 
     return summary
 
 
+def set_threshold(page: Page, value: float) -> None:
+    """Type the value into the slider's number box and leave it (Tab), as a user would.
+
+    Gradio's slider re-evaluates on 'release', which it fires on pointer-up over
+    the track or when the number box loses focus.
+    """
+    box = page.locator("#score-slider input[type=number]")
+    box.fill(f"{value:.2f}")
+    box.press("Tab")
+
+
 def step_threshold(run: Run, page: Page) -> None:
-    run.begin("threshold", "Move the confidence slider: 0.50 -> 0.30 -> 0.50 (no re-inference)")
+    run.begin("threshold", "Change the confidence threshold 0.50 -> 0.30 -> 0.50 (no re-inference)")
     before = text_of(page, "summary-md")
-    t0 = time.perf_counter()
-    value = set_slider_with_mouse(page, "score-slider", 0.30, 0.05, 0.95)
-    wait_changed(page, "summary-md", before, timeout=120_000)
-    run.timing("rescore_to_0.30", time.perf_counter() - t0)
+    run.timing("rescore_to_0.30", run_job(page, lambda: set_threshold(page, 0.30), "summary-md", timeout=120_000))
     after = text_of(page, "summary-md")
-    run.step["notes"].update({"value_set": value, "summary_at_low": after})
-    run.check("summary re-evaluated after the slider moved", after != before, f"slider={value:.2f}")
+    value = float(page.locator("#score-slider input[type=range]").input_value())
+    run.step["notes"].update({"value_set": value, "summary_at_0.50": before, "summary_at_0.30": after})
+    run.check("slider moved to 0.30", abs(value - 0.30) < 1e-6, f"{value:.2f}")
+    run.check("summary re-evaluated (counts changed)", after != before)
     run.shot(page, "06_threshold_low")
-    t0 = time.perf_counter()
-    back = set_slider_with_mouse(page, "score-slider", 0.50, 0.05, 0.95)
-    if abs(back - 0.50) > 0.005:   # snap exactly back to the default the export expects
-        page.locator("#score-slider input[type=number]").fill("0.5")
-        page.locator("#score-slider input[type=number]").press("Enter")
-        page.locator("#score-slider input[type=range]").dispatch_event("pointerup")
-    wait_changed(page, "summary-md", after, timeout=120_000)
-    run.timing("rescore_back", time.perf_counter() - t0)
-    run.step["notes"]["value_restored"] = float(page.locator("#score-slider input[type=range]").input_value())
+    run.timing("rescore_back_to_0.50", run_job(page, lambda: set_threshold(page, 0.50), "summary-md", timeout=120_000))
+    run.check("back at 0.50 gives the original summary", text_of(page, "summary-md") == before)
 
 
 def step_export(run: Run, page: Page, name: str, shot: str) -> None:
@@ -291,12 +303,9 @@ def step_export(run: Run, page: Page, name: str, shot: str) -> None:
     cb = page.locator("#want-video input[type=checkbox]")
     if not cb.is_checked():
         cb.check()
-    before = text_of(page, "export-md")
-    t0 = time.perf_counter()
-    page.locator("#export-btn").click()
-    wait_changed(page, "export-md", before)
-    expect(page.locator("#export-files a[href]").first).to_be_attached(timeout=LONG)
-    run.timing("export_click_to_files", time.perf_counter() - t0)
+    run.timing("export_click_to_files",
+               run_job(page, lambda: page.locator("#export-btn").click(), "export-files"))
+    expect(page.locator("#export-files a[href]").first).to_be_attached(timeout=60_000)
     files = download_files(run, page, "export-files", name)
     for want in ("frames.csv", "summary.csv", "detections.csv", "manifest.json"):
         run.check(f"{want} downloaded and non-empty", files.get(want, 0) > 0, f"{files.get(want, 0)} B")
@@ -335,6 +344,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--skip-perf", action="store_true", help="skip the 20 s 1080p single + pair runs")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp932 / cp1252
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     inputs, out = Path(args.inputs), Path(args.out)
     run = Run(out)
 
@@ -342,7 +354,9 @@ def main(argv: list[str] | None = None) -> int:
         browser = p.chromium.launch(channel=args.channel or None, headless=not args.headed)
         run.results["browser_version"] = browser.version
         run.results["client_os"] = f"{platform.system()} {platform.release()} ({platform.version()})"
-        page = browser.new_page(viewport={"width": 1400, "height": 1000})
+        # English UI strings regardless of the PC's locale (button labels, number formats)
+        context = browser.new_context(viewport={"width": 1400, "height": 1000}, locale="en-US")
+        page = context.new_page()
         page.set_default_timeout(120_000)
         page.on("console", lambda m: m.type == "error" and run.results["console_errors"].append(m.text[:300]))
         steps = [

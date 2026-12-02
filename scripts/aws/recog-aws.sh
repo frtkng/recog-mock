@@ -20,7 +20,7 @@
 #   smoke               sample inputs + GPU smoke test + in-image unit tests
 #   app up|down|restart|status|logs [N]
 #   run FILE | run -c 'CMD'   run a shell script on the instance as $APP_USER
-#   tunnel [--windows]  forward localhost:$LOCAL_PORT -> instance 127.0.0.1:7860
+#   tunnel [--windows]  forward localhost:$LOCAL_PORT -> instance 127.0.0.1:$REMOTE_PORT (default 7860)
 #                       --windows: run the Windows session-manager-plugin.exe
 #                       ($WIN_SSM_PLUGIN) so the listener is on Windows' localhost
 #   status              instance state and app health
@@ -51,6 +51,7 @@ if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 : "${APP_USER:=ubuntu}"
 : "${REPO_URL:=https://github.com/frtkng/recog-mock.git}"
 : "${LOCAL_PORT:=7860}"
+: "${REMOTE_PORT:=7860}"
 : "${WIN_SSM_PLUGIN:=}"
 export AWS_REGION AWS_PAGER=""
 
@@ -244,12 +245,14 @@ EOF
     log "Windows plugin: the listener is on Windows' localhost:$LOCAL_PORT"
   fi
   command -v session-manager-plugin > /dev/null || die "session-manager-plugin not on PATH"
-  log "forwarding localhost:$LOCAL_PORT -> $iid 127.0.0.1:7860 (Ctrl+C to stop)"
-  aws_ ssm start-session --target "$iid" --document-name AWS-StartPortForwardingSession \
-    --parameters "{\"portNumber\":[\"7860\"],\"localPortNumber\":[\"$LOCAL_PORT\"]}" || true
-  # The plugin terminates its session on exit; make sure nothing is left open.
+  local reason; reason="$STACK tunnel $LOCAL_PORT-$REMOTE_PORT $$-$(date +%s)"
+  log "forwarding localhost:$LOCAL_PORT -> $iid 127.0.0.1:$REMOTE_PORT (Ctrl+C to stop)"
+  aws_ ssm start-session --target "$iid" --document-name AWS-StartPortForwardingSession --reason "$reason" \
+    --parameters "{\"portNumber\":[\"$REMOTE_PORT\"],\"localPortNumber\":[\"$LOCAL_PORT\"]}" || true
+  # The Linux plugin ends its own session; the Windows one has no credentials to do so.
+  # Close only the session this invocation opened (matched by its reason).
   for s in $(aws ssm describe-sessions --state Active --filters "key=Target,value=$iid" \
-             --query 'Sessions[].SessionId' --output text 2>/dev/null); do
+             --query "Sessions[?Reason=='$reason'].SessionId" --output text 2>/dev/null); do
     aws ssm terminate-session --session-id "$s" > /dev/null 2>&1 || true
   done
   [ -z "$bindir" ] || rm -rf "$bindir"

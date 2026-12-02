@@ -134,7 +134,7 @@ def _detections_dataframe(result: SingleResult) -> pd.DataFrame:
                 {
                     "sample": i, "t_sec": round(result.timestamps[i], 3),
                     "frame": result.frame_indices[i], "detection": None,
-                    "confidence": None, "x1": None, "y1": None, "x2": None, "y2": None,
+                    "label": None, "confidence": None, "x1": None, "y1": None, "x2": None, "y2": None,
                     "center_x": None, "center_y": None,
                 }
             )
@@ -145,7 +145,7 @@ def _detections_dataframe(result: SingleResult) -> pd.DataFrame:
                 {
                     "sample": i, "t_sec": round(result.timestamps[i], 3),
                     "frame": result.frame_indices[i], "detection": j,
-                    "confidence": round(det.score, 4),
+                    "label": det.label, "confidence": round(det.score, 4),
                     "x1": round(det.box[0], 1), "y1": round(det.box[1], 1),
                     "x2": round(det.box[2], 1), "y2": round(det.box[3], 1),
                     "center_x": round(cx, 1), "center_y": round(cy, 1),

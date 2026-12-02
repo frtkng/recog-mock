@@ -187,3 +187,18 @@ def test_each_inference_pass_logs_device_frames_and_timing(caplog, monkeypatch):
     lines = [r.getMessage() for r in caplog.records if r.getMessage().startswith("inference")]
     assert len(lines) == 1
     assert "3 frame(s) on cuda:0" in lines[0] and "ms/frame" in lines[0]
+
+
+def test_single_input_table_shows_category_and_confidence():
+    """The UI table lists the category next to each confidence (browser E2E checks it)."""
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    from app.ui import _detections_dataframe
+
+    result = SimpleNamespace(detections=[[det(0, 0, 10, 10, 0.9)], []], timestamps=[0.0, 0.1], frame_indices=[0, 1])
+    df = _detections_dataframe(result)
+    assert list(df.columns[:5]) == ["sample", "t_sec", "frame", "detection", "label"]
+    assert df.loc[0, "label"] == "person" and df.loc[0, "confidence"] == 0.9
+    assert pd.isna(df.loc[1, "label"])   # sample without detections is still listed
