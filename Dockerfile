@@ -13,7 +13,10 @@
 # The image is GPU-only by default (RECOG_DEVICE=cuda, RECOG_REQUIRE_GPU=1):
 # started without a usable GPU, it exits instead of silently running on CPU.
 #
-FROM python:3.12-slim-bookworm
+# Base image pinned by digest (linux/amd64 index of python:3.12-slim-bookworm as
+# pulled on 2026-12-02). Debian packages below still come from the current
+# bookworm archive at build time (ffmpeg 5.1.x then).
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 # FFmpeg is required to re-encode annotated output to browser-playable H.264;
 # OpenCV's bundled FFmpeg can decode but not encode it. libglib2.0-0 is the one
@@ -34,8 +37,9 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# constraints.txt pins every transitive dependency to the versions verified on AWS.
+COPY requirements.txt constraints.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
 
 # Bake the weights into the image at the *pinned commit SHA*, so the container
 # needs no network and cannot pick up different weights later.
@@ -62,7 +66,7 @@ ENV RECOG_MODEL_REVISION=${MODEL_REVISION} \
 # docs/deploy_ec2.md section 6), so it works without network at run time.
 # Installed after the model layer so adding it does not refetch the weights.
 COPY requirements-dev.txt .
-RUN pip install --no-cache-dir -r requirements-dev.txt
+RUN pip install --no-cache-dir -r requirements-dev.txt -c constraints.txt
 
 COPY app/ ./app/
 COPY scripts/ ./scripts/

@@ -162,3 +162,28 @@ def test_stream_run_reports_which_frames_still_need_inference():
     stream = StreamRun("real", media(), {0: [], 2: []})
     assert stream.missing([0, 1, 2, 3]) == [1, 3]
     assert stream.missing([0, 2]) == []
+
+
+def test_each_inference_pass_logs_device_frames_and_timing(caplog, monkeypatch):
+    """Evidence line for GPU runs: device, frame count, model vs total time."""
+    import numpy as np
+
+    from app import pipeline
+    from app.config import InferenceConfig
+
+    class FakeDetector:
+        cfg = InferenceConfig(batch_size=2)
+        device = "cuda:0"
+
+        def detect_batch(self, frames):
+            return [[det(0, 0, 10, 10)] for _ in frames]
+
+    frames = [np.zeros((4, 4, 3), np.uint8)] * 3
+    monkeypatch.setattr(pipeline, "iter_frames_at", lambda path, idx: iter(frames[: len(idx)]))
+    stream = StreamRun("real", media("real.mp4", frames=3))
+    with caplog.at_level("INFO", logger="app.pipeline"):
+        assert pipeline.ensure_detections(stream, FakeDetector(), [0, 1, 2]) == 3
+        assert pipeline.ensure_detections(stream, FakeDetector(), [0, 1, 2]) == 0  # cached: no line
+    lines = [r.getMessage() for r in caplog.records if r.getMessage().startswith("inference")]
+    assert len(lines) == 1
+    assert "3 frame(s) on cuda:0" in lines[0] and "ms/frame" in lines[0]

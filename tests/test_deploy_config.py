@@ -189,3 +189,59 @@ def test_gitignore_excludes_environment_files():
     gitignore = path.read_text()
     for entry in ("*.env", ".aws/", "*.pem", "*.tfvars"):
         assert entry in gitignore
+
+
+# ------------------------------------------------ dependency pinning (reproducibility)
+
+def _constraints() -> dict[str, str]:
+    pins = {}
+    for line in (ROOT / "constraints.txt").read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "==" in line:
+            name, version = line.split("==", 1)
+            pins[re.sub(r"[-_.]+", "-", name).lower()] = version
+    return pins
+
+
+def test_dockerfile_base_image_is_pinned_by_digest():
+    assert re.search(r"^FROM python:3\.12-slim-bookworm@sha256:[0-9a-f]{64}$", DOCKERFILE, re.M)
+
+
+def test_dockerfile_installs_every_requirement_file_with_the_constraints():
+    installs = re.findall(r"pip install [^\n]*-r (requirements[\w-]*\.txt)[^\n]*", DOCKERFILE)
+    assert sorted(installs) == ["requirements-dev.txt", "requirements.txt"]
+    for line in re.findall(r"pip install [^\n]*-r requirements[^\n]*", DOCKERFILE):
+        assert "-c constraints.txt" in line
+
+
+def test_constraints_agree_with_the_direct_requirements():
+    pins = _constraints()
+    assert "pip" not in pins
+    for req in ("requirements.txt", "requirements-dev.txt"):
+        for line in (ROOT / req).read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if "==" in line:
+                name, version = line.split("==", 1)
+                assert pins.get(re.sub(r"[-_.]+", "-", name).lower()) == version, line
+
+
+def test_installed_packages_match_the_constraints_inside_the_image():
+    """Runs for real only inside the container: the rebuilt image must resolve to the lock."""
+    import os
+    from importlib import metadata
+
+    if os.environ.get("RECOG_IN_CONTAINER") != "1":
+        pytest.skip("only meaningful inside the Docker image")
+    installed = {re.sub(r"[-_.]+", "-", d.metadata["Name"]).lower(): d.version for d in metadata.distributions()}
+    installed.pop("pip", None)
+    assert installed == _constraints()
+
+
+# ------------------------------------------------------------- browser E2E selectors
+
+def test_ui_defines_every_element_id_the_browser_e2e_uses():
+    e2e = (ROOT / "scripts" / "e2e" / "browser_e2e.py").read_text(encoding="utf-8")
+    ids = re.search(r"ELEMENT_IDS = \(([^)]*)\)", e2e).group(1)
+    ui = (ROOT / "app" / "ui.py").read_text(encoding="utf-8")
+    for elem_id in re.findall(r'"([\w-]+)"', ids):
+        assert f'elem_id="{elem_id}"' in ui, elem_id

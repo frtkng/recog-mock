@@ -16,6 +16,7 @@ floor. Consequences:
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Sequence
@@ -114,6 +115,8 @@ def ensure_detections(
     if not todo:
         return 0
 
+    t_start = time.perf_counter()
+    model_sec = 0.0
     lo, hi = progress_span
     batch_size = max(1, detector.cfg.batch_size)
     buffer_frames: list[np.ndarray] = []
@@ -124,7 +127,10 @@ def ensure_detections(
         nonlocal done
         if not buffer_frames:
             return
+        nonlocal model_sec
+        t0 = time.perf_counter()
         results = detector.detect_batch(buffer_frames)
+        model_sec += time.perf_counter() - t0
         for frame_index, dets in zip(buffer_indices, results):
             stream.detections[frame_index] = dets
         done += len(buffer_frames)
@@ -134,8 +140,11 @@ def ensure_detections(
 
     if stream.media.kind == "image":
         frame = read_image_rgb(stream.media.path)
+        t0 = time.perf_counter()
         stream.detections[0] = detector.detect(frame)
+        model_sec = time.perf_counter() - t0
         _tick(progress, hi, progress_label)
+        _log_inference(stream, detector, 1, model_sec, time.perf_counter() - t_start)
         return 1
 
     for frame_index, frame in zip(todo, iter_frames_at(stream.media.path, todo)):
@@ -147,7 +156,22 @@ def ensure_detections(
         if len(buffer_frames) >= batch_size:
             flush()
     flush()
+    _log_inference(stream, detector, len(todo), model_sec, time.perf_counter() - t_start)
     return len(todo)
+
+
+def _log_inference(stream: "StreamRun", detector: PersonDetector, n: int, model_sec: float, total_sec: float) -> None:
+    """One line per inference pass: which device, how many frames, model vs total time.
+
+    ``model`` is the detector call (pre-processing, forward pass, post-processing);
+    ``total`` adds frame decoding and scheduling -- the gap between the two is the
+    part a faster GPU would not remove.
+    """
+    logger.info(
+        "inference %s '%s': %d frame(s) on %s in %.2fs total, model %.2fs (%.1f ms/frame)",
+        stream.label, stream.media.name, n, getattr(detector, "device", "?"),
+        total_sec, model_sec, 1000.0 * model_sec / max(1, n),
+    )
 
 
 # --------------------------------------------------------------------------

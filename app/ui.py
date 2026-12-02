@@ -447,7 +447,8 @@ def build_ui(
     ) as demo:
         gr.Markdown(HEADER)
         gr.Markdown(
-            f"Model `{inference_cfg.model_id}` · device {device_badge} · "
+            elem_id="run-info",
+            value=f"Model `{inference_cfg.model_id}` · device {device_badge} · "
             f"raw score floor `{inference_cfg.raw_score_floor}` (fixed) · "
             f"FFmpeg {ffmpeg_badge} · app v{__version__}"
         )
@@ -456,119 +457,119 @@ def build_ui(
 
         with gr.Tabs():
             # ---------------------------------------------------- comparison
-            with gr.Tab("Real vs generated"):
+            with gr.Tab("Real vs generated", elem_id="tab-compare"):
                 with gr.Row():
-                    real_file = gr.File(
+                    real_file = gr.File(elem_id="real-file",
                         label="Real camera (image or MP4)",
                         file_types=["image", "video"], type="filepath",
                     )
-                    gen_file = gr.File(
+                    gen_file = gr.File(elem_id="gen-file",
                         label="NuRec generated (image or MP4)",
                         file_types=["image", "video"], type="filepath",
                     )
 
                 with gr.Accordion("Sampling & time alignment (applied by the Run button)", open=True):
                     with gr.Row():
-                        sample_fps = gr.Number(
+                        sample_fps = gr.Number(elem_id="sample-fps",
                             label="Evaluation rate (fps, 0 = min of both inputs)",
                             value=0, minimum=0, maximum=120, step=1,
                         )
-                        max_seconds = gr.Number(
+                        max_seconds = gr.Number(elem_id="max-seconds",
                             label="Max seconds (0 = whole overlap)",
                             value=0, minimum=0, step=1,
                         )
-                        offset_sec = gr.Number(
+                        offset_sec = gr.Number(elem_id="offset-sec",
                             label="Time offset applied to generated (s)",
                             value=0.0, step=0.1,
                         )
-                run_btn = gr.Button("Run evaluation", variant="primary")
+                run_btn = gr.Button("Run evaluation", elem_id="run-btn", variant="primary")
 
                 with gr.Row():
-                    score_slider = gr.Slider(
+                    score_slider = gr.Slider(elem_id="score-slider",
                         label="Confidence threshold (applies instantly — no re-inference)",
                         minimum=0.05, maximum=0.95, step=0.01, value=0.50,
                     )
-                    iou_slider = gr.Slider(
+                    iou_slider = gr.Slider(elem_id="iou-slider",
                         label="IoU match threshold (same person in both streams)",
                         minimum=0.05, maximum=0.95, step=0.05, value=0.30,
                     )
                 with gr.Row():
-                    single_target_mode = gr.Checkbox(
+                    single_target_mode = gr.Checkbox(elem_id="single-target-mode",
                         label="Single Target Mode — 1 detection per stream, IoU/centre/confidence "
                               "without the IoU gate (IoU 0 counts); multi-detection frames marked ambiguous",
                         value=True,
                     )
-                    normalized_distance = gr.Checkbox(
+                    normalized_distance = gr.Checkbox(elem_id="normalized-distance",
                         label="Plot centre distance as a fraction of the frame diagonal "
                               "(unit only; different resolutions are never compared)",
                         value=False,
                     )
 
-                status_md = gr.Markdown("Upload two inputs and press **Run evaluation**.")
+                status_md = gr.Markdown("Upload two inputs and press **Run evaluation**.", elem_id="status-md")
 
                 with gr.Accordion("Time correspondence check", open=True):
-                    alignment_md = gr.Markdown()
+                    alignment_md = gr.Markdown(elem_id="alignment-md")
 
-                summary_md = gr.Markdown()
-                status_plot = gr.Plot(label="Detection status timeline")
-                timeseries_plot = gr.Plot(label="Agreement over time")
+                summary_md = gr.Markdown(elem_id="summary-md")
+                status_plot = gr.Plot(elem_id="status-plot", label="Detection status timeline")
+                timeseries_plot = gr.Plot(elem_id="timeseries-plot", label="Agreement over time")
 
                 with gr.Accordion("Side-by-side frame viewer", open=True):
                     # Gradio requires minimum < maximum even while the slider is
                     # disabled; the run handler widens it to the real sample count.
-                    sample_slider = gr.Slider(
+                    sample_slider = gr.Slider(elem_id="sample-slider",
                         label="Sample index", minimum=0, maximum=1, step=1, value=0, interactive=False
                     )
-                    comparison_image = gr.Image(
+                    comparison_image = gr.Image(elem_id="comparison-image",
                         label="Real (blue) vs generated (orange); thin box = the other stream's detection",
                         type="numpy", height=420,
                     )
 
                 with gr.Accordion("Per-frame comparison table", open=False):
-                    frames_table = gr.Dataframe(
+                    frames_table = gr.Dataframe(elem_id="frames-table",
                         label=f"First {MAX_TABLE_ROWS} samples", wrap=False, interactive=False
                     )
 
                 with gr.Accordion("Export", open=True):
-                    want_video = gr.Checkbox(
+                    want_video = gr.Checkbox(elem_id="want-video",
                         label="Also render the annotated side-by-side MP4 (slower)", value=True
                     )
-                    export_btn = gr.Button("Export CSV + MP4")
-                    export_md = gr.Markdown()
-                    export_files = gr.File(label="CSV / JSON exports", file_count="multiple")
-                    export_video = gr.Video(label="Annotated comparison MP4")
+                    export_btn = gr.Button("Export CSV + MP4", elem_id="export-btn")
+                    export_md = gr.Markdown(elem_id="export-md")
+                    export_files = gr.File(elem_id="export-files", label="CSV / JSON exports", file_count="multiple")
+                    export_video = gr.Video(elem_id="export-video", label="Annotated comparison MP4")
 
             # -------------------------------------------------- single input
-            with gr.Tab("Single input"):
+            with gr.Tab("Single input", elem_id="tab-single"):
                 gr.Markdown(
                     "Detect `person` in one image or MP4 — useful for checking a clip "
                     "before comparing it."
                 )
-                single_file = gr.File(
+                single_file = gr.File(elem_id="single-file",
                     label="Image or MP4", file_types=["image", "video"], type="filepath"
                 )
                 with gr.Row():
-                    single_score = gr.Slider(
+                    single_score = gr.Slider(elem_id="single-score",
                         label="Confidence threshold", minimum=0.05, maximum=0.95, step=0.01, value=0.50
                     )
-                    single_fps = gr.Number(
+                    single_fps = gr.Number(elem_id="single-fps",
                         label="Evaluation rate (fps, 0 = native)", value=0, minimum=0, maximum=120, step=1
                     )
-                    single_max_seconds = gr.Number(
+                    single_max_seconds = gr.Number(elem_id="single-max-seconds",
                         label="Max seconds (0 = all)", value=0, minimum=0, step=1
                     )
-                single_video_cb = gr.Checkbox(label="Render annotated MP4", value=True)
-                single_btn = gr.Button("Run detection", variant="primary")
-                single_md = gr.Markdown()
+                single_video_cb = gr.Checkbox(elem_id="single-video-cb", label="Render annotated MP4", value=True)
+                single_btn = gr.Button("Run detection", elem_id="single-btn", variant="primary")
+                single_md = gr.Markdown(elem_id="single-md")
                 with gr.Row():
-                    single_image = gr.Image(label="Annotated frame", type="numpy", height=420)
-                    single_video = gr.Video(label="Annotated MP4")
+                    single_image = gr.Image(elem_id="single-image", label="Annotated frame", type="numpy", height=420)
+                    single_video = gr.Video(elem_id="single-video", label="Annotated MP4")
                 with gr.Accordion("Detections", open=False):
-                    single_table = gr.Dataframe(label="Per-detection rows", interactive=False)
-                single_files = gr.File(label="CSV / JSON exports", file_count="multiple")
+                    single_table = gr.Dataframe(elem_id="single-table", label="Per-detection rows", interactive=False)
+                single_files = gr.File(elem_id="single-files", label="CSV / JSON exports", file_count="multiple")
 
             # ----------------------------------------------------- run info
-            with gr.Tab("Model & run settings"):
+            with gr.Tab("Model & run settings", elem_id="tab-settings"):
                 gr.Markdown(manifest_markdown(manifest))
                 gr.Markdown(PRIVACY_NOTE)
                 with gr.Accordion("Full manifest (written beside every export)", open=False):

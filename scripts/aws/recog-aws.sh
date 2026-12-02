@@ -74,31 +74,31 @@ state_set() {
 need_yes() { [ "${1:-}" = "--yes" ] || die "this command creates or deletes AWS resources; re-run with --yes"; }
 instance_id() { local id; id="$(state_get INSTANCE_ID)"; [ -n "$id" ] || die "no instance in $STATE (run: up --yes)"; echo "$id"; }
 
-# ------------------------------------------------------------------ SSM exec
-# ssm_exec SCRIPT_TEXT [TIMEOUT_SEC] -- run as $APP_USER, print output, return its exit code
+# ------------------------------------------------------------------ remote exec
+# ssm_exec SCRIPT_TEXT [TIMEOUT_SEC] -- run as $APP_USER, stream output, return its exit code
+#
+# Uses a Session Manager session (document AWS-StartInteractiveCommand), the same
+# channel as the port forward, rather than Run Command: during verification Run
+# Command returned AccessDenied for every document on a freshly launched instance
+# while sessions worked (docs/deploy_ec2.md section 10). Needs the plugin and
+# util-linux `script` (a pseudo-terminal for the plugin). The script travels
+# base64-encoded inside the session parameters and is deleted after it runs.
 ssm_exec() {
-  local iid text timeout params cid st rc
+  local iid text timeout b64 pf out rc
   iid="$(instance_id)"; text="$1"; timeout="${2:-3600}"
-  params="$(python3 -I -c 'import json,sys
-user, body, to = sys.argv[1], sys.stdin.read(), sys.argv[2]
-cmd = f"sudo -u {user} -H bash -s <<\x27__RECOG_EOF__\x27\n{body}\n__RECOG_EOF__"
-print(json.dumps({"commands": [cmd], "executionTimeout": [to]}))' "$APP_USER" "$timeout" <<< "$text")"
-  cid="$(aws_ ssm send-command --instance-ids "$iid" --document-name AWS-RunShellScript \
-        --timeout-seconds 120 --parameters "$params" --query Command.CommandId --output text)"
-  while :; do
-    sleep 5
-    st="$(aws ssm get-command-invocation --command-id "$cid" --instance-id "$iid" \
-          --query Status --output text 2>/dev/null || echo Pending)"
-    case "$st" in Pending|InProgress|Delayed) continue ;; esac
-    break
-  done
-  aws_ ssm get-command-invocation --command-id "$cid" --instance-id "$iid" \
-      --query StandardOutputContent --output text | mask
-  aws_ ssm get-command-invocation --command-id "$cid" --instance-id "$iid" \
-      --query StandardErrorContent --output text | mask >&2
-  rc="$(aws ssm get-command-invocation --command-id "$cid" --instance-id "$iid" --query ResponseCode --output text)"
-  [ "$st" = Success ] || log "ssm: $st (exit $rc)"
-  return "$([ "$rc" -ge 0 ] 2>/dev/null && echo "$rc" || echo 1)"
+  command -v session-manager-plugin > /dev/null || die "session-manager-plugin not on PATH (needed for remote commands)"
+  b64="$(printf 'export COMPOSE_ANSI=never COMPOSE_PROGRESS=plain TERM=dumb\n%s\n' "$text" | base64 -w0)"
+  [ "${#b64}" -le 16000 ] || die "remote script too long for a session parameter (${#b64} bytes base64)"
+  pf="$(mktemp)"; out="$(mktemp)"
+  python3 -I -c 'import json,sys; print(json.dumps({"command": [sys.argv[1]]}))' \
+    "f=\$(mktemp); echo $b64 | base64 -d > \$f; chmod 644 \$f; sudo -u $APP_USER -H timeout $timeout bash \$f < /dev/null; rc=\$?; rm -f \$f; echo __RECOG_RC__=\$rc" > "$pf"
+  script -qec "aws ssm start-session --target $iid --document-name AWS-StartInteractiveCommand --parameters file://$pf" \
+    /dev/null < /dev/null 2>&1 | tr -d '\r' | mask | tee "$out" | grep -v '^__RECOG_RC__=' || true
+  rm -f "$pf"
+  rc="$(sed -n 's/^__RECOG_RC__=//p' "$out" | tail -1)"; rm -f "$out"
+  [ -n "$rc" ] || { log "remote: no exit status received (session failed?)"; return 1; }
+  [ "$rc" = 0 ] || log "remote: exit $rc"
+  return "$rc"
 }
 
 # ------------------------------------------------------------------ helpers
