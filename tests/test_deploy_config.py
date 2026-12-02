@@ -143,7 +143,7 @@ def test_compose_binds_to_loopback_and_mounts_outputs_and_samples():
 
 # ------------------------------------------- no account-specific data (#10)
 
-_SKIP_DIRS = {".git", ".venv", "venv", "hf_cache", "outputs", "samples", "__pycache__", ".pytest_cache"}
+_SKIP_DIRS = {".git", ".venv", "venv", "hf_cache", "outputs", "samples", "deploy", "__pycache__", ".pytest_cache"}
 _TEXT_SUFFIXES = {".py", ".md", ".yml", ".yaml", ".toml", ".txt", ".sh", ".json", ".example", ""}
 
 

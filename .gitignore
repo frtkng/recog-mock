@@ -35,6 +35,8 @@ secrets*
 # AWS / environment-specific deployment values -- keep them out of this public repo.
 # Copy docs/aws.env.example to deploy/aws.env (ignored) and fill it in locally.
 deploy/*.env
+# Local state of scripts/aws/recog-aws.sh (instance / SG / role ids).
+deploy/state/
 *.env
 !docs/*.env.example
 .aws/
