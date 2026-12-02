@@ -93,7 +93,7 @@ ssm_exec() {
   python3 -I -c 'import json,sys; print(json.dumps({"command": [sys.argv[1]]}))' \
     "f=\$(mktemp); echo $b64 | base64 -d > \$f; chmod 644 \$f; sudo -u $APP_USER -H timeout $timeout bash \$f < /dev/null; rc=\$?; rm -f \$f; echo __RECOG_RC__=\$rc" > "$pf"
   script -qec "aws ssm start-session --target $iid --document-name AWS-StartInteractiveCommand --parameters file://$pf" \
-    /dev/null < /dev/null 2>&1 | tr -d '\r' | mask | tee "$out" | grep -v '^__RECOG_RC__=' || true
+    /dev/null < /dev/null 2>&1 | tr -d '\r' | sed -E 's/^(\^@)+//' | mask | tee "$out" | grep -v '^__RECOG_RC__=' || true
   rm -f "$pf"
   rc="$(sed -n 's/^__RECOG_RC__=//p' "$out" | tail -1)"; rm -f "$out"
   [ -n "$rc" ] || { log "remote: no exit status received (session failed?)"; return 1; }

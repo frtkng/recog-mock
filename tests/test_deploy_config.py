@@ -245,3 +245,9 @@ def test_ui_defines_every_element_id_the_browser_e2e_uses():
     ui = (ROOT / "app" / "ui.py").read_text(encoding="utf-8")
     for elem_id in re.findall(r'"([\w-]+)"', ids):
         assert f'elem_id="{elem_id}"' in ui, elem_id
+
+
+def test_constraints_file_is_clean_name_equals_version_lines():
+    for line in (ROOT / "constraints.txt").read_text().splitlines():
+        if line and not line.startswith("#"):
+            assert re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*==\S+", line), repr(line)

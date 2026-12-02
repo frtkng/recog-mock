@@ -11,6 +11,7 @@
 # Regenerate after changing requirements*.txt (on the GPU host, after a build):
 #   docker run --rm recog-mock:<sha> pip freeze --all | grep -v '^pip==' | sort -f
 # Generated from the image built at commit 0bca023 on 2026-12-02.
+annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
 brotli==1.2.1
@@ -97,4 +98,3 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
 uvicorn==0.55.0
-^@annotated-doc==0.0.7
