@@ -281,7 +281,7 @@ docker compose up -d
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                      # 188 tests
+pytest                      # 190 tests（Docker イメージ内では 189 件成功・1 件スキップ）
 ```
 
 比較ロジックのテストは **torch も OpenCV も Gradio も必要としません**（実行 ~1.5 秒）。
@@ -334,7 +334,7 @@ python scripts/smoke_test.py --device cuda   # AWS での GPU 確認（GPU で�
 
 ## 11. AWS EC2 へのデプロイ
 
-→ **[docs/deploy_ec2.md](docs/deploy_ec2.md)**（認証・接続方式、インスタンス選定、ビルド、スモークテスト、データ取り扱い、コスト）
+→ **[docs/deploy_ec2.md](docs/deploy_ec2.md)**（認証・接続方式、インスタンス選定、ビルド、スモークテスト、Windows PC からのアクセス（§7.1）、データ取り扱い、コスト、AWS 検証結果（§11））
 
 > **社内 AWS の認証・接続方法は未確定です。** 社内標準に従う構成とし、本リポジトリでは特定の方式を前提にしていません。
 
@@ -342,32 +342,40 @@ python scripts/smoke_test.py --device cuda   # AWS での GPU 確認（GPU で�
 
 ## 12. 既知の制約・確認済み事項・未確認事項
 
-### 確認済み（WSL2 / CPU / Python 3.12 / torch 2.15.0+cpu / transformers 5.24.1、Docker・GPU・FFmpeg なし）
+### AWS GPU 上で確認済み（2026-12-02、g4dn.xlarge / Tesla T4、詳細は [docs/deploy_ec2.md §11](docs/deploy_ec2.md)）
 
-* 単体テスト **188 件すべて成功**（既存 98 件＋追加 90 件）
-* 固定 SHA `282494075698cab9faa1096ae26856890030c817` のモデルを**オフライン**（`HF_HUB_OFFLINE=1`）でロードでき、
-  読み込んだスナップショットの SHA が一致すること
-* `prepare_smoke_samples.py`: 固定画像の取得と SHA-256 検証、ローカル画像指定の両経路でサンプル生成
-* `smoke_test.py --device cpu` の **21/21 項目通過**（Detection Retention Rate 80.0%、Single Target 12 件・曖昧 0 件、
-  平均 IoU 0.981、`manifest.json` に `app_git_commit`・`model_revision` を記録）
-* UI ハンドラ（比較実行・Single Target Mode 切替・再閾値化・エクスポート）を Python から直接呼び出しての動作、
-  `delete_cache` 付きでの Gradio サーバ起動（HTTP 200）
-* 起動時の失敗経路: GPU 必須設定で CUDA なし → 終了コード 2、出力先が書込不可 → 終了コード 3（いずれもモデル推論前）
+* `scripts/build_image.sh` によるビルド。イメージの来歴（git SHA・モデル SHA）が manifest まで一貫していること
+* `smoke_test.py --device cuda` **22/22 通過**（推論 約 110 ms/フレーム）、コンテナ内の単体テスト 189 件成功・1 件スキップ
+* 静止画・MP4 の単体認識、動画ペア・画像ペアの比較評価、再閾値化（再推論なし）、CSV / manifest / H.264 MP4 の書き出しを、
+  Gradio API 経由の E2E で **22/22 通過**
+* 解像度が違うペアで幾何指標が無効になること、Ground Truth なしの注記、CFR・同期の前提条件の表示
+* GPU なしで起動すると**終了コード 2**で停止し、CPU で再試行しないこと
+* 非 root（ホストと同じ uid）での実行と `outputs/` への書き込み、`HF_HUB_OFFLINE=1` での動作、動画書き出しの中間ファイル削除
+* SSM ポートフォワード（インバウンド 0 件）経由で、Windows 側から `http://localhost:7860` に到達できること
+* サンプル動画がローカル（WSL2）と AWS 上でバイト単位で一致すること（生成の再現性）
+
+AWS 検証で見つけた不具合 4 件（イメージに pytest がない、イメージ内でのテスト失敗、GPU なし時の案内文、
+`docker compose run` の標準入力）は修正済みです（docs/deploy_ec2.md §11）。
+
+### ローカルで確認済み（WSL2 / CPU / Python 3.12 / torch 2.15.0+cpu / transformers 5.24.1）
+
+* 単体テスト **190 件すべて成功**（既存 98 件＋レビュー対応で追加 90 件＋AWS 検証の修正で追加 2 件）
+* `smoke_test.py --device cpu` の **21/21 項目通過**
+* 固定 SHA `282494075698cab9faa1096ae26856890030c817` のモデルを**オフライン**でロードでき、読み込んだスナップショットの SHA が一致すること
 
 ### 未確認
 
-1. **AWS 上での動作一切** — インスタンス起動・GPU 推論・接続・コストは未実施（指示によりリソース作成なし）。
-2. **Docker イメージのビルド・実行** — この環境に Docker がありません。Dockerfile / compose は静的テストのみです
-   （`APP_UID` によるユーザー作成、bind mount 権限、GPU 予約、`docker compose run` でのサンプル生成は未検証）。
-3. **GPU 推論** — `--device cuda` 経路は未実行。AWS で `scripts/smoke_test.py --device cuda` による確認が必要です。
-4. **FFmpeg による H.264 変換** — この環境に FFmpeg がなく、出力 MP4 は mp4v のままです（Docker には同梱）。
-5. **Gradio のアップロード自動削除の実挙動** — `delete_cache` の設定受け渡しのみ確認。TTL 経過後の削除は未観察。
-6. **ブラウザ上での操作** — 実ブラウザでのスライダー・チェックボックス操作、`gr.State` のセッション挙動は未確認。
-7. **実際の NuRec 生成映像** — 入手していないため、公開写真をパン＋劣化処理した合成ペアで検証しています。
-8. **可変フレームレート・非同期の入力** — 前提条件として明記したのみで、検出機能はありません（§5.1）。
-9. **社内 AWS の認証・接続方式** — 未確定。
-10. **公開画像のライセンス** — スモークテスト用の COCO 画像（Flickr 由来）はローカル検証用途に限定し、
-    リポジトリ・イメージには含めません。利用規約の最終確認は未実施です。
+1. **Windows のブラウザでの実操作** — 到達性（HTTP 200）と、同じ API を使った E2E までは確認済み。実ブラウザでのアップロード・
+   スライダー・チェックボックス操作、`gr.State` のセッション挙動は未確認です。
+2. **WSL2 経由のトンネルの転送速度** — 検証した PC では WSL2 からの送信が極端に遅く（約 1.6 KB/s）、トンネル経由の転送が
+   10〜30 KB/s でした。Windows で直接トンネルを張る方式（docs/deploy_ec2.md §7.1 方式 A）は未実施です。
+3. **Gradio のアップロード自動削除（TTL 24 時間）の実挙動** — 設定がコンテナに渡ることのみ確認しました。
+4. **長尺・高解像度動画**での処理時間と GPU メモリ。
+5. **実際の NuRec 生成映像** — 入手していないため、公開写真をパン＋劣化処理した合成ペアで検証しています。
+6. **可変フレームレート・非同期の入力** — 前提条件として明記したのみで、検出機能はありません（§5.1）。
+7. **社内 AWS の認証・接続方式** — 未確定。AWS 検証は個人アカウントで実施しました。
+8. **公開画像のライセンス** — スモークテスト用の COCO 画像（Flickr 由来）は検証用途に限定し、リポジトリ・イメージには含めません。
+   利用規約の最終確認は未実施です。
 
 ### 設計上の制約
 
