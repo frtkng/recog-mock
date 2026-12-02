@@ -196,7 +196,10 @@ def test_connect_refuses_a_busy_local_port_and_never_uses_a_proxy():
 
 
 def test_documented_user_policy_grants_exactly_the_connect_calls():
-    deploy = (ROOT / "docs" / "deploy_ec2.md").read_text(encoding="utf-8")
+    doc = ROOT / "docs" / "deploy_ec2.md"
+    if not doc.exists():
+        pytest.skip("docs/ is not in the Docker image (.dockerignore)")
+    deploy = doc.read_text(encoding="utf-8")
     section = deploy.split("### 3.2 利用者", 1)[1].split("\n### ", 1)[0]
     policy = json.loads(re.search(r"```json\n(.*?)```", section, re.S).group(1))
     actions = {s["Action"] for s in policy["Statement"]}

@@ -42,6 +42,7 @@ ELEMENT_IDS = (
     "export-files", "export-video",
     "single-file", "single-score", "single-video-cb", "single-btn", "single-md",
     "single-image", "single-video", "single-table", "single-files",
+    "scheduled-stop",  # only rendered on a host with auto-stop (checked with --expect-stop-at)
 )
 
 LONG = 45 * 60 * 1000   # ms; a 20 s 1080p pair plus rendering stays well inside this
@@ -219,7 +220,7 @@ def open_tab(page: Page, name: str) -> None:
 
 # ------------------------------------------------------------------ steps
 
-def step_home(run: Run, page: Page, url: str) -> None:
+def step_home(run: Run, page: Page, url: str, expect_stop_at: str | None = None) -> None:
     run.begin("home", "Open the app in the browser")
     t0 = time.perf_counter()
     # Not "networkidle": the Gradio page keeps a connection open, so that state never comes.
@@ -228,6 +229,12 @@ def step_home(run: Run, page: Page, url: str) -> None:
     run.timing("page_load", time.perf_counter() - t0)
     info = text_of(page, "run-info")
     run.check("header shows inference device cuda", "cuda" in info, info.strip()[:160])
+    if expect_stop_at:
+        banner = page.locator("#scheduled-stop")
+        shown = banner.count() > 0 and banner.is_visible()
+        text = text_of(page, "scheduled-stop") if shown else ""
+        run.check(f"header shows the scheduled power-off ({expect_stop_at})",
+                  shown and f"powers off automatically at {expect_stop_at}" in text, text.strip()[:160])
     run.results["browser"] = {
         "user_agent": page.evaluate("navigator.userAgent"),
         "platform": page.evaluate("navigator.platform"),
@@ -381,6 +388,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--channel", default="msedge", help="installed browser channel (msedge / chrome); '' = bundled")
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--skip-perf", action="store_true", help="skip the 20 s 1080p single + pair runs")
+    ap.add_argument("--expect-stop-at", default=None,
+                    help="also check the auto-stop banner shows this time, e.g. '2026-12-03 22:00 JST'")
     args = ap.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):   # Windows consoles default to cp932 / cp1252
         if hasattr(stream, "reconfigure"):
@@ -398,7 +407,7 @@ def main(argv: list[str] | None = None) -> int:
         page.set_default_timeout(120_000)
         page.on("console", lambda m: m.type == "error" and run.results["console_errors"].append(m.text[:300]))
         steps = [
-            lambda: step_home(run, page, args.url),
+            lambda: step_home(run, page, args.url, args.expect_stop_at),
             lambda: step_single(run, page, inputs, "single_image", "still_real.jpg", expect_persons=1,
                                 video=False, shot="02_single_image"),
             lambda: step_single(run, page, inputs, "single_image_multi", "still_multi.jpg", expect_persons=2,
