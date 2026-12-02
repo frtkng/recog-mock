@@ -25,8 +25,21 @@ VAL = ROOT / "docs" / "validation"
 A = VAL / "assets"
 M, LOGS = A / "metrics", A / "logs"
 
-VERIFIED_COMMIT = "a9206d07f45e85ad77502126a85dd88eb6c2bece"
+VERIFIED_COMMIT = "a9206d07f45e85ad77502126a85dd88eb6c2bece"        # as built into the image / manifests
+VERIFIED_COMMIT_NOW = "a8eca33a8fba4978f7050b82da6818309d12e1b5"    # same code after the history rewrite
 FIRST_BUILD_COMMIT = "0bca023f922de2e3951e1af08583865818a95f29"
+FIRST_BUILD_COMMIT_NOW = "9e68c774473e1a03b3f9509241927315e6320775"
+HISTORY_MAP = {
+    "e0bfdcb1945eb5714f220b5f06a9f121cd335398": "a405dd878842ee4d08aa39d08e302c3742263f7f",
+    "071c57909d5dbeb04602ccd1056243211a5843e7": "cb0c7a5c9328cde91bae19291d93bdd6d74cb5bb",
+    "c6724596188c9f34395d1bffabc88c68d359914c": "ab48a98e1fc3aead3d3629bef313e38f7848565f",
+    "0bca023f922de2e3951e1af08583865818a95f29": "9e68c774473e1a03b3f9509241927315e6320775",
+    "596cddf13245a1465ddd90ded890dd33dc139504": "7165ae3676dda2e7ce97a596acbda9df27740ba8",
+    "dd4c2532aaefcb2234fe2ce7320f76681283a757": "fa7e63e5265bb6a8d4651571062811cd557a995a",
+    "a9206d07f45e85ad77502126a85dd88eb6c2bece": "a8eca33a8fba4978f7050b82da6818309d12e1b5",
+    "22f9ccbe6eaefd824a3b5fd17f458b6418154cf1": "be53613edead91a494fd90c547692e7ab6dd3087",
+    "4f122016e320b245b92090357e5ca5c7324a7c78": "683ad81a4d78939c3acf23e38392a40684617a94",
+}
 MODEL_REVISION = "282494075698cab9faa1096ae26856890030c817"
 DATE = "2026-12-02"
 
@@ -342,7 +355,10 @@ def build() -> dict:
 
     results = {
         "report": "recog-mock AWS GPU verification", "date": DATE,
-        "verified_commit": VERIFIED_COMMIT, "model_revision": MODEL_REVISION,
+        "verified_commit": VERIFIED_COMMIT, "verified_commit_now": VERIFIED_COMMIT_NOW,
+        "history_rewrite": {"date": DATE, "reason": "wording only (internal terms replaced); code identical",
+                            "old_to_new": HISTORY_MAP},
+        "model_revision": MODEL_REVISION,
         "environment": {
             "aws_region": "ap-northeast-1", "instance_type": "g4dn.xlarge", "gpu": "Tesla T4",
             "gpu_memory_mib": env["gpu_mem_mib"], "driver": env["driver"], "cuda_driver_api": env["cuda_driver"],
@@ -364,7 +380,7 @@ def build() -> dict:
             "smoke_gpu": {"passed": int(smoke_pass[0]), "total": int(smoke_pass[1]), "ms_per_frame": int(smoke_ms)},
             "smoke_cpu_fresh_clone": {"passed": int(fresh_smoke[0]), "total": int(fresh_smoke[1])},
             "browser_e2e": [{"run": i + 1, "passed": r["passed"], "total": r["total"]} for i, r in enumerate(runs)],
-            "api_e2e_previous_session": {"passed": 22, "total": 22, "commit": "071c579",
+            "api_e2e_previous_session": {"passed": 22, "total": 22, "commit": "cb0c7a5 (built as 071c579)",
                                          "note": "gradio_client against the API; superseded by the browser E2E"},
         },
         "inference_passes": [{k: v for k, v in r.items() if k != "end_dt"} for r in infer],
@@ -442,14 +458,18 @@ def build() -> dict:
     ]) + f'<p>{ev("assets/logs/environment.txt")}</p>')
 
     P.append(f"""<h2 id="commit">4. 検証対象のコミット</h2>
-<p>ブランチ <code>dev</code>。インスタンス上のイメージは次のコミットから <code>scripts/build_image.sh</code> でビルドし、
+<p>ブランチ <code>dev</code>。インスタンス上のイメージは次のコミット（左列）から <code>scripts/build_image.sh</code> でビルドし、
 OCI ラベル・<code>RECOG_GIT_COMMIT</code>・各 <code>manifest.json</code> の <code>app_git_commit</code> に同じ SHA が入っていることを確認しました。</p>
-{table(["用途", "コミット"], [
-    ["ブラウザ E2E・GPU スモーク・性能測定（最終）", f"<code>{VERIFIED_COMMIT}</code>"],
-    ["初回フルビルド（約 8 分）", f"<code>{FIRST_BUILD_COMMIT}</code>"],
+{table(["用途", "ビルド時のコミット（イメージ・manifest・画面に記録）", "現在のブランチ上の同じコード"], [
+    ["ブラウザ E2E・GPU スモーク・性能測定（最終）", f"<code>{VERIFIED_COMMIT}</code>", f"<code>{VERIFIED_COMMIT_NOW}</code>"],
+    ["初回フルビルド（約 8 分）", f"<code>{FIRST_BUILD_COMMIT}</code>", f"<code>{FIRST_BUILD_COMMIT_NOW}</code>"],
 ])}
+<p>検証後の 2026-12-02 に、ブランチ名の変更にあわせて履歴を書き換え（社内用語を一般的な表現に置換）、各コミットの SHA が変わりました。
+書き換え前後の全コミットについて、差分が置換だけであることを全ファイルで機械的に照合しています。
+検証したコミットとの違いは、文書とコメント・テストの説明文の文言だけで、実行されるコード・Dockerfile・依存は同一です。
+新旧の対応は <a href="../../HANDOVER.md">HANDOVER.md</a> と <code>results.json</code> の <code>history_rewrite</code> にあります。</p>
 <p class="muted">このレポートと引き継ぎ文書は、上記より後のコミットで追加しました。その差分は文書・検証用スクリプト（<code>scripts/e2e/</code>、
-<code>scripts/aws/</code> の出力マスク）のみで、アプリ本体（<code>app/</code>・<code>main.py</code>）・Dockerfile・依存は変わっていません。</p>""")
+<code>scripts/aws/</code> の出力マスク）のみで、アプリ本体（<code>app/</code>・<code>main.py</code>）・Dockerfile・依存の版は変わっていません（<code>constraints.txt</code> はコメント 1 行のみ）。</p>""")
 
     rows = [
         ["静止画: アップロード → GPU 推論 → BBox・カテゴリ・Confidence 表示",
@@ -495,7 +515,7 @@ OCI ラベル・<code>RECOG_GIT_COMMIT</code>・各 <code>manifest.json</code> �
          f"{image_pytest[0]} 件成功・{image_pytest[1]} 件スキップ*", ev("assets/logs/smoke_gpu.log")],
         ["GPU スモークテスト", "モデル SHA・GPU 動作・指標・再閾値化・出力（smoke_test.py --device cuda）", "EC2 / コンテナ",
          f"{smoke_pass[0]}/{smoke_pass[1]}（{smoke_ms} ms/フレーム）", ev("assets/logs/smoke_gpu.log")],
-        ["API テスト", "gradio_client で UI の API を直接呼ぶ（22 項目）", "前回セッション（071c579）", "22/22（前回）",
+        ["API テスト", "gradio_client で UI の API を直接呼ぶ（22 項目）", "前回セッション（cb0c7a5、ビルド時 071c579）", "22/22（前回）",
          "今回はブラウザ E2E で同等以上を確認"],
         ["ブラウザ E2E", "Windows の Edge で実際にアップロード・操作・ダウンロード（browser_e2e.py）", "Windows → SSM → EC2",
          " / ".join(f"{i + 1} 回目 {r['passed']}/{r['total']}" for i, r in enumerate(runs)) + "**",
@@ -732,7 +752,7 @@ SSM は受信データにも確認応答を返すため、送信の詰まりで�
              '<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>（COCO の instances_val2017.json の license 欄で確認）。'
              'ぼかし・コントラスト変更・縮小・左右反転・擬似カメラパン・ノイズ付加などの改変を加えています。'
              'アプリの画面には同じ画像の改変物が表示されています。</p>')
-    P.append(f'<footer>recog-mock 検証レポート · 生成: scripts/e2e/build_report.py · 検証対象コミット {VERIFIED_COMMIT}</footer></div>')
+    P.append(f'<footer>recog-mock 検証レポート · 生成: scripts/e2e/build_report.py · 検証対象コミット {VERIFIED_COMMIT}（現在のブランチでは {VERIFIED_COMMIT_NOW[:7]}）</footer></div>')
     return results, "\n".join(P)
 
 

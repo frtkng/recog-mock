@@ -10,7 +10,8 @@
 #
 # Regenerate after changing requirements*.txt (on the GPU host, after a build):
 #   docker run --rm recog-mock:<sha> pip freeze --all | grep -v '^pip==' | sort -f
-# Generated from the image built at commit 0bca023 on 2026-12-02.
+# Generated on 2026-12-02 from the first AWS image build (commit 9e68c77; built as 0bca023
+# before the history rewrite recorded in HANDOVER.md -- the code is identical).
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0

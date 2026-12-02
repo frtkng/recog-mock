@@ -2,6 +2,22 @@
   "report": "recog-mock AWS GPU verification",
   "date": "2026-12-02",
   "verified_commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+  "verified_commit_now": "a8eca33a8fba4978f7050b82da6818309d12e1b5",
+  "history_rewrite": {
+    "date": "2026-12-02",
+    "reason": "wording only (internal terms replaced); code identical",
+    "old_to_new": {
+      "e0bfdcb1945eb5714f220b5f06a9f121cd335398": "a405dd878842ee4d08aa39d08e302c3742263f7f",
+      "071c57909d5dbeb04602ccd1056243211a5843e7": "cb0c7a5c9328cde91bae19291d93bdd6d74cb5bb",
+      "c6724596188c9f34395d1bffabc88c68d359914c": "ab48a98e1fc3aead3d3629bef313e38f7848565f",
+      "0bca023f922de2e3951e1af08583865818a95f29": "9e68c774473e1a03b3f9509241927315e6320775",
+      "596cddf13245a1465ddd90ded890dd33dc139504": "7165ae3676dda2e7ce97a596acbda9df27740ba8",
+      "dd4c2532aaefcb2234fe2ce7320f76681283a757": "fa7e63e5265bb6a8d4651571062811cd557a995a",
+      "a9206d07f45e85ad77502126a85dd88eb6c2bece": "a8eca33a8fba4978f7050b82da6818309d12e1b5",
+      "22f9ccbe6eaefd824a3b5fd17f458b6418154cf1": "be53613edead91a494fd90c547692e7ab6dd3087",
+      "4f122016e320b245b92090357e5ca5c7324a7c78": "683ad81a4d78939c3acf23e38392a40684617a94"
+    }
+  },
   "model_revision": "282494075698cab9faa1096ae26856890030c817",
   "environment": {
     "aws_region": "ap-northeast-1",
@@ -74,7 +90,7 @@
     "api_e2e_previous_session": {
       "passed": 22,
       "total": 22,
-      "commit": "071c579",
+      "commit": "cb0c7a5 (built as 071c579)",
       "note": "gradio_client against the API; superseded by the browser E2E"
     }
   },
