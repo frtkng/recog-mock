@@ -369,7 +369,7 @@ scripts/aws/recog-aws.sh down --yes       # 削除と残存確認
 
 手順・IAM 権限・ネットワーク・Windows からの接続・トラブルシュート・課金は **[docs/deploy_ec2.md](docs/deploy_ec2.md)**。
 
-> **社内 AWSの認証・接続方法は未確定です。** スクリプトは認証を扱わず、環境固有値は `deploy/aws.env` に分離しています。
+> **社内 AWS の認証・接続方法は未確定です。** スクリプトは認証を扱わず、環境固有値は `deploy/aws.env` に分離しています。
 
 ---
 
@@ -381,7 +381,7 @@ Windows の Edge からの静止画・MP4 のアップロード → GPU 推論 �
 1080p・30 fps・20 秒の推論は約 38 秒（59 ms/フレーム）。
 
 **主な未確認事項**（全体はレポート §18 と [HANDOVER.md](HANDOVER.md)）: 実際の NuRec 生成映像・長尺・高解像度の入力、
-人が画面を操作する確認（今回は Edge の自動操作）、社内 AWSの認証・ネットワーク、Linux 版 Session Manager plugin の署名検証。
+人が画面を操作する確認（今回は Edge の自動操作）、社内 AWS の認証・ネットワーク、Linux 版 Session Manager plugin の署名検証。
 
 ### 設計上の制約
 
