@@ -34,6 +34,9 @@ services:
       # Data handling (see README §10).
       RECOG_UPLOAD_TTL_SEC: "86400"
       RECOG_OUTPUT_RETENTION_DAYS: "0"
+      # Power-off time scheduled for this boot (scripts/ec2/autostop.sh), shown
+      # in the page header. scripts/ec2/app.sh reads it from the host.
+      RECOG_SCHEDULED_STOP: "${RECOG_SCHEDULED_STOP:-}"
     shm_size: "2gb"
     # Do not restart-loop a container that refused to start for lack of a GPU.
     restart: on-failure:3

@@ -5,27 +5,38 @@
 # only what `up` created.
 #
 # Configuration : deploy/aws.env      (git-ignored; template: docs/aws.env.example)
-# State         : deploy/state/$STACK.env (git-ignored; ids of the created resources)
+# State         : deploy/state/$STACK.env (git-ignored; ids of the created resources).
+#                 Without it (another user's PC) the instance is found by its tag.
 # Prerequisites : bash, AWS CLI v2 (already authenticated), python3,
-#                 Session Manager plugin (only for `tunnel`)
+#                 Session Manager plugin (for connect / tunnel and remote commands)
+#
+# Operating rule: anyone with the user permissions starts the instance with
+# `connect`; it powers itself off at AUTO_STOP_AT (default 22:00 Asia/Tokyo; a
+# boot after 21:30 or before 06:00 gets AUTO_STOP_LATE_HOURS instead).
 #
 # usage: scripts/aws/recog-aws.sh <command> [args]
 #
-#   check               read-only: identity, quota, AMI, subnet, plugin, state
+#   connect [--windows|--linux]
+#                       for users: start the instance if it is stopped, forward
+#                       localhost:$LOCAL_PORT to the app, wait until it answers,
+#                       keep the tunnel open until Ctrl+C. Default plugin: the
+#                       Windows one when $WIN_SSM_PLUGIN exists (fast under WSL)
+#   check               read-only: identity, quota, AMI, subnet, plugin, auto-stop, state
 #   up --yes            create IAM role + instance profile and an inbound-closed
 #                       security group (unless EXISTING_* are set), launch the
-#                       instance, wait until SSM is online
+#                       instance with the auto-stop unit, wait until SSM is online
 #   deploy [GIT_REF]    clone/checkout GIT_REF (default: local HEAD SHA) on the
-#                       instance, build the image, start the app (scripts/ec2/setup.sh)
+#                       instance, build the image, install the boot-time units,
+#                       start the app (scripts/ec2/setup.sh)
 #   smoke               sample inputs + GPU smoke test + in-image unit tests
-#   app up|down|restart|status|logs [N]
+#   app up|wait|down|restart|status|logs [N]
 #   run FILE | run -c 'CMD'   run a shell script on the instance as $APP_USER
-#   tunnel [--windows]  forward localhost:$LOCAL_PORT -> instance 127.0.0.1:$REMOTE_PORT (default 7860)
-#                       --windows: run the Windows session-manager-plugin.exe
-#                       ($WIN_SSM_PLUGIN) so the listener is on Windows' localhost
-#   status              instance state and app health
-#   stop | start        stop / start the instance (start also starts the app)
+#   tunnel [--windows]  forward localhost:$LOCAL_PORT -> instance 127.0.0.1:$REMOTE_PORT
+#                       (no start, no readiness check; see connect)
+#   status              instance state, app health, scheduled auto-stop
+#   stop | start        stop / start the instance (start waits for the app)
 #   down --yes          terminate the instance, delete what `up` created, verify
+#   userdata            print the first-boot user-data that `up` would send
 #
 # The script never reads or prints credentials. 12-digit numbers in AWS output
 # are masked.
@@ -47,13 +58,18 @@ if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 : "${ASSOCIATE_PUBLIC_IP:=true}"
 : "${EXISTING_SECURITY_GROUP_ID:=}"
 : "${EXISTING_INSTANCE_PROFILE:=}"
-: "${AUTO_STOP_MINUTES:=360}"
+: "${AUTO_STOP_AT:=22:00}"
+: "${AUTO_STOP_TZ:=Asia/Tokyo}"
+: "${AUTO_STOP_LATE_HOURS:=2}"
 : "${APP_USER:=ubuntu}"
 : "${REPO_URL:=https://github.com/frtkng/recog-mock.git}"
 : "${LOCAL_PORT:=7860}"
 : "${REMOTE_PORT:=7860}"
 : "${WIN_SSM_PLUGIN:=}"
+: "${WIN_CURL:=/mnt/c/Windows/System32/curl.exe}"
+: "${CONNECT_TIMEOUT_SEC:=900}"
 export AWS_REGION AWS_PAGER=""
+[ -z "${AUTO_STOP_MINUTES:-}" ] || echo "warning: AUTO_STOP_MINUTES is obsolete; see AUTO_STOP_AT in docs/aws.env.example" >&2
 
 STATE_DIR="$ROOT/deploy/state"
 STATE="$STATE_DIR/$STACK.env"
@@ -75,7 +91,22 @@ state_set() {
   printf '%s=%s\n' "$1" "$2" >> "$STATE.tmp"; mv "$STATE.tmp" "$STATE"
 }
 need_yes() { [ "${1:-}" = "--yes" ] || die "this command creates or deletes AWS resources; re-run with --yes"; }
-instance_id() { local id; id="$(state_get INSTANCE_ID)"; [ -n "$id" ] || die "no instance in $STATE (run: up --yes)"; echo "$id"; }
+# The recorded instance, else the single live instance tagged Project=$STACK
+# (users other than the one who ran `up` have no state file).
+instance_id() {
+  local id; id="$(state_get INSTANCE_ID)"
+  if [ -z "$id" ]; then
+    id="$(aws_ ec2 describe-instances --filters "Name=tag:Project,Values=$STACK" \
+          "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+          --query 'Reservations[].Instances[].InstanceId' --output text)"
+    case "$(wc -w <<< "$id")" in
+      1) ;;
+      0) die "no instance tagged Project=$STACK in $AWS_REGION (admin: up --yes)" ;;
+      *) die "several instances tagged Project=$STACK; record the right one in $STATE (INSTANCE_ID=...)" ;;
+    esac
+  fi
+  echo "$id"
+}
 
 # ------------------------------------------------------------------ remote exec
 # ssm_exec SCRIPT_TEXT [TIMEOUT_SEC] -- run as $APP_USER, stream output, return its exit code
@@ -110,6 +141,44 @@ resolve_ami() {
   aws_ ssm get-parameter --name "$AMI_SSM_PARAMETER" --query Parameter.Value --output text
 }
 
+# Validate the auto-stop settings locally and show what they mean right now.
+autostop_preview() {
+  AUTO_STOP_AT="$AUTO_STOP_AT" AUTO_STOP_TZ="$AUTO_STOP_TZ" AUTO_STOP_LATE_HOURS="$AUTO_STOP_LATE_HOURS" \
+    bash "$ROOT/scripts/ec2/autostop.sh" --dry-run 2>&1
+}
+
+# First-boot user-data: install scripts/ec2/autostop.sh as the boot-time unit and arm
+# it, so the cost guard exists before the first deploy (setup.sh re-installs the same
+# script from the repository on every deploy).
+userdata() {
+  local b64; b64="$(base64 -w0 "$ROOT/scripts/ec2/autostop.sh")"
+  cat <<EOF
+#!/bin/bash
+# $STACK cost guard (scripts/aws/recog-aws.sh userdata)
+f=\$(mktemp)
+echo '$b64' | base64 -d > "\$f"
+AUTO_STOP_AT='$AUTO_STOP_AT' AUTO_STOP_TZ='$AUTO_STOP_TZ' AUTO_STOP_LATE_HOURS='$AUTO_STOP_LATE_HOURS' bash "\$f" --install
+rm -f "\$f"
+EOF
+}
+
+# Run the Windows session-manager-plugin.exe from WSL: its listener is on Windows'
+# localhost, which avoids the slow WSL2 NAT path (docs/deploy_ec2.md section 7).
+use_windows_plugin() {
+  [ -n "$WIN_SSM_PLUGIN" ] && [ -f "$WIN_SSM_PLUGIN" ] \
+    || die "set WIN_SSM_PLUGIN to the WSL path of session-manager-plugin.exe"
+  PLUGIN_BINDIR="$(mktemp -d)"
+  # The CLI hands the session token to the plugin in AWS_SSM_START_SESSION_RESPONSE;
+  # WSLENV forwards that variable to the Windows process. Nothing is written to disk.
+  cat > "$PLUGIN_BINDIR/session-manager-plugin" <<EOF
+#!/bin/sh
+export WSLENV="AWS_SSM_START_SESSION_RESPONSE\${WSLENV:+:\$WSLENV}"
+exec "$WIN_SSM_PLUGIN" "\$@"
+EOF
+  chmod +x "$PLUGIN_BINDIR/session-manager-plugin"
+  PATH="$PLUGIN_BINDIR:$PATH"
+}
+
 resolve_subnet() {
   if [ -n "$SUBNET_ID" ]; then echo "$SUBNET_ID"; return; fi
   local azs az sn
@@ -136,12 +205,14 @@ cmd_check() {
   log "profile  : ${EXISTING_INSTANCE_PROFILE:-<create $ROLE_NAME, AmazonSSMManagedInstanceCore only>}"
   log "plugin   : $(command -v session-manager-plugin || echo 'not on PATH (needed for tunnel)')"
   [ -z "$WIN_SSM_PLUGIN" ] || log "win plugin: $WIN_SSM_PLUGIN $([ -f "$WIN_SSM_PLUGIN" ] && echo present || echo MISSING)"
+  log "auto-stop: $AUTO_STOP_AT $AUTO_STOP_TZ (late boot: +$AUTO_STOP_LATE_HOURS h) -> if booted now, $(autostop_preview | sed 's/^auto-stop: //')"
   if [ -f "$STATE" ]; then log "state    : $STATE"; sed 's/^/           /' "$STATE" >&2; else log "state    : none"; fi
 }
 
 cmd_up() {
   need_yes "${1:-}"
   [ -z "$(state_get INSTANCE_ID)" ] || die "instance already recorded in $STATE; run down --yes first"
+  autostop_preview > /dev/null || die "invalid auto-stop settings: $(autostop_preview | grep '^error' | head -1)"
   local ami subnet vpc sg profile userdata iid
   ami="$(resolve_ami)"; subnet="$(resolve_subnet)"
   vpc="$(aws_ ec2 describe-subnets --subnet-ids "$subnet" --query 'Subnets[0].VpcId' --output text)"
@@ -175,9 +246,8 @@ cmd_up() {
   local pubip=--associate-public-ip-address
   [ "$ASSOCIATE_PUBLIC_IP" = true ] || pubip=--no-associate-public-ip-address
   userdata="$(mktemp)"
-  printf '#!/bin/bash\n# cost guard: power off after %s minutes\nshutdown -h +%s "%s time limit"\n' \
-    "$AUTO_STOP_MINUTES" "$AUTO_STOP_MINUTES" "$STACK" > "$userdata"
-  log "launching $INSTANCE_TYPE from $ami in $subnet (auto-stop after $AUTO_STOP_MINUTES min)"
+  userdata > "$userdata"
+  log "launching $INSTANCE_TYPE from $ami in $subnet ($(autostop_preview))"
   local tries=0
   until iid="$(aws_ ec2 run-instances --image-id "$ami" --instance-type "$INSTANCE_TYPE" --count 1 \
         --subnet-id "$subnet" --security-group-ids "$sg" \
@@ -219,6 +289,7 @@ cmd_deploy() {
   fi
   log "deploy $ref from $REPO_URL"
   ssm_exec "export REPO_URL='$REPO_URL' GIT_REF='$ref'
+export AUTO_STOP_AT='$AUTO_STOP_AT' AUTO_STOP_TZ='$AUTO_STOP_TZ' AUTO_STOP_LATE_HOURS='$AUTO_STOP_LATE_HOURS'
 $(cat "$ROOT/scripts/ec2/setup.sh")" 3600
 }
 
@@ -231,19 +302,9 @@ cmd_run() {
 }
 
 cmd_tunnel() {
-  local iid bindir=""; iid="$(instance_id)"
+  local iid; iid="$(instance_id)"; PLUGIN_BINDIR=""
   if [ "${1:-}" = "--windows" ]; then
-    [ -f "$WIN_SSM_PLUGIN" ] || die "set WIN_SSM_PLUGIN to the WSL path of session-manager-plugin.exe"
-    bindir="$(mktemp -d)"
-    # The CLI hands the session token to the plugin in AWS_SSM_START_SESSION_RESPONSE;
-    # WSLENV forwards that variable to the Windows process. Nothing is written to disk.
-    cat > "$bindir/session-manager-plugin" <<EOF
-#!/bin/sh
-export WSLENV="AWS_SSM_START_SESSION_RESPONSE\${WSLENV:+:\$WSLENV}"
-exec "$WIN_SSM_PLUGIN" "\$@"
-EOF
-    chmod +x "$bindir/session-manager-plugin"
-    PATH="$bindir:$PATH"
+    use_windows_plugin
     log "Windows plugin: the listener is on Windows' localhost:$LOCAL_PORT"
   fi
   command -v session-manager-plugin > /dev/null || die "session-manager-plugin not on PATH"
@@ -257,7 +318,113 @@ EOF
              --query "Sessions[?Reason=='$reason'].SessionId" --output text 2>/dev/null); do
     aws ssm terminate-session --session-id "$s" > /dev/null 2>&1 || true
   done
-  [ -z "$bindir" ] || rm -rf "$bindir"
+  [ -z "$PLUGIN_BINDIR" ] || rm -rf "$PLUGIN_BINDIR"
+}
+
+# ------------------------------------------------------------------ connect
+# The user-facing entry point. Uses only ec2:DescribeInstances, ec2:StartInstances,
+# ssm:StartSession (AWS-StartPortForwardingSession) and ssm:TerminateSession for the
+# caller's own session -- no remote commands (docs/deploy_ec2.md section 3). Readiness
+# is checked through the tunnel itself, so it also covers the SSM agent coming online
+# and recog-app.service starting the container after a boot.
+
+# HTTP status of GET / on the local end of the tunnel ("000": nothing answers).
+probe_local() {
+  if [ "$CONNECT_MODE" = windows ]; then
+    "$WIN_CURL" -s -o NUL -w '%{http_code}' --noproxy '*' --max-time 5 "http://127.0.0.1:$LOCAL_PORT/" 2>/dev/null || true
+  else
+    python3 -I - "$LOCAL_PORT" <<'PY'
+import sys, urllib.error, urllib.request
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never via a proxy
+try:
+    print(opener.open(f"http://127.0.0.1:{sys.argv[1]}/", timeout=5).status)
+except urllib.error.HTTPError as exc:
+    print(exc.code)
+except Exception:
+    print("000")
+PY
+  fi
+}
+
+# Globals, because the EXIT trap runs after cmd_connect's locals are gone.
+C_PID=""; C_SID=""; C_OUT=""
+connect_cleanup() {
+  trap - INT TERM EXIT
+  if [ -n "$C_PID" ] && kill -0 "$C_PID" 2>/dev/null; then
+    pkill -TERM -P "$C_PID" 2>/dev/null || true; kill "$C_PID" 2>/dev/null || true
+  fi
+  # The Windows plugin cannot end its own session; close the one this run opened.
+  [ -z "$C_SID" ] || aws ssm terminate-session --session-id "$C_SID" > /dev/null 2>&1 || true
+  [ -z "$C_OUT" ] || rm -f "$C_OUT"
+  [ -z "$PLUGIN_BINDIR" ] || rm -rf "$PLUGIN_BINDIR"
+}
+
+cmd_connect() {
+  CONNECT_MODE=auto; PLUGIN_BINDIR=""
+  case "${1:-}" in
+    --windows) CONNECT_MODE=windows ;;
+    --linux) CONNECT_MODE=linux ;;
+    "") ;;
+    *) die "usage: connect [--windows|--linux]" ;;
+  esac
+  if [ "$CONNECT_MODE" = auto ]; then
+    CONNECT_MODE=linux
+    [ -n "$WIN_SSM_PLUGIN" ] && [ -f "$WIN_SSM_PLUGIN" ] && CONNECT_MODE=windows
+  fi
+  if [ "$CONNECT_MODE" = windows ]; then
+    use_windows_plugin
+    [ -x "$WIN_CURL" ] || die "Windows curl.exe not found at $WIN_CURL (set WIN_CURL)"
+  fi
+  command -v session-manager-plugin > /dev/null || die "session-manager-plugin not on PATH"
+
+  local iid state t0 code reason deadline
+  t0="$(date +%s)"
+  [ "$(probe_local)" = 000 ] \
+    || die "localhost:$LOCAL_PORT already answers (another tunnel or a local app); set LOCAL_PORT to a free port"
+  iid="$(instance_id)"
+  state="$(aws_ ec2 describe-instances --instance-ids "$iid" --query 'Reservations[0].Instances[0].State.Name' --output text)"
+  case "$state" in
+    running) log "instance is running" ;;
+    pending) log "instance is starting" ;;
+    stopped|stopping)
+      if [ "$state" = stopping ]; then
+        log "instance is stopping; it is started again once stopped"
+        aws_ ec2 wait instance-stopped --instance-ids "$iid"
+      fi
+      log "starting the instance (billing starts now; it powers off by itself at the scheduled time)"
+      aws_ ec2 start-instances --instance-ids "$iid" > /dev/null ;;
+    *) die "instance is $state" ;;
+  esac
+  if [ "$state" != running ]; then
+    aws_ ec2 wait instance-running --instance-ids "$iid"
+    log "  instance running after $(( $(date +%s) - t0 ))s"
+  fi
+
+  reason="$STACK connect $LOCAL_PORT-$REMOTE_PORT $$-$t0"
+  C_OUT="$(mktemp)"; deadline=$(( t0 + CONNECT_TIMEOUT_SEC ))
+  trap 'connect_cleanup; log "disconnected"; exit 0' INT TERM
+  trap connect_cleanup EXIT
+
+  log "waiting for the session and the app (up to $(( CONNECT_TIMEOUT_SEC / 60 )) min) ..."
+  while :; do
+    if [ -z "$C_PID" ] || ! kill -0 "$C_PID" 2>/dev/null; then
+      [ -z "$C_PID" ] || sleep 10   # the SSM agent is not online yet: retry
+      aws ssm start-session --target "$iid" --document-name AWS-StartPortForwardingSession --reason "$reason" \
+        --parameters "{\"portNumber\":[\"$REMOTE_PORT\"],\"localPortNumber\":[\"$LOCAL_PORT\"]}" \
+        > "$C_OUT" 2>&1 < /dev/null &
+      C_PID=$!
+    fi
+    sleep 5
+    C_SID="$(sed -n 's/.*SessionId: *\([A-Za-z0-9._@-]*\).*/\1/p' "$C_OUT" | tail -1)"
+    code="$(probe_local)"
+    [ "$code" = 200 ] && break
+    [ "$(date +%s)" -lt "$deadline" ] \
+      || die "the app did not answer within $(( CONNECT_TIMEOUT_SEC / 60 )) min (last HTTP status $code); admin: $0 status"
+  done
+  log "ready after $(( $(date +%s) - t0 ))s: open http://localhost:$LOCAL_PORT/  (Ctrl+C to disconnect)"
+  log "the page header shows when the instance powers itself off"
+  wait "$C_PID" || true
+  log "tunnel closed (the instance may have been stopped by the auto-stop)"
 }
 
 cmd_status() {
@@ -281,8 +448,7 @@ cmd_start() {
   aws_ ec2 start-instances --instance-ids "$iid" > /dev/null
   aws_ ec2 wait instance-running --instance-ids "$iid"
   wait_ssm "$iid"
-  log "note: the auto-stop timer only runs at first boot; stop the instance when done"
-  cmd_app up
+  cmd_app wait   # recog-app.service starts the container at boot
 }
 
 cmd_down() {
@@ -338,9 +504,11 @@ case "$cmd" in
   app)    cmd_app "$@" ;;
   run)    cmd_run "$@" ;;
   tunnel) cmd_tunnel "$@" ;;
+  connect) cmd_connect "$@" ;;
   status) cmd_status ;;
   stop)   cmd_stop ;;
   start)  cmd_start ;;
   down)   cmd_down "$@" ;;
-  *) sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+  userdata) userdata ;;
+  *) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 2 ;;
 esac

@@ -23,6 +23,7 @@ from . import __version__
 from .config import EvalConfig, InferenceConfig, build_manifest
 from .detector import PersonDetector, get_detector
 from .evaluator import frames_to_rows
+from .housekeeping import scheduled_stop
 from .media import has_ffmpeg
 from .pipeline import (
     ComparisonResult,
@@ -419,6 +420,15 @@ frame rate and pre-synchronised streams.
 """
 
 
+def scheduled_stop_markdown(stop_at: str) -> str:
+    """Banner for a host that powers itself off (scripts/ec2/autostop.sh)."""
+    return (
+        f"⏻ **This server powers off automatically at {stop_at}.** "
+        "Download your exports before then; results that are only on screen are lost. "
+        "The next user starts it again with `scripts/aws/recog-aws.sh connect`."
+    )
+
+
 def build_ui(
     detector: PersonDetector | None = None,
     *,
@@ -452,6 +462,9 @@ def build_ui(
             f"raw score floor `{inference_cfg.raw_score_floor}` (fixed) · "
             f"FFmpeg {ffmpeg_badge} · app v{__version__}"
         )
+        stop_at = scheduled_stop()
+        if stop_at:
+            gr.Markdown(elem_id="scheduled-stop", value=scheduled_stop_markdown(stop_at))
 
         state_key = gr.State(value=None)
 

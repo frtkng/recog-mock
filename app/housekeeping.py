@@ -111,6 +111,26 @@ def output_retention_days() -> float:
     return _env_float("RECOG_OUTPUT_RETENTION_DAYS", 0.0)
 
 
+#: What scripts/ec2/autostop.sh writes, e.g. "2026-12-03 22:00 JST" (zone may be "+09").
+_STOP_AT_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [A-Za-z0-9+:-]{1,8}$")
+
+
+def scheduled_stop() -> str | None:
+    """The host's scheduled power-off time (``RECOG_SCHEDULED_STOP``), if any.
+
+    On the AWS host, scripts/ec2/app.sh passes the time that autostop.sh scheduled
+    for this boot. Anything not shaped like that is ignored (and logged), so the
+    value can never inject markup into the page.
+    """
+    raw = os.environ.get("RECOG_SCHEDULED_STOP", "").strip()
+    if not raw:
+        return None
+    if not _STOP_AT_RE.match(raw):
+        logger.warning("ignoring malformed RECOG_SCHEDULED_STOP=%r", raw[:60])
+        return None
+    return raw
+
+
 def upload_cache_policy() -> tuple[int, int] | None:
     """``(sweep_every_sec, max_age_sec)`` for ``gr.Blocks(delete_cache=...)``.
 

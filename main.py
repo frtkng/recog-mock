@@ -22,6 +22,7 @@ from app.housekeeping import (
     check_writable,
     output_retention_days,
     purge_old_runs,
+    scheduled_stop,
     upload_cache_policy,
 )
 from app.report import OUTPUT_ROOT
@@ -76,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     git = app_git_info()
     log.info("app %s git=%s (source=%s, dirty=%s)", APP_VERSION, git["commit"], git["source"], git["dirty"])
     log.info("network: %s", offline_settings())
+    if scheduled_stop():
+        log.info("host auto-stop scheduled at %s (shown in the page header)", scheduled_stop())
 
     if args.require_gpu and args.device == "cpu":
         log.error("--require-gpu conflicts with --device cpu")

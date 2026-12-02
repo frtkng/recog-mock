@@ -40,7 +40,8 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 | `scripts/prepare_smoke_samples.py`, `make_sample_videos.py` | 固定公開画像（SHA-256 検証）からのサンプル動画生成 |
 | `scripts/build_image.sh` | Docker ビルド（git SHA・uid/gid を埋め込む） |
 | `scripts/ec2/` | GPU ホスト上の作業（`setup.sh` 構築・起動 / `app.sh` 起動停止 / `smoke.sh` デプロイ判定） |
-| `scripts/aws/recog-aws.sh` | AWS 操作（check / up / deploy / smoke / tunnel / stop / start / down） |
+| `scripts/aws/recog-aws.sh` | AWS 操作（利用者: connect / 管理者: check / up / deploy / smoke / tunnel / status / stop / start / down） |
+| `scripts/ec2/autostop.sh` | 起動ごとの自動停止予約（既定 22:00 Asia/Tokyo。user-data と `setup.sh` が systemd に登録） |
 | `scripts/e2e/` | E2E 入力生成・ブラウザ E2E（Playwright）・通信速度計測 |
 | `docs/deploy_ec2.md` | AWS デプロイ手順・IAM・接続・トラブルシュート・課金 |
 | `docs/validation/` | 検証レポート（`index.html`）と証跡（`results.json`, `assets/`） |
@@ -67,6 +68,9 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 * コンテナは非 root、HF はオフライン（重みはイメージに焼き込み）、アプリはホストの `127.0.0.1` のみに公開。**インターネットに公開しない**（SG のインバウンド 0 件、SSM トンネルで接続）。
 * イメージと `manifest.json` に app の git SHA を記録する。未コミットの変更でビルドしない（`scripts/build_image.sh`）。
 * スクリプトから `docker compose run` を使うときは `-T` と `</dev/null` を付ける（付けないと標準入力を読み込み、後続のコマンドが消える）。
+* **運用ルール**: インスタンスは利用者が `connect` で起動し、OS が毎日 22:00（遅い起動は 2 時間後）に自動停止する。
+  自動停止は起動のたびに予約し、設定が不正でも無効にならないこと（`tests/test_autostop.py`）。
+  `connect` は利用者向けの最小権限（docs/deploy_ec2.md §3.2）だけで動くこと。リモートコマンドを使わない。
 
 ## 6. テストの実行
 

@@ -4,6 +4,9 @@
 個人 AWS アカウントで、この手順どおりに構築・GPU 推論・ブラウザ E2E・削除まで実施済みです（2026-12-02、結果は
 [検証レポート](validation/index.html)）。社内 AWS では §12 の未確認事項を先に確認してください。
 
+**運用ルール**: インスタンスは普段は停止しておき、使う人が `scripts/aws/recog-aws.sh connect` で起動・接続します。
+**毎日 22:00（日本時間）に自動停止**し、次に使う人がまた `connect` で起動します（§5.4、§11）。
+
 * 開発ルール: [CLAUDE.md](../CLAUDE.md) / 現状と残課題: [HANDOVER.md](../HANDOVER.md) / アプリの説明: [README.md](../README.md)
 
 ---
@@ -18,6 +21,7 @@
 | 社内 AWS の認証・接続方式 | **未確定**（§12）。推測で実装していない |
 | インターネット公開 | **しない。** SG のインバウンドは 0 件、アプリはホストの `127.0.0.1:7860` のみ。接続は SSM ポートフォワード |
 | 作成リソースの識別 | すべて `Project=$STACK` タグ付き。作成した ID は `deploy/state/$STACK.env`（git 管理外）に記録し、`down` はそれだけを削除 |
+| 起動と停止 | 起動は利用者が `connect`（停止中なら起動して接続）。停止は OS の自動停止（毎日 22:00、遅い時間の起動は 2 時間後）。常時起動のフロントサービスは置かない |
 
 **認証情報の扱い**: アクセスキー・パスワード・アカウント ID をリポジトリ・チャット・チケットに書かないでください。
 スクリプトは認証情報を読まず、AWS の出力に含まれる 12 桁の数字をマスクします。
@@ -46,7 +50,8 @@ Windows PC                                   AWS（1 リージョン、既定 VP
 | セキュリティグループ | インバウンド 0 件、アウトバウンド全許可（ビルド時の PyPI / Hugging Face / Docker Hub、SSM 用） | `up`（`EXISTING_SECURITY_GROUP_ID` 指定時は作らない） |
 | IAM ロール + インスタンスプロファイル | `AmazonSSMManagedInstanceCore` のみ | `up`（`EXISTING_INSTANCE_PROFILE` 指定時は作らない） |
 | パブリック IPv4 | 外向き通信用（`ASSOCIATE_PUBLIC_IP=false` で無効化。その場合は NAT か VPC エンドポイントが必要） | `up` |
-| 自動停止タイマー | 初回起動時に `shutdown -h +360`（`AUTO_STOP_MINUTES`） | `up` |
+| 自動停止（`recog-autostop.service`） | **起動のたびに** OS の電源オフを予約（既定 22:00 Asia/Tokyo。21:30〜翌 6:00 の起動は 2 時間後）。EC2 は「停止」になる（`--instance-initiated-shutdown-behavior stop`） | `up`（user-data）・`deploy` |
+| アプリの自動起動（`recog-app.service`） | 起動のたびに `scripts/ec2/app.sh up`。起動方法（`connect`・`start`・コンソール）を問わずアプリが立ち上がる | `deploy` |
 
 ---
 
@@ -70,7 +75,7 @@ RT-DETRv2-L（約 4,200 万パラメータ）の**推論のみ**。実測の GPU
 
 ## 3. 必要な IAM 権限
 
-### 3.1 操作する人（AWS CLI の認証主体）
+### 3.1 管理者（構築・デプロイ・削除をする人）
 
 スクリプトが呼ぶ API から洗い出した一覧です。**検証は管理者権限のユーザーで行っており、この一覧だけを許可した
 最小権限ポリシーでの動作は未検証**です（§12）。
@@ -87,7 +92,42 @@ RT-DETRv2-L（約 4,200 万パラメータ）の**推論のみ**。実測の GPU
 `EXISTING_SECURITY_GROUP_ID` / `EXISTING_INSTANCE_PROFILE` を使う場合、SG と IAM の作成・削除権限は不要です（既存ロールへの `iam:PassRole` は必要）。
 Run Command（`ssm:SendCommand`）は使いません（§10）。
 
-### 3.2 インスタンス（インスタンスプロファイル）
+### 3.2 利用者（`connect` だけを使う人）
+
+`connect` が呼ぶ API はこの 4 つだけです（`tests/test_autostop.py` がスクリプトとの一致を検査）。
+**リモートコマンドの実行権限（`AWS-StartInteractiveCommand`）と停止権限は渡しません。**
+
+| 権限 | 用途 | 範囲 |
+|---|---|---|
+| `ec2:DescribeInstances` | インスタンスの検索（`Project=$STACK` タグ）と状態確認 | `*`（リソース指定できない API） |
+| `ec2:StartInstances` | 停止中なら起動 | `Project=$STACK` タグのインスタンスのみ |
+| `ssm:StartSession` | ポートフォワード | 上記インスタンスと文書 `AWS-StartPortForwardingSession` のみ |
+| `ssm:TerminateSession` | 終了時に自分のセッションを閉じる | 自分のセッションのみ |
+
+ポリシーの例（`<region>` `<STACK>` を置き換え）。**IAM ポリシーシミュレータでの評価のみで、この権限だけのユーザーでの
+実行は未検証**です（[検証レポート](validation/index.html)）。SSO（ロール）で使う場合、`TerminateSession` の
+リソース（セッション ID の接頭辞）は社内の認証方式に合わせて調整が必要です。
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "FindInstance", "Effect": "Allow", "Action": "ec2:DescribeInstances", "Resource": "*" },
+    { "Sid": "StartTaggedInstance", "Effect": "Allow", "Action": "ec2:StartInstances",
+      "Resource": "arn:aws:ec2:<region>:*:instance/*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/Project": "<STACK>" } } },
+    { "Sid": "PortForwardToTaggedInstance", "Effect": "Allow", "Action": "ssm:StartSession",
+      "Resource": "arn:aws:ec2:<region>:*:instance/*",
+      "Condition": { "StringEquals": { "ssm:resourceTag/Project": "<STACK>" } } },
+    { "Sid": "PortForwardDocumentOnly", "Effect": "Allow", "Action": "ssm:StartSession",
+      "Resource": "arn:aws:ssm:<region>::document/AWS-StartPortForwardingSession" },
+    { "Sid": "CloseOwnSession", "Effect": "Allow", "Action": "ssm:TerminateSession",
+      "Resource": "arn:aws:ssm:<region>:*:session/${aws:username}-*" }
+  ]
+}
+```
+
+### 3.3 インスタンス（インスタンスプロファイル）
 
 `AmazonSSMManagedInstanceCore` のみ。S3・ECR などへのアクセス権は付けません。
 
@@ -135,21 +175,44 @@ git push                                # インスタンスは GitHub から cl
 scripts/aws/recog-aws.sh deploy         # 手元の HEAD の SHA を checkout → ビルド → 起動 → healthy 待ち
                                         # （初回ビルド 約 8〜9 分、コードのみの変更なら 約 1 分）
 scripts/aws/recog-aws.sh smoke          # デプロイ判定（§8）
-scripts/aws/recog-aws.sh tunnel --windows   # Windows のブラウザから http://localhost:7860（§7）
+scripts/aws/recog-aws.sh connect        # Windows のブラウザから http://localhost:7860（§5.4、§7）
 ```
 
 `deploy [GIT_REF]` で任意のコミット SHA / ブランチも指定できます。インスタンス上の処理は
-[scripts/ec2/setup.sh](../scripts/ec2/setup.sh)（ホスト確認 → checkout → `scripts/build_image.sh` → `scripts/ec2/app.sh up`）で、
-AWS 以外の GPU ホストでもそのまま使えます。
+[scripts/ec2/setup.sh](../scripts/ec2/setup.sh)（ホスト確認 → checkout → `scripts/build_image.sh` → 起動時サービスの登録 →
+`scripts/ec2/app.sh up`）で、AWS 以外の GPU ホストでもそのまま使えます（パスワードなしの `sudo` が必要）。
 
 ### 5.3 停止・再開・削除
 
 ```bash
 scripts/aws/recog-aws.sh app restart    # アプリだけ再起動（app up / down / status / logs [N] も可）
+scripts/aws/recog-aws.sh status         # 状態・アプリの応答・自動停止の予定時刻
 scripts/aws/recog-aws.sh stop           # インスタンス停止（EBS 料金は継続）
-scripts/aws/recog-aws.sh start          # 再開してアプリを起動（自動停止タイマーは初回起動時のみ）
+scripts/aws/recog-aws.sh start          # 再開してアプリの起動を待つ（管理者用。利用者は connect）
 scripts/aws/recog-aws.sh down --yes     # インスタンス・EBS・SG・IAM を削除し、残存なしを確認
 ```
+
+### 5.4 日常の使い方（利用者）
+
+```bash
+scripts/aws/recog-aws.sh connect        # 停止中なら起動 → アプリの応答を待つ → トンネルを張ったまま待機
+# 「ready after NNNs: open http://localhost:7860/」と出たら Windows のブラウザで開く。終わったら Ctrl+C
+```
+
+* 停止中からの所要時間は [検証レポート](validation/index.html) を参照（起動 → SSM 接続 → アプリ起動を含む）。
+* 画面上部に「This server powers off automatically at 2026-12-03 22:00 JST」のように**停止予定時刻**が出ます。
+  時刻を過ぎると画面上の結果は失われるので、必要な CSV・MP4 は先にダウンロードしてください。
+* 停止のルール（`deploy/aws.env` の `AUTO_STOP_AT` / `AUTO_STOP_TZ` / `AUTO_STOP_LATE_HOURS`、再 `deploy` で反映）:
+
+  | 起動した時刻（日本時間） | 自動停止 |
+  |---|---|
+  | 6:00〜21:30 | 当日 22:00 |
+  | 21:30〜翌 6:00（22:00 まで 30 分を切ってから・夜間・早朝） | 起動から 2 時間後 |
+
+* 使い終わったら止めなくても構いません（22:00 に止まります）。早く止めたい場合は管理者が `stop`。
+* 利用者の PC に必要なもの: WSL・AWS CLI（社内の方法でログイン）・本リポジトリ・Windows 版 plugin（§7.1）・
+  `deploy/aws.env`（`AWS_REGION`、`STACK`、`WIN_SSM_PLUGIN`）。state ファイルは不要（タグで検索）。権限は §3.2。
+* 同じポートで別のトンネルやローカルのアプリが動いていると `already answers` で止まります。`LOCAL_PORT=7861` のように変えてください。
 
 ---
 
@@ -211,8 +274,9 @@ scripts/ec2/app.sh logs 50              # "model ready: device=cuda (Tesla T4)" 
    公式の `install.bat` は管理者権限で `Program Files` への配置・Windows サービス登録・PATH 変更を行うため使いません。
 
 2. `deploy/aws.env` に `WIN_SSM_PLUGIN=$D/bin/session-manager-plugin.exe` を設定します。
-3. `scripts/aws/recog-aws.sh tunnel --windows` を実行し、開いたままにします
-   （AWS CLI が受け取ったセッショントークンを環境変数 `WSLENV` 経由で Windows の plugin に渡します。ファイルには書きません）。
+3. `scripts/aws/recog-aws.sh connect` を実行し、開いたままにします。`WIN_SSM_PLUGIN` があれば Windows 版 plugin を
+   自動で使います（`--linux` で WSL 版）。AWS CLI が受け取ったセッショントークンは環境変数 `WSLENV` 経由で
+   Windows の plugin に渡します（ファイルには書きません）。起動中のインスタンスに張るだけなら `tunnel --windows`。
 4. Windows のブラウザで <http://localhost:7860> を開きます。終了は `Ctrl+C`（スクリプトが自分のセッションを閉じます）。
 
 ### 7.2 方式 B を使う場合の WSL2 の対策
@@ -313,6 +377,11 @@ scripts/aws/recog-aws.sh smoke          # = インスタンス上で scripts/ec2
 | `SessionManagerPlugin is not found` | plugin が PATH にない（§7.3）。方式 A なら `WIN_SSM_PLUGIN` |
 | スクリプトで `docker compose run` の後が実行されない | `-T` と `</dev/null`（§8） |
 | CUDA out of memory | `RECOG_BATCH_SIZE` を下げる / 評価 fps を下げる |
+| `connect` が `already answers` | 手元の `localhost:$LOCAL_PORT` を別のトンネル・アプリが使っている。`LOCAL_PORT` を変える |
+| `connect` が `did not answer within` | 管理者が `status` / `app logs` で確認。起動直後は SSM エージェント・アプリの起動に数分かかる |
+| `connect` が `tunnel closed` | 自動停止（22:00 など）でインスタンスが止まった、またはネットワーク断。もう一度 `connect` |
+| 画面に停止予定時刻が出ない | ホストに `recog-autostop.service` がない（`deploy` していない）。`status` の `auto-stop:` 行を確認 |
+| 自動停止の予定を確認・取り消したい | ホストで `cat /run/recog-autostop/stop_at`。取り消しは `sudo shutdown -c`（次の起動でまた予約される） |
 
 ---
 
@@ -325,8 +394,12 @@ scripts/aws/recog-aws.sh smoke          # = インスタンス上で scripts/ec2
 | パブリック IPv4 | 稼働中（$0.005/時） | 停止・削除で解放 |
 | SG・IAM | 無料 | `down --yes` |
 
-* 起動から `AUTO_STOP_MINUTES`（既定 360 分）で OS が停止する安全タイマー付き（初回起動時のみ）。
-* 作業後は `scripts/aws/recog-aws.sh down --yes` → 「down: nothing left」を確認。念のため:
+* **自動停止**: 起動のたびに OS の電源オフを予約します（§5.4 の表。既定は当日 22:00、遅い時間の起動は 2 時間後）。
+  `up` の user-data が初回起動時から、`deploy` が以降の全起動で有効にします。設定が不正でも無効にはならず、
+  起動から 2 時間後の停止になります。`AUTO_STOP_AT=off` で無効化できますが、推奨しません。
+* 費用の目安（東京の定価からの概算）: 13 時に `connect` して 22 時に自動停止 → 9 時間 × $0.71 ≈ $6.4/日。
+  使わない日は EBS の約 $9.6/月のみ。
+* 検証を終えて環境ごと消す場合は `scripts/aws/recog-aws.sh down --yes` → 「down: nothing left」を確認。念のため:
 
   ```bash
   aws ec2 describe-instances --filters Name=tag:Project,Values=<STACK> \
@@ -350,6 +423,9 @@ scripts/aws/recog-aws.sh smoke          # = インスタンス上で scripts/ec2
 | GPU クォータ | G 系インスタンスのクォータ、利用可能リージョン |
 | 外部取得 | PyPI・Hugging Face・Docker Hub・GitHub・COCO への接続可否。不可なら社内ミラー・事前取得したイメージ（ECR 等） |
 | Run Command | 社内環境で使えるか（本スクリプトは使わない） |
+| Session Manager | **社内 AWS で SSM が使えるか（未確認）。** 使えない場合は `connect` / `deploy` を SSH 経由にする改修が必要 |
+| 利用者の権限 | §3.2 の権限を利用者に付与できるか（SSO の場合の `TerminateSession` のリソース指定を含む） |
+| ホストの sudo | 自動停止・アプリ自動起動のサービス登録にパスワードなしの `sudo` が必要（DLAMI の `ubuntu` は可）。社内 AMI で不可なら別の停止手段（EventBridge Scheduler 等）を検討 |
 | 接続ソフト | Session Manager plugin の社内配布物（Linux 版の署名検証）、Windows での AWS CLI 導入可否（方式 C） |
 | 公開範囲 | 複数人で使う場合の認証・TLS・接続元制限（アプリ単体の `--auth` は平文 HTTP では不十分） |
 | データ | 実映像・NuRec 映像の持ち込み可否、保持期間（§9）の社内規程との整合 |

@@ -174,3 +174,22 @@ def test_check_mode_reports_missing_samples(tmp_path, capsys):
     (tmp_path / "real.mp4").write_bytes(b"x")
     (tmp_path / "generated.mp4").write_bytes(b"x")
     assert prep.main(["--check", "--outdir", str(tmp_path)]) == 0
+
+
+# ------------------------------------------------------ scheduled power-off
+
+@pytest.mark.parametrize("value", ["2026-12-03 22:00 JST", "2026-12-04 01:30 +09", "2026-12-03 13:00 UTC"])
+def test_scheduled_stop_accepts_what_autostop_writes(monkeypatch, value):
+    monkeypatch.setenv("RECOG_SCHEDULED_STOP", value + "\n")
+    assert housekeeping.scheduled_stop() == value
+
+
+@pytest.mark.parametrize("value", ["", "   ", "tonight", "2026-12-03 22:00 JST <script>", "**bold** 22:00"])
+def test_scheduled_stop_ignores_anything_else(monkeypatch, value):
+    monkeypatch.setenv("RECOG_SCHEDULED_STOP", value)
+    assert housekeeping.scheduled_stop() is None
+
+
+def test_scheduled_stop_absent(monkeypatch):
+    monkeypatch.delenv("RECOG_SCHEDULED_STOP", raising=False)
+    assert housekeeping.scheduled_stop() is None

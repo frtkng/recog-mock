@@ -363,11 +363,14 @@ cp docs/aws.env.example deploy/aws.env && $EDITOR deploy/aws.env   # 環境固�
 scripts/aws/recog-aws.sh check            # 読み取りのみの事前確認
 scripts/aws/recog-aws.sh up --yes         # IAM / SG（インバウンド 0 件）/ g4dn.xlarge を作成
 scripts/aws/recog-aws.sh deploy && scripts/aws/recog-aws.sh smoke
-scripts/aws/recog-aws.sh tunnel --windows # Windows のブラウザで http://localhost:7860
+scripts/aws/recog-aws.sh connect          # 停止中なら起動して接続。Windows のブラウザで http://localhost:7860
 scripts/aws/recog-aws.sh down --yes       # 削除と残存確認
 ```
 
-手順・IAM 権限・ネットワーク・Windows からの接続・トラブルシュート・課金は **[docs/deploy_ec2.md](docs/deploy_ec2.md)**。
+**運用ルール**: インスタンスは普段は停止。使う人が `connect` で起動・接続し（停止中からでもコマンド 1 回）、
+**毎日 22:00（日本時間）に自動停止**します（21:30 以降・早朝の起動は 2 時間後）。画面上部に停止予定時刻を表示します。
+
+手順・IAM 権限（管理者／利用者）・ネットワーク・Windows からの接続・トラブルシュート・課金は **[docs/deploy_ec2.md](docs/deploy_ec2.md)**。
 
 > **社内 AWS の認証・接続方法は未確定です。** スクリプトは認証を扱わず、環境固有値は `deploy/aws.env` に分離しています。
 
