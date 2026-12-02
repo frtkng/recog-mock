@@ -63,7 +63,9 @@ TAGS="{Key=Project,Value=$STACK},{Key=Name,Value=$STACK}"
 
 log()  { printf '%s\n' "$*" >&2; }
 die()  { log "error: $*"; exit 1; }
-mask() { sed -E 's/[0-9]{12}/************/g'; }
+# Mask standalone 12-digit numbers (account ids); digits inside longer tokens such as
+# commit SHAs are left alone.
+mask() { sed -E 's/(^|[^0-9A-Za-z])[0-9]{12}([^0-9A-Za-z]|$)/\1************\2/g'; }
 aws_() { aws "$@" 2> >(mask >&2); }
 
 state_get() { [ -f "$STATE" ] && sed -n "s/^$1=//p" "$STATE" | tail -1 || true; }

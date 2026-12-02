@@ -1,355 +1,355 @@
 # AWS EC2 GPU 環境へのデプロイ手順
 
-`recog-mock` を AWS EC2 の GPU インスタンスで動かす手順です。
+`recog-mock` を AWS EC2 の GPU インスタンス 1 台で動かし、Windows PC のブラウザから使うための手順です。
+個人 AWS アカウントで、この手順どおりに構築・GPU 推論・ブラウザ E2E・削除まで実施済みです（2026-12-02、結果は
+[検証レポート](validation/index.html)）。社内 AWS では §12 の未確認事項を先に確認してください。
 
-> ⚠️ **この手順は AWS 上では未実行です。** 実際の AWS リソース作成・課金は行っていません。
-> ローカル（CPU / Docker なし）で確認済みの範囲は §11 に明記しています。
-> 初回デプロイ時は §6 のスモークテスト（`--device cuda`）まで必ず通してください。
+* 開発ルール: [CLAUDE.md](../CLAUDE.md) / 現状と残課題: [HANDOVER.md](../HANDOVER.md) / アプリの説明: [README.md](../README.md)
 
 ---
 
-## 0. 認証・接続方法（社内 AWS：未確定）
+## 0. 方針と前提
 
-**社内 AWS 環境における認証方式と、インスタンスへの接続方式は未確定です。**
-本リポジトリでは特定の方式を前提にせず、**社内標準に従う**構成にしています。
+| 項目 | 本リポジトリでの扱い |
+|---|---|
+| 構築方法 | **AWS CLI のスクリプト**（[scripts/aws/recog-aws.sh](../scripts/aws/recog-aws.sh)）。PoC のため IaC は使わない |
+| 環境固有値（アカウント・VPC・サブネット・SG・プロファイル名） | **リポジトリに書かない。** [docs/aws.env.example](aws.env.example) をコピーした `deploy/aws.env`（git 管理外）に記入 |
+| AWS への認証 | スクリプトは扱わない。**社内標準の方法**（SSO / IAM Identity Center など）で AWS CLI にログインしてから実行 |
+| 社内 AWS の認証・接続方式 | **未確定**（§12）。推測で実装していない |
+| インターネット公開 | **しない。** SG のインバウンドは 0 件、アプリはホストの `127.0.0.1:7860` のみ。接続は SSM ポートフォワード |
+| 作成リソースの識別 | すべて `Project=$STACK` タグ付き。作成した ID は `deploy/state/$STACK.env`（git 管理外）に記録し、`down` はそれだけを削除 |
 
-| 項目 | 状態 | 本書での扱い |
-|---|---|---|
-| AWS への認証（SSO / IAM Identity Center / 一時クレデンシャル等） | **未確定** | 社内標準に従う。本書のコマンドは `AWS_PROFILE` が設定済みである前提 |
-| インスタンスへの接続（SSH / SSM Session Manager / 踏み台等） | **未確定** | §7 に SSH と SSM の両例を記載。どちらを使うかは社内標準に従う |
-| アカウント ID・サインイン URL・VPC/サブネット・SG ID | 環境固有 | **リポジトリに書かない。** `docs/aws.env.example` をコピーした `deploy/aws.env`（git 管理外）に記入 |
-| IAM 権限（EC2 起動・SG 作成など） | **未確定** | 社内の権限申請手順に従う |
+**認証情報の扱い**: アクセスキー・パスワード・アカウント ID をリポジトリ・チャット・チケットに書かないでください。
+スクリプトは認証情報を読まず、AWS の出力に含まれる 12 桁の数字をマスクします。
 
-### 認証情報の取り扱いルール
+---
 
-* **アクセスキー・パスワード・アカウント ID をリポジトリ、チャット、チケットに書かないでください。**
-  本リポジトリは public です。
-* 長期アクセスキー（`AKIA...`）は使わず、社内標準が許す範囲で **SSO などの一時クレデンシャル**を使ってください。
-* 過去に平文で共有された認証情報があれば、使用有無にかかわらずローテーションしてください。
-* `.gitignore` で `*.env` / `.aws/` / `*.pem` / `*.tfvars` / `credentials*` / `secrets*` を除外し、
-  `tests/test_deploy_config.py` がアカウント ID・アクセスキー ID・インスタンス ID らしき値の混入を検出します
-  （仕組みは補助で、最終的には運用で守ります）。
+## 1. 全体構成
 
-```bash
-mkdir -p deploy && cp docs/aws.env.example deploy/aws.env   # 値を記入（git 管理外）
-set -a && . deploy/aws.env && set +a
-aws sts get-caller-identity          # 社内標準の方法でログイン済みであることを確認
+```
+Windows PC                                   AWS（1 リージョン、既定 VPC またはサブネット指定）
+┌──────────────────────────┐                 ┌──────────────────────────────────────────────┐
+│ Edge ─ http://localhost:7860             │  │ EC2 g4dn.xlarge (Tesla T4 16 GB)              │
+│        │                                 │  │  SG: inbound 0 件 / outbound のみ             │
+│ session-manager-plugin ──── HTTPS 443 ───┼──┼→ SSM ──→ amazon-ssm-agent                     │
+│  (Windows 版 / WSL 版)                   │  │            └→ 127.0.0.1:7860                  │
+│ WSL2: AWS CLI（認証）・本リポジトリ      │  │                └ Docker: recog-mock (GPU 必須)│
+└──────────────────────────┘                 │  IAM: AmazonSSMManagedInstanceCore のみ       │
+                                              │  EBS gp3 100 GB（暗号化、削除時に一緒に消える）│
+                                              └──────────────────────────────────────────────┘
 ```
 
+| リソース | 設定 | 作成 |
+|---|---|---|
+| EC2 | `g4dn.xlarge`、DLAMI（Deep Learning Base OSS Nvidia Driver GPU AMI, Ubuntu 22.04）、IMDSv2 必須、キーペアなし | `up` |
+| EBS | gp3 100 GB、暗号化、`DeleteOnTermination=true` | `up` |
+| セキュリティグループ | インバウンド 0 件、アウトバウンド全許可（ビルド時の PyPI / Hugging Face / Docker Hub、SSM 用） | `up`（`EXISTING_SECURITY_GROUP_ID` 指定時は作らない） |
+| IAM ロール + インスタンスプロファイル | `AmazonSSMManagedInstanceCore` のみ | `up`（`EXISTING_INSTANCE_PROFILE` 指定時は作らない） |
+| パブリック IPv4 | 外向き通信用（`ASSOCIATE_PUBLIC_IP=false` で無効化。その場合は NAT か VPC エンドポイントが必要） | `up` |
+| 自動停止タイマー | 初回起動時に `shutdown -h +360`（`AUTO_STOP_MINUTES`） | `up` |
+
 ---
 
-## 1. インスタンス選定
+## 2. GPU インスタンスの要件
 
-RT-DETRv2-L（ResNet-50-vd、約 4,200 万パラメータ）の**推論のみ**です。fp32 でも VRAM 数 GB で足ります。
+RT-DETRv2-L（約 4,200 万パラメータ）の**推論のみ**。実測の GPU メモリ使用量は約 2.2 GB（fp32、バッチ 8）。
 
 | インスタンス | GPU | VRAM | 用途 |
 |---|---|---|---|
-| **`g4dn.xlarge`** | NVIDIA T4 | 16 GB | **推奨。** 本用途には十分で最も安価 |
-| `g5.xlarge` | NVIDIA A10G | 24 GB | 長尺動画を速く回したい場合 |
-| `g6.xlarge` | NVIDIA L4 | 24 GB | A10G 同等〜上、世代が新しい |
+| **`g4dn.xlarge`** | NVIDIA T4 | 16 GB | **推奨・検証済み。** 本用途に十分で最も安価 |
+| `g5.xlarge` | NVIDIA A10G | 24 GB | 長尺動画を速く処理したい場合（未検証） |
+| `g6.xlarge` | NVIDIA L4 | 24 GB | 同上（未検証） |
 
-* **ストレージ**: gp3 **100 GB** 以上（イメージ約 10 GB ＋アップロード動画・出力）。
-* **リージョン**: 社内標準に従う。
-* **料金**: 時間課金です（§9）。正確な金額は [料金ページ](https://aws.amazon.com/ec2/pricing/on-demand/) で確認してください。
-* **AMI**: NVIDIA ドライバ・Docker・NVIDIA Container Toolkit 導入済みの
-  「Deep Learning OSS Nvidia Driver AMI GPU (Ubuntu)」系を推奨（社内で指定 AMI があればそちら）。
-
----
-
-## 2. ネットワーク
-
-| 方向 | ポート | ソース | 用途 |
-|---|---|---|---|
-| Inbound | 22 (TCP) | 社内標準で許可された接続元のみ（SSM を使う場合は不要） | SSH |
-| Outbound | 443 | 社内標準に従う | イメージビルド時のパッケージ・モデル取得 |
-
-> 🔒 **7860 番を Inbound で開けないでください。** アプリはホストの `127.0.0.1` にのみ公開されます。
-> アクセスは §7 のポートフォワード経由です。
->
-> 実行時（コンテナ起動後）は外向き通信を必要としません（`HF_HUB_OFFLINE=1`、重みはイメージに焼き込み済み）。
+* **クォータ**: オンデマンドの「Running On-Demand G and VT instances」が 4 vCPU 以上必要（`check` で表示）。
+* **ストレージ**: 100 GB 以上。DLAMI の初期使用量が約 50 GB、イメージが約 11 GB。
+* **AMI**: NVIDIA ドライバ・Docker・NVIDIA Container Toolkit 導入済みの DLAMI。既定では SSM パラメータ
+  `/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-22.04/latest/ami-id` から最新を解決し、
+  使った AMI ID を state に記録する。社内指定の AMI があれば `AMI_ID` で指定（ドライバ・Docker・nvidia ランタイムが必要）。
 
 ---
 
-## 3. インスタンスの起動（参考）
+## 3. 必要な IAM 権限
 
-> 起動方法（コンソール / CLI / IaC）と承認フローは社内標準に従ってください。
-> 以下は個人検証アカウントで実際に使った構成を、**値をプレースホルダにして**示したものです（§11）。
+### 3.1 操作する人（AWS CLI の認証主体）
 
-```bash
-set -a && . deploy/aws.env && set +a
-# 起動から 5 時間後に OS を停止する安全タイマー（課金の止め忘れ防止）
-printf '#!/bin/bash\nshutdown -h +300 "recog-mock time limit"\n' > userdata.sh
+スクリプトが呼ぶ API から洗い出した一覧です。**検証は管理者権限のユーザーで行っており、この一覧だけを許可した
+最小権限ポリシーでの動作は未検証**です（§12）。
 
-aws ec2 run-instances --region "$AWS_REGION" \
-  --image-id <AMI_ID> \
-  --instance-type "$INSTANCE_TYPE" \
-  --subnet-id "$SUBNET_ID" \
-  --security-group-ids "$SECURITY_GROUP_ID" \
-  --associate-public-ip-address \
-  --iam-instance-profile Name=<SSM 用インスタンスプロファイル> \
-  --metadata-options HttpTokens=required,HttpEndpoint=enabled,HttpPutResponseHopLimit=2 \
-  --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":100,"VolumeType":"gp3","Encrypted":true,"DeleteOnTermination":true}}]' \
-  --instance-initiated-shutdown-behavior stop \
-  --user-data file://userdata.sh \
-  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=recog-mock}]'
-# SSH を使う場合のみ --key-name "$KEY_NAME"（SSM 接続ならキーペア不要）
-```
-
-| 項目 | 検証時の設定 | 理由 |
-|---|---|---|
-| セキュリティグループ | **インバウンド 0 件**、アウトバウンドのみ | SSM はインスタンスから外向きに接続するため、受信ポートは不要 |
-| IAM | `AmazonSSMManagedInstanceCore` のみを付けた専用ロール | 最小権限。既存ロールは流用しない |
-| パブリック IP | 外向き通信（ビルド時の pip・モデル取得、SSM）用 | VPC エンドポイント / NAT がある環境では不要 |
-| IMDS | v2 必須 | 社内標準に合わせて変更可 |
-| AMI | Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04) | ドライバ・Docker・nvidia ランタイム導入済み。初期使用量はルート 100 GB のうち約 50 GB |
-
----
-
-## 4. ホストの確認
-
-```bash
-nvidia-smi                                   # GPU が見えること
-docker --version
-docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi   # コンテナから GPU が見えること
-```
-
-素の Ubuntu の場合は NVIDIA ドライバ・Docker・NVIDIA Container Toolkit を社内標準の手順で導入してください。
-
----
-
-## 5. ビルドと起動（Docker、GPU 必須）
-
-```bash
-git clone https://github.com/frtkng/recog-mock.git
-cd recog-mock
-git checkout <デプロイするコミット SHA>      # タグ/ブランチではなく SHA を推奨
-
-scripts/build_image.sh                        # 初回はモデル取得込みで約 8 分（g4dn.xlarge 実測）、イメージ約 11 GB
-```
-
-`scripts/build_image.sh` が行うこと:
-
-| 項目 | 内容 |
+| コマンド | 必要な権限 |
 |---|---|
-| `GIT_COMMIT` | `git rev-parse HEAD` の**完全な SHA** をイメージに埋め込む（`RECOG_GIT_COMMIT` 環境変数と OCI ラベル）。すべての `manifest.json` の `app_git_commit` に記録される。未指定・短縮 SHA ならビルド失敗 |
-| 未コミット変更 | 作業ツリーが dirty ならビルドを拒否（`ALLOW_DIRTY=1` で強行可、ただし再現性なし） |
-| モデル | `PekingU/rtdetr_v2_r50vd` を**コミット SHA `282494075698cab9faa1096ae26856890030c817`** で取得しイメージに焼き込む。コード側の固定値と一致することを単体テストで保証 |
-| `APP_UID` / `APP_GID` | ビルドしたユーザーの uid/gid でコンテナユーザーを作り、bind mount する `outputs/` `samples/` に書き込めるようにする |
-| タグ | `recog-mock:<SHA>` と `recog-mock:latest` |
+| 全体 | `sts:GetCallerIdentity` |
+| `check` | `servicequotas:GetServiceQuota`, `ssm:GetParameter`, `ec2:DescribeImages`, `ec2:DescribeInstanceTypeOfferings`, `ec2:DescribeSubnets` |
+| `up` | 上記 + `ec2:RunInstances`, `ec2:CreateTags`, `ec2:CreateSecurityGroup`, `ec2:DescribeInstances`, `ssm:DescribeInstanceInformation`, `iam:CreateRole`, `iam:TagRole`, `iam:AttachRolePolicy`, `iam:CreateInstanceProfile`, `iam:TagInstanceProfile`, `iam:AddRoleToInstanceProfile`, `iam:PassRole`（作成したロール） |
+| `deploy` / `smoke` / `app` / `run` / `tunnel` | `ssm:StartSession`（対象インスタンスと文書 `AWS-StartInteractiveCommand`, `AWS-StartPortForwardingSession`）, `ssm:DescribeSessions`, `ssm:TerminateSession` |
+| `stop` / `start` / `status` | `ec2:StopInstances`, `ec2:StartInstances`, `ec2:DescribeInstances` |
+| `down` | `ec2:TerminateInstances`, `ec2:DeleteSecurityGroup`, `ec2:DescribeVolumes`, `ec2:DescribeSecurityGroups`, `iam:RemoveRoleFromInstanceProfile`, `iam:DeleteInstanceProfile`, `iam:DetachRolePolicy`, `iam:DeleteRole`, `iam:GetRole` |
 
-起動:
+`EXISTING_SECURITY_GROUP_ID` / `EXISTING_INSTANCE_PROFILE` を使う場合、SG と IAM の作成・削除権限は不要です（既存ロールへの `iam:PassRole` は必要）。
+Run Command（`ssm:SendCommand`）は使いません（§10）。
 
-```bash
-export GIT_COMMIT=$(git rev-parse HEAD) APP_UID=$(id -u) APP_GID=$(id -g)
-docker compose up -d                          # build 済みイメージ recog-mock:<SHA> を使用
-docker compose logs -f                        # "model ready: device=cuda" を確認
-```
+### 3.2 インスタンス（インスタンスプロファイル）
 
-**GPU 必須設定**: イメージと compose の両方で `RECOG_DEVICE=cuda` / `RECOG_REQUIRE_GPU=1` です。
-GPU が使えない場合、コンテナは CPU にフォールバックせず**終了コード 2 で停止**します
-（`restart: on-failure:3` のため無限再起動はしません）。
+`AmazonSSMManagedInstanceCore` のみ。S3・ECR などへのアクセス権は付けません。
 
 ---
 
-## 6. スモークテスト（デプロイ判定）
+## 4. ネットワーク構成と接続方式
 
-```bash
-# 1) サンプル入力を作る（初回のみ。samples/ に real.mp4 / generated.mp4 を生成）
-docker compose run --rm recog-mock python scripts/prepare_smoke_samples.py
-#    閉域でダウンロードできない場合は、承認済みの人物写真 1 枚を samples/ に置いて:
-#    docker compose run --rm recog-mock python scripts/prepare_smoke_samples.py --image samples/<photo>.jpg
+| 方向 | 宛先 | 用途 | 必要な時期 |
+|---|---|---|---|
+| Inbound | なし | — | — |
+| Outbound 443 | SSM（`ssm`, `ssmmessages`, `ec2messages`） | 接続・リモート実行 | 常時 |
+| Outbound 443 | PyPI、Hugging Face、Docker Hub、Debian、GitHub | イメージのビルド、ソース取得 | ビルド時のみ |
+| Outbound 80 | `images.cocodataset.org` | スモークテスト・E2E 用の固定公開画像（SHA-256 検証） | 初回のみ |
 
-# 2) スモークテスト（GPU で実行されなければ FAIL）
-docker compose run --rm recog-mock python scripts/smoke_test.py --device cuda
-
-# 3) 単体テスト（GPU 不要。pytest はイメージに同梱）
-docker compose run --rm recog-mock python -m pytest -q
-```
-
-> **スクリプトや SSM `send-command` から実行する場合**は `docker compose run --rm -T ... </dev/null` としてください。
-> `-T` なしだと `docker compose run` が標準入力を読み込み、ヒアドキュメントで渡した**後続のコマンドが実行されずに消えます**
-> （AWS 検証時に発生）。
-
-`prepare_smoke_samples.py` は固定 URL の公開画像（COCO val2017 #785、人物 1 名）を取得し、
-**SHA-256 を検証してから**合成動画ペアを作ります。ハッシュが一致しなければ停止します。
-取得はこの準備時のみで、画像はリポジトリにもイメージにも含めません。
-
-`smoke_test.py` が検証する主な項目:
-
-* GPU で動作していること（`--device cuda` 時）
-* ロードされたモデルスナップショットが固定 SHA と一致すること
-* Single Target / 曖昧ケースの分類、Detection Retention Rate の値域
-* 閾値変更で再推論が起きないこと
-* CSV・`manifest.json`（`app_git_commit` と `model_revision` を含む）・MP4 の出力
-
-全項目通過で終了コード 0。デプロイのゲートとして使えます。
+* 実行中のコンテナは外向き通信を必要としません（`HF_HUB_OFFLINE=1`、重みはイメージ内）。
+* **接続は SSM Session Manager のみ**（SSH 不要・キーペアなし）。ブラウザ用には `AWS-StartPortForwardingSession`、
+  リモートコマンドには `AWS-StartInteractiveCommand` を使います。
+* プライベートサブネット（パブリック IP なし）の場合は NAT ゲートウェイ、または SSM 用 VPC エンドポイント＋ビルド用の
+  外向き経路（あるいは社内レジストリ）が必要です。**この構成は未検証**です（§12）。
 
 ---
 
-## 7. アクセス（ポートフォワード）
+## 5. 構築からデプロイまで（スクリプト）
 
-接続方式は社内標準に従ってください（§0）。いずれもアプリをインターネットに露出させません。
+### 5.1 手元の準備（初回のみ）
 
-**SSH の場合:**
+| 必要なもの | 確認 |
+|---|---|
+| bash・python3・util-linux の `script`（WSL2 / Linux） | `python3 --version; script --version` |
+| AWS CLI v2（社内標準の方法でログイン済み） | `aws sts get-caller-identity` |
+| Session Manager plugin | `session-manager-plugin --version`（§7.3） |
+| 本リポジトリ | `git clone https://github.com/frtkng/recog-mock.git && cd recog-mock` |
 
 ```bash
-ssh -L 7860:localhost:7860 <user>@<host>
+mkdir -p deploy && cp docs/aws.env.example deploy/aws.env
+$EDITOR deploy/aws.env                  # AWS_REGION（必須）と、必要なら AWS_PROFILE / SUBNET_ID / EXISTING_* など
+scripts/aws/recog-aws.sh check          # 読み取りのみ: 認証主体・クォータ・AMI・サブネット・plugin
 ```
 
-**SSM Session Manager の場合:**
+### 5.2 作成・デプロイ・確認
 
 ```bash
-aws ssm start-session --target "$INSTANCE_ID" \
-  --document-name AWS-StartPortForwardingSession \
-  --parameters '{"portNumber":["7860"],"localPortNumber":["7860"]}'
+scripts/aws/recog-aws.sh up --yes       # IAM / SG / EC2 を作成し、SSM 接続まで待つ（実測 約 3 分）
+git push                                # インスタンスは GitHub から clone するため、デプロイするコミットを push 済みにする
+scripts/aws/recog-aws.sh deploy         # 手元の HEAD の SHA を checkout → ビルド → 起動 → healthy 待ち
+                                        # （初回ビルド 約 8〜9 分、コードのみの変更なら 約 1 分）
+scripts/aws/recog-aws.sh smoke          # デプロイ判定（§8）
+scripts/aws/recog-aws.sh tunnel --windows   # Windows のブラウザから http://localhost:7860（§7）
 ```
 
-ブラウザで <http://localhost:7860> を開きます。
+`deploy [GIT_REF]` で任意のコミット SHA / ブランチも指定できます。インスタンス上の処理は
+[scripts/ec2/setup.sh](../scripts/ec2/setup.sh)（ホスト確認 → checkout → `scripts/build_image.sh` → `scripts/ec2/app.sh up`）で、
+AWS 以外の GPU ホストでもそのまま使えます。
 
-### 7.1 Windows PC のブラウザから使う
+### 5.3 停止・再開・削除
 
-アプリはインスタンスの `127.0.0.1:7860` でのみ待ち受け、セキュリティグループのインバウンドは 0 件です。
-Windows のブラウザからは、**手元 PC の `localhost:7860` → SSM トンネル → インスタンスの `127.0.0.1:7860`** という経路で到達します。
+```bash
+scripts/aws/recog-aws.sh app restart    # アプリだけ再起動（app up / down / status / logs [N] も可）
+scripts/aws/recog-aws.sh stop           # インスタンス停止（EBS 料金は継続）
+scripts/aws/recog-aws.sh start          # 再開してアプリを起動（自動停止タイマーは初回起動時のみ）
+scripts/aws/recog-aws.sh down --yes     # インスタンス・EBS・SG・IAM を削除し、残存なしを確認
+```
 
-**方式 A（推奨）: Windows で直接トンネルを張る**
+---
 
-1. AWS CLI v2 と Session Manager plugin を Windows にインストールする（社内標準の配布手段に従う）。
-2. 社内標準の方法で認証する（§0。アクセスキーを手で貼り付けない）。
-3. PowerShell で次を実行し、ウィンドウを開いたままにする（`Waiting for connections...` が出れば準備完了）。
+## 6. Docker の起動方法（GPU ホスト上）
 
-   ```powershell
-   aws ssm start-session --target <INSTANCE_ID> `
-     --document-name AWS-StartPortForwardingSession `
-     --parameters '{\"portNumber\":[\"7860\"],\"localPortNumber\":[\"7860\"]}'
+スクリプトを使わずにホスト上で操作する場合（SSM セッション内で `ubuntu` ユーザーとして）:
+
+```bash
+cd ~/recog-mock
+git checkout --detach <コミット SHA>
+scripts/build_image.sh                  # GIT_COMMIT / APP_UID / APP_GID を埋め込んでビルド。未コミット変更があれば拒否
+scripts/ec2/app.sh up                   # docker compose up -d → healthy まで待つ
+scripts/ec2/app.sh logs 50              # "model ready: device=cuda (Tesla T4)" と、推論ごとの "inference ... on cuda" を確認
+```
+
+* イメージと compose は **GPU 必須**（`RECOG_DEVICE=cuda`, `RECOG_REQUIRE_GPU=1`）。GPU が使えなければ CPU にフォールバックせず
+  **終了コード 2** で停止し、ログに `CPU fallback is disabled` と確認箇所を出します（`restart: on-failure:3`）。
+* ポートはホストの `127.0.0.1:7860` のみに公開。
+* 依存は `constraints.txt` で全パッケージ固定、ベースイメージは digest 固定、モデルはコミット SHA 固定。
+* 保持期間などの設定を変える場合は、リポジトリ直下に `docker-compose.override.yml`（git 管理外）を置きます（compose が自動で読み込む）:
+
+  ```yaml
+  services:
+    recog-mock:
+      environment:
+        RECOG_UPLOAD_TTL_SEC: "3600"        # アップロードの保持（秒）
+        RECOG_OUTPUT_RETENTION_DAYS: "30"   # 起動時に古い実行ディレクトリを削除（0 = 削除しない）
+  ```
+
+---
+
+## 7. Windows PC からのアクセス
+
+アプリへの入口は常に**手元 PC の `localhost:7860`** です。SSM トンネルをどこで張るかで方式が分かれます。
+
+| 方式 | 内容 | 状態 | 実測（2026-12-02、[レポート](validation/index.html#network)） |
+|---|---|---|---|
+| **A. Windows 版 plugin ＋ WSL の CLI（推奨）** | 認証と AWS CLI は WSL のまま、トンネル（plugin）だけ Windows で動かす。待ち受けは Windows の `localhost:7860` | **検証済み**（ブラウザ E2E もこの経路） | 上り 約 570〜650 KB/s、下り 約 750〜780 KB/s |
+| B. WSL 版 plugin | すべて WSL。WSL2 の localhost 転送で Windows のブラウザから開ける | 検証済み。ただし既定の WSL2 では実用にならない | 対策前: 上り 7.6 KB/s・下り 30 KB/s → `ethtool` 対策後: 上り 約 700 KB/s・下り 約 730 KB/s |
+| C. Windows に AWS CLI と plugin を正式導入 | 社内 PC の標準的な構成。Windows 側で認証が必要 | **未検証** | — |
+
+トンネルの速度の上限は、どの方式でも約 700 KB/s でした（SSM セッションの転送上限とみられます）。
+1080p・20 秒の H.264（7 MB）のアップロードは約 11 秒です。
+
+### 7.1 方式 A の手順（推奨）
+
+1. Windows 版 plugin を**インストールせずに**ユーザーフォルダへ展開します（管理者権限・サービス登録・PATH 変更なし）。
+
+   ```bash
+   # WSL で実行。<user> は Windows のユーザー名
+   D=/mnt/c/Users/<user>/AppData/Local/recog-mock-tools/session-manager-plugin
+   curl -fsSLO https://s3.amazonaws.com/session-manager-downloads/plugin/latest/windows/SessionManagerPlugin.zip
+   python3 -c "import zipfile; zipfile.ZipFile('SessionManagerPlugin.zip').extract('package.zip')"
+   mkdir -p "$D" && python3 -c "import zipfile,sys; zipfile.ZipFile('package.zip').extractall(sys.argv[1])" "$D"
+   # 署名の確認（Valid / Amazon Web Services, Inc. であること）
+   powershell.exe -NoProfile -Command "Get-AuthenticodeSignature '$(wslpath -w "$D/bin/session-manager-plugin.exe")' | Format-List Status,SignerCertificate"
    ```
 
-4. ブラウザで <http://localhost:7860> を開く。
-5. 終わったら PowerShell で `Ctrl+C`。
+   公式の `install.bat` は管理者権限で `Program Files` への配置・Windows サービス登録・PATH 変更を行うため使いません。
 
-**方式 B: WSL2 でトンネルを張り、Windows のブラウザから開く**
+2. `deploy/aws.env` に `WIN_SSM_PLUGIN=$D/bin/session-manager-plugin.exe` を設定します。
+3. `scripts/aws/recog-aws.sh tunnel --windows` を実行し、開いたままにします
+   （AWS CLI が受け取ったセッショントークンを環境変数 `WSLENV` 経由で Windows の plugin に渡します。ファイルには書きません）。
+4. Windows のブラウザで <http://localhost:7860> を開きます。終了は `Ctrl+C`（スクリプトが自分のセッションを閉じます）。
 
-WSL2 で上記 §7 の `aws ssm start-session` を実行すると、WSL2 の localhost 転送により
-**Windows のブラウザから <http://localhost:7860> でそのまま開けます**（検証済み。Windows 側の `curl.exe` で HTTP 200）。
-plugin は sudo なしでも導入できます。
+### 7.2 方式 B を使う場合の WSL2 の対策
+
+NAT モードの WSL2 で、**送信チェックサムのオフロードが原因で WSL からの送信が数 KB/s に落ちる**事象を確認しました
+（同じ PC の Windows からは約 600 KB/s、WSL からの外部への送信は 3.3 KB/s）。`sudo ethtool -K eth0 tx off` で
+WSL からの送信は約 11 MB/s に、トンネルは約 700 KB/s に改善しました。
+
+```bash
+ethtool -k eth0 | grep -E '^(tx-checksumming|tcp-segmentation-offload)'   # on なら対象
+sudo ethtool -K eth0 tx off      # 一時的（WSL を再起動すると元に戻る）
+```
+
+恒久化（`/etc/wsl.conf` の `[boot] command` や `.wslconfig` の `networkingMode=mirrored`）は**未検証**です。
+社内 PC では方式 A か C を使ってください。
+
+### 7.3 WSL 版 plugin の導入（sudo なし）
 
 ```bash
 curl -fsSLO https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb
 dpkg-deb -x session-manager-plugin.deb ~/.local/opt/session-manager-plugin
-ln -sf ~/.local/opt/session-manager-plugin/usr/local/sessionmanagerplugin/bin/session-manager-plugin ~/.local/bin/
+mkdir -p ~/.local/bin && ln -sf ~/.local/opt/session-manager-plugin/usr/local/sessionmanagerplugin/bin/session-manager-plugin ~/.local/bin/
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-> ⚠ **WSL2 の送信速度に注意（検証時に発生）**: NAT モードの WSL2 で、送信方向のパケットロスにより
-> WSL からの送信が約 1.6 KB/s まで落ちる事象がありました（同じ PC の Windows からは約 600 KB/s）。
-> SSM トンネルは受信データにも確認応答を返すため、**ダウンロード・アップロードとも 10〜30 KB/s 程度**になり、
-> 1.1 MB の MP4 のアップロードに約 2 分かかりました。アプリ側（インスタンス上で同じ操作をすると数十 ms）や
-> AWS 側（SSM エージェント更新でも改善せず）の問題ではありません。
-> 動画を扱う場合は方式 A を使ってください。WSL2 を使い続ける場合の一般的な回避策
-> （`sudo ethtool -K eth0 tx off`、または `%UserProfile%\.wslconfig` の `[wsl2] networkingMode=mirrored`）は
-> **この環境では未検証**です。
->
-> 確認方法: `ss -tin` でトンネルの接続（`:443`）を見て、`bytes_retrans` が多く `cwnd` が小さければこの事象です。
+> ⚠ Linux 版（.deb）の **GPG 署名は未検証**です（検証用の公開鍵を入手できなかったため）。社内環境では社内の配布物か、
+> 署名を検証したパッケージを使ってください（§12）。Windows 版 exe の Authenticode 署名は確認済みです。
 
-複数人で使う場合は、TLS 終端・認証・接続元制限を社内標準に沿って前段に設けてください
-（アプリ単体の `--auth user:password` は平文 HTTP では不十分です）。
+### 7.4 ブラウザでの確認（手動・自動）
+
+**手動で確認する場合**（利用者の操作そのもの）:
+
+1. ヘッダーに `device cuda` と表示されていること。
+2. 「Single input」タブで静止画をアップロード →「Run detection」→ BBox と `person 0.95` 形式のラベルが描かれた画像、
+   「Detections」に `label=person` と `confidence` が並ぶこと。
+3. 同じタブで MP4 → 注釈付き MP4 がブラウザで再生できること。
+4. 「Real vs generated」タブに 2 本の MP4 → 「Run evaluation」→ Detection retention rate・IoU・中心座標差・Confidence 差、
+   時系列グラフ、検知ステータスのタイムライン、左右比較フレームが表示されること。
+5. Confidence threshold の数値を 0.3 に変える → 再推論なしで要約が変わること。
+6. 「Export CSV + MP4」→ `frames.csv` / `summary.csv` / `detections.csv` / `manifest.json` / 比較 MP4 をダウンロードできること。
+
+**自動で確認する場合**: [scripts/e2e/browser_e2e.py](../scripts/e2e/browser_e2e.py)（Playwright）が上記を Windows の Edge で実行し、
+スクリーンショット・ダウンロード・時間を記録します。Windows に Python がない場合は、ユーザーフォルダに置いた
+ポータブル Python（python.org の embeddable 版、署名確認済み）に `pip install playwright` するだけで動きます
+（ブラウザはインストール済みの Edge を使用、ダウンロード不要）。入力は [scripts/e2e/make_inputs.py](../scripts/e2e/make_inputs.py) で生成します。
+
+```bash
+# 入力の生成（インスタンス上のコンテナ内。H.264 で出力）
+scripts/aws/recog-aws.sh run -c 'cd ~/recog-mock && export GIT_COMMIT=$(git rev-parse HEAD) APP_UID=$(id -u) APP_GID=$(id -g) && docker compose run --rm -T recog-mock python scripts/e2e/make_inputs.py --outdir samples/e2e </dev/null'
+# Windows 側（PowerShell 等）
+python browser_e2e.py --url http://localhost:7860/ --inputs <入力フォルダ> --out <出力フォルダ>
+python tunnel_speed.py --url http://localhost:7860 --sizes 1,5,20 --label windows   # 通信速度
+```
 
 ---
 
-## 8. データの取り扱い
+## 8. スモークテスト（デプロイ判定）
+
+```bash
+scripts/aws/recog-aws.sh smoke          # = インスタンス上で scripts/ec2/smoke.sh
+```
+
+1. 固定公開画像（COCO val2017 #785、SHA-256 検証）からサンプル動画ペアを生成（初回のみ）
+2. `smoke_test.py --device cuda`: GPU 動作、ロードしたモデルのスナップショット SHA、検知・Single Target・Retention、
+   再閾値化で再推論しないこと、CSV・manifest（app / model の SHA）・MP4 の出力（22 項目）
+3. イメージ内の単体テスト（インストール済みパッケージが `constraints.txt` と一致することを含む）
+
+すべて通れば終了コード 0。スクリプトから `docker compose run` を使う場合は `-T` と `</dev/null` を付けてください
+（付けないと標準入力を読み込み、後続のコマンドが消えます）。
+
+---
+
+## 9. データの取り扱い
 
 | 対象 | 場所 | 削除方針 |
 |---|---|---|
-| アップロード動画・画像 | コンテナ内 `/tmp/gradio`（`GRADIO_TEMP_DIR`） | `RECOG_UPLOAD_TTL_SEC`（既定 86400 秒 = 24 時間）経過で自動削除（1 時間ごとに走査）。サーバ停止時にも削除。コンテナ削除で消滅 |
-| 動画書き出しの中間ファイル | `/tmp/recog_vid_*` | H.264 変換の成否にかかわらず、書き出し完了時に即削除 |
-| 出力（CSV / manifest / MP4） | ホストの `./outputs`（bind mount） | 成果物として**保持**。`RECOG_OUTPUT_RETENTION_DAYS` > 0 で、起動時にそれより古い実行ディレクトリ（`YYYYMMDD-HHMMSS_*`）のみ削除 |
-| スモークテスト入力 | ホストの `./samples` | 手動削除。git 管理外 |
+| アップロード | コンテナ内 `/tmp/gradio` | `RECOG_UPLOAD_TTL_SEC`（既定 86400 秒）を過ぎたものを `RECOG_UPLOAD_SWEEP_SEC`（既定 3600 秒、最小 60 秒）ごとに削除。コンテナ削除で消滅 |
+| 動画書き出しの中間ファイル | `/tmp/recog_vid_*` | 書き出し完了時に即削除 |
+| 出力（CSV / manifest / MP4） | ホストの `./outputs` | 保持。`RECOG_OUTPUT_RETENTION_DAYS` > 0 なら起動時に古い実行ディレクトリ（`YYYYMMDD-HHMMSS_*`）のみ削除 |
+| サンプル・E2E 入力 | ホストの `./samples` | 手動削除（git 管理外） |
 
-**書き込み権限**: 起動時に出力ディレクトリへの書き込みを確認し、書けなければ推論前に終了コード 3 で停止します
-（ログに `sudo chown -R <uid>:<gid> outputs` などの対処を表示）。`scripts/build_image.sh` で
-ビルドすればホストユーザーと uid/gid が一致するため、通常は追加作業不要です。
+削除の動作は短い保持期間で確認済みです（[レポート](validation/index.html#housekeeping)）。インスタンスを削除すれば EBS ごと消えます。
 
 ---
 
-## 9. コスト管理
+## 10. トラブルシューティング
 
-```bash
-aws ec2 stop-instances --region "$AWS_REGION" --instance-ids "$INSTANCE_ID"        # 使い終わったら停止
-aws ec2 terminate-instances --region "$AWS_REGION" --instance-ids "$INSTANCE_ID"   # 不要になったら削除
-```
-
-予算アラート・自動停止・タグ付けは社内標準に従って設定してください。
-
-**検証時の実績（Tokyo、オンデマンド、2026-12-02）**: g4dn.xlarge $0.71/時、稼働 約 56 分
-（ビルド 8 分＋再ビルド 1 分＋各種検証）で**約 $0.7**。gp3 100 GB とパブリック IPv4 は合わせて 1 時間あたり約 $0.02。
-終了時にインスタンス（EBS は削除時に一緒に消える設定）・SG・IAM ロールを削除し、残存リソースなしを確認しました。
-
----
-
-## 10. トラブルシュート
-
-| 症状 | 確認すること |
+| 症状 | 原因と対処 |
 |---|---|
-| コンテナが終了コード 2 で停止 | GPU が使えていない。`nvidia-smi`、`--gpus all` / compose の GPU 予約、Container Toolkit 設定 |
-| 終了コード 3 で停止 | `outputs/` に書き込めない。ログの uid/gid に合わせて `chown`、または `scripts/build_image.sh` で再ビルド |
-| ビルドが `GIT_COMMIT build arg must be...` で失敗 | `scripts/build_image.sh` を使うか、`--build-arg GIT_COMMIT=$(git rev-parse HEAD)` を渡す |
-| `loaded model snapshot ... != pinned revision` | キャッシュの重みが固定 SHA と異なる。イメージを再ビルド |
-| スモークテストが `missing input` | §6 の `prepare_smoke_samples.py` を先に実行 |
-| `SHA-256 mismatch` | 取得した画像が固定値と異なる。`--image` で承認済みの写真を使う |
-| 出力 MP4 がブラウザで再生できない | FFmpeg のない環境（Docker 外）。Docker イメージには同梱 |
-| CUDA out of memory | `RECOG_BATCH_SIZE` を下げる（4 や 2）／評価 fps を下げる |
-| ブラウザの表示・アップロードが極端に遅い（SSM 経由） | インスタンス上で `curl -w '%{time_total}' http://127.0.0.1:7860/` が速ければ経路の問題。WSL2 からのトンネルなら §7.1 の注意を参照 |
-| スクリプトで `docker compose run` の後のコマンドが実行されない | `-T` と `</dev/null` を付ける（§6） |
-| `aws ssm start-session` で `SessionManagerPlugin is not found` | plugin が PATH にない。§7.1 方式 B の手順なら `~/.local/bin` を PATH に追加 |
+| コンテナが終了コード 2 | GPU が使えない。`nvidia-smi`、compose の GPU 予約 / `--gpus all`、Container Toolkit |
+| 終了コード 3 | `outputs/` に書けない。`scripts/build_image.sh` で再ビルド（ホストの uid/gid を埋め込む） |
+| `GIT_COMMIT build arg must be...` | `scripts/build_image.sh` を使う |
+| `pip ... Invalid requirement` | `constraints.txt` が壊れている。`name==version` の行だけにする（テストで検査） |
+| `deploy` が `not on any remote branch` | 手元の HEAD を push していない |
+| Run Command（`send-command`）が `AccessDenied` | 検証時、新しく起動したインスタンスで全文書が AccessDenied（送信 API は成功、エージェントには届かず）。原因未特定。本スクリプトは Session Manager で実行するため影響なし |
+| `remote: no exit status received` | セッションが確立できなかった。`session-manager-plugin` と `script` コマンドの有無、`ssm:StartSession` 権限 |
+| ブラウザの表示・アップロードが極端に遅い | インスタンス上で `curl -w '%{time_total}' http://127.0.0.1:7860/` が速ければ経路の問題。WSL 版 plugin なら §7.2 |
+| `SessionManagerPlugin is not found` | plugin が PATH にない（§7.3）。方式 A なら `WIN_SSM_PLUGIN` |
+| スクリプトで `docker compose run` の後が実行されない | `-T` と `</dev/null`（§8） |
+| CUDA out of memory | `RECOG_BATCH_SIZE` を下げる / 評価 fps を下げる |
 
 ---
 
-## 11. 確認済み / 未確認
+## 11. 課金対象リソースの管理
 
-### AWS 上で確認済み（2026-12-02、個人検証アカウント、ap-northeast-1）
+| リソース | 課金 | 止め方 |
+|---|---|---|
+| EC2 `g4dn.xlarge` | 稼働中のみ（東京 $0.71/時、2026-12 時点） | `stop`（停止）/ `down --yes`（削除） |
+| EBS gp3 100 GB | 停止中も発生（約 $0.096/GB・月 → 約 $9.6/月） | `down --yes`（インスタンス削除時に一緒に消える） |
+| パブリック IPv4 | 稼働中（$0.005/時） | 停止・削除で解放 |
+| SG・IAM | 無料 | `down --yes` |
 
-環境: g4dn.xlarge（Tesla T4 16 GB、ドライバ 595.112.07）、Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)、
-Docker 29.9.3 / Compose v5.7.1、SSM エージェント 3.3.4793.0 → 3.3.5828.0、接続は SSM ポートフォワードのみ（インバウンド 0 件）。
-対象コミット: `e0bfdcb`（レビュー対応）→ 検証で見つかった不具合を直した `071c579`。
+* 起動から `AUTO_STOP_MINUTES`（既定 360 分）で OS が停止する安全タイマー付き（初回起動時のみ）。
+* 作業後は `scripts/aws/recog-aws.sh down --yes` → 「down: nothing left」を確認。念のため:
 
-| 項目 | 結果 |
+  ```bash
+  aws ec2 describe-instances --filters Name=tag:Project,Values=<STACK> \
+    Name=instance-state-name,Values=pending,running,stopping,stopped --query 'length(Reservations[].Instances[])'
+  aws ec2 describe-volumes --filters Name=status,Values=available --query 'length(Volumes)'   # 宙に浮いた EBS
+  aws ec2 describe-addresses --query 'Addresses[?AssociationId==null]'                     # 未割り当て EIP
+  ```
+
+* アカウントに以前からある EIP・スナップショット等は本スクリプトの管理外です。別途確認してください。
+
+---
+
+## 12. 社内環境（別アカウント）へ移行するときの確認事項（未確認）
+
+| 項目 | 確認すること |
 |---|---|
-| `scripts/build_image.sh` | 成功。初回 8 分 18 秒、コード変更後の再ビルド 51 秒（モデル層はキャッシュ）。イメージ約 11.2 GB |
-| 来歴 | OCI ラベル・`RECOG_GIT_COMMIT`・`manifest.json` の `app_git_commit` がビルドしたコミットの完全な SHA と一致。モデルは固定 SHA で取得・ロード |
-| 非 root 実行 | コンテナは uid/gid 1000（ホストの ubuntu ユーザー）で動作し、bind mount の `outputs/` に追加作業なしで書き込み |
-| GPU 必須 | `--gpus` なしで起動すると**終了コード 2**、CPU で再試行しない（ログに「CPU fallback is disabled」）。GPU ありなら `device=cuda (Tesla T4)` |
-| オフライン | `HF_HUB_OFFLINE=1` / `TRANSFORMERS_OFFLINE=1` で起動・推論・スモークテストが成功 |
-| サンプル生成 | `prepare_smoke_samples.py` で生成した動画の SHA-256 が、ローカル（WSL2）で生成したものと**バイト単位で一致** |
-| スモークテスト | `smoke_test.py --device cuda` **22/22 通過**。モデルロード約 6 秒、推論 1 フレーム約 110 ms（読み込み込み、バッチ 8） |
-| コンテナ内単体テスト | `docker compose run --rm recog-mock python -m pytest -q` で **189 件成功、1 件スキップ**（`.gitignore` の検査。イメージには VCS ファイルがないため） |
-| UI の E2E（Gradio API 経由、22 項目） | **22/22 通過**。静止画の単体認識、MP4 の単体認識（注釈付き MP4 と CSV/JSON）、動画ペアの比較評価（Retention 80.0%、Single Target 48 件、平均 IoU 0.983）、閾値 0.3 への再評価（0.37 秒、再推論なし）、比較サンプル画像の描画、CSV/manifest/MP4 の書き出し、画像ペアの比較、**解像度が違う**動画ペア・画像ペアで幾何指標が無効になること |
-| 表示文言 | Ground Truth なしの注記あり。「miss rate」「false detection rate」は表示されない。CFR・同期の前提条件を表示 |
-| H.264 変換 | FFmpeg で H.264（yuv420p、faststart）に変換されること |
-| 中間ファイル | 動画書き出し後に `/tmp/recog_vid_*` が残らないこと |
-| Windows からの到達 | WSL2 で張った SSM トンネルに、Windows 側の `curl.exe` から `http://localhost:7860/` で HTTP 200（§7.1 方式 B）。ヘッダーに `device cuda` が表示されること |
-| 後片付け | インスタンス削除（EBS も削除）、SG・IAM ロール・インスタンスプロファイルを削除し、残存なしを確認。既存リソースは変更なし |
-
-**検証で見つけて直した不具合**
-
-1. **pytest がイメージに入っていなかった**ため、§6 のコンテナ内単体テストが実行できなかった → `requirements-dev.txt` をイメージに導入（モデル層の後）。
-2. `.gitignore` を読むテストが、VCS ファイルのないイメージ内で失敗した → ソースのチェックアウト以外ではスキップ（チェックアウトで欠けていれば従来どおり失敗）。
-3. GPU なしで起動したときのエラーが「`--device cpu` を使え」とだけ案内していた → GPU 必須構成では CPU 実行が無効であることと、確認すべき点をログに出すようにした。
-4. 手順書の `docker compose run` を非対話で実行すると、後続のコマンドが標準入力ごと消費された → `-T` と `</dev/null` の注意を §6 に追記。
-
-### ローカルで確認済み（WSL2、CPU、Python 3.12、torch 2.15.0+cpu）
-
-* 単体テスト 190 件成功
-* `smoke_test.py --device cpu` の全 21 項目通過
-
-### 未確認
-
-* **Windows のブラウザで実際に操作すること**（アップロード、スライダー、チェックボックス）。今回の検証では、到達性（HTTP 200）の確認と、
-  同じ API をインスタンス上から呼び出す E2E にとどまります。
-* **§7.1 方式 A（Windows で直接トンネルを張る方式）**。Windows に AWS CLI / plugin を入れていないため未実施です。
-  ただし Windows 自体の送信速度は約 600 KB/s で、WSL2 の問題（§7.1）は回避できる見込みです。
-* **WSL2 の送信速度の回避策**（`ethtool -K eth0 tx off`、`networkingMode=mirrored`）。sudo / WSL の再起動が必要なため未実施です。
-* Gradio の `delete_cache` による**アップロードの TTL 削除**（24 時間後）。設定値がコンテナに渡ることのみ確認しました。
-* `outputs/` の保持期間による自動削除（`RECOG_OUTPUT_RETENTION_DAYS` > 0）の AWS 上での実行（単体テストのみ）。
-* 自動停止タイマー（5 時間）の実際の発動。予約されたことのみ確認し、発動前に手動で削除しました。
-* 長尺動画・高解像度動画での処理時間と GPU メモリ（今回は 3 秒・960×540 で GPU メモリ使用量 約 2.2 GB）。
-* 実際の NuRec 生成映像での評価。
-* **社内 AWS の認証・接続方式**（未確定、§0）。今回は個人アカウントと IAM ユーザーの認証で実施しています。
-* Session Manager plugin の署名検証。公開鍵を取得できなかったため、AWS 公式 S3 から HTTPS で取得したことのみを根拠にしています。
+| 認証（社内 AWS） | AWS CLI のログイン方法（SSO 等）、利用できるプロファイル、MFA |
+| 権限 | §3.1 の権限が付与されるか。IAM ロール作成が不可なら既存のプロファイル（`EXISTING_INSTANCE_PROFILE`） |
+| ネットワーク | 使えるサブネット、パブリック IP の可否、SSM / ビルド用の外向き経路（NAT・VPC エンドポイント・プロキシ）、既存 SG の指定 |
+| AMI | 社内指定 AMI の有無（NVIDIA ドライバ・Docker・nvidia ランタイムが必要） |
+| GPU クォータ | G 系インスタンスのクォータ、利用可能リージョン |
+| 外部取得 | PyPI・Hugging Face・Docker Hub・GitHub・COCO への接続可否。不可なら社内ミラー・事前取得したイメージ（ECR 等） |
+| Run Command | 社内環境で使えるか（本スクリプトは使わない） |
+| 接続ソフト | Session Manager plugin の社内配布物（Linux 版の署名検証）、Windows での AWS CLI 導入可否（方式 C） |
+| 公開範囲 | 複数人で使う場合の認証・TLS・接続元制限（アプリ単体の `--auth` は平文 HTTP では不十分） |
+| データ | 実映像・NuRec 映像の持ち込み可否、保持期間（§9）の社内規程との整合 |

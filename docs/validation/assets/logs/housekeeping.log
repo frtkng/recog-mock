@@ -1,0 +1,38 @@
+# Output retention check: docker-compose.override.yml with RECOG_OUTPUT_RETENTION_DAYS=1,
+# RECOG_UPLOAD_TTL_SEC=120, RECOG_UPLOAD_SWEEP_SEC=60; probe directories aged 3 days with touch -d.
+before restart:
+drwxrwxr-x 2 ubuntu ubuntu 4096 2026-11-29 20200101-000000_retention_probe
+drwxrwxr-x 2 ubuntu ubuntu 4096 2026-11-29 not_a_run_dir_probe
+27            # run directories (YYYYMMDD-HHMMSS_*) incl. the probe
+healthy: http://127.0.0.1:7860 (commit a9206d07f45e85ad77502126a85dd88eb6c2bece)
+after restart:
+not_a_run_dir_probe
+26            # run directories after restart
+recog-mock-1  | 2026-12-02 11:58:31,424 INFO    app.housekeeping: purged 1 run directory older than 1 day(s) from /app/outputs
+
+# Upload TTL check (same override)
+
+RECOG_OUTPUT_DIR=/app/outputs
+RECOG_OUTPUT_RETENTION_DAYS=1
+RECOG_UPLOAD_SWEEP_SEC=60
+RECOG_UPLOAD_TTL_SEC=120
+uploaded probe at 11:58:56 -> 71c9a478a9be6cc9a175405d8e151443ce51493a52dfd664f79db7c6457bacba/ttl_probe.bin
+t=0s (11:58:56)
+files_in_upload_cache=1
+probe=present
+t=90s (12:00:26)
+files_in_upload_cache=1
+probe=present
+
+
+recog-mock-verify time limit
+
+t=190s (12:02:07)
+files_in_upload_cache=0
+probe=deleted
+t=250s (12:03:07)
+files_in_upload_cache=0
+probe=deleted
+
+
+

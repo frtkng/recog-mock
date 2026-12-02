@@ -1,0 +1,58 @@
+deploy 596cddf13245a1465ddd90ded890dd33dc139504 from https://github.com/frtkng/recog-mock.git
+
+== host
+Tesla T4, 595.112.07, 15360 MiB
+5.7.1
+/dev/root        97G   68G   30G  70% /
+== source
+checked out 596cddf13245a1465ddd90ded890dd33dc139504
+== build
+^@
+#7 [ 2/14] RUN apt-get update && apt-get install -y --no-install-recommends         ffmpeg         libglib2.0-0         curl     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [ 3/14] WORKDIR /app
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 123.35kB done
+#9 DONE 0.0s
+
+#10 [ 4/14] COPY requirements.txt constraints.txt ./
+#10 DONE 0.0s
+
+#11 [ 5/14] RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+#11 6.438 
+#11 6.438 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#11 6.438 [notice] To update, run: pip install --upgrade pip
+#11 6.439 ERROR: Invalid requirement: '^@annotated-doc==0.0.7': Expected package name at the start of dependency specifier
+#11 6.439     ^@annotated-doc==0.0.7
+#11 6.439     ^ (from line 100 of constraints.txt)
+#11 ERROR: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt -c constraints.txt" did not complete successfully: exit code: 1
+------
+ > [ 5/14] RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt:
+6.438 
+6.438 [notice] A new release of pip is available: 25.0.1 -> 26.3
+6.438 [notice] To update, run: pip install --upgrade pip
+6.439 ERROR: Invalid requirement: '^@annotated-doc==0.0.7': Expected package name at the start of dependency specifier
+6.439     ^@annotated-doc==0.0.7
+6.439     ^ (from line 100 of constraints.txt)
+------
+Dockerfile:42
+--------------------
+  40 |     # constraints.txt pins every transitive dependency to the versions verified on AWS.
+  41 |     COPY requirements.txt constraints.txt ./
+  42 | >>> RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
+  43 |     
+  44 |     # Bake the weights into the image at the *pinned commit SHA*, so the container
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt -c constraints.txt" did not complete successfully: exit code: 1
+
+
+
+remote: exit 1
+
+real	0m25.056s
+user	0m0.450s
+sys	0m0.168s
+exit=1

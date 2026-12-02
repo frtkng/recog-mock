@@ -1,0 +1,5 @@
+image recog-mock:a9206d07f45e85ad77502126a85dd88eb6c2bece, started WITHOUT --gpus:
+exit code: 2
+INFO    main: loading PekingU/rtdetr_v2_r50vd@************cab9faa1096ae26856890030c817 on device=cuda ...
+ERROR   main: model load failed: device='cuda' was requested but torch.cuda.is_available() is False. Use --device cpu, or fix the CUDA/driver setup (see README).
+ERROR   main: GPU is required in this deployment (--require-gpu / RECOG_REQUIRE_GPU=1); CPU fallback is disabled. Check `nvidia-smi` on the host and that the container was started with GPU access (docker compose GPU reservation or `docker run --gpus all`).

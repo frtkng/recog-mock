@@ -1,0 +1,58 @@
+{
+  "source": {
+    "image": "COCO val2017 #785 (images.cocodataset.org/val2017/000000000785.jpg)",
+    "flickr_photo_id": "6795644157",
+    "license": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) per COCO instances_val2017.json",
+    "modifications": "blur, contrast shift, resize, mirroring, synthetic camera pan, noise/degradation"
+  },
+  "source_sha256": "83981537a7baeafbeb9c8cb67b3484dc26433f574b3685d021fa537e277e4726",
+  "clips": {
+    "clip": {
+      "frames": 60,
+      "fps": 20.0,
+      "width": 960,
+      "height": 540
+    },
+    "perf": {
+      "frames": 600,
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "video_codec": "h264 (libx264 crf 23, yuv420p)",
+  "files": {
+    "clip_gen.mp4": {
+      "bytes": 1509332,
+      "sha256": "4a08de6eb6eb55000409a4290c34091ece44331e717915abf3ddbb8a08131411"
+    },
+    "clip_real.mp4": {
+      "bytes": 499970,
+      "sha256": "14cdcd1300c9f317118e9b812f9d6ba66680fb716c0f434d99838a2de9f8aed3"
+    },
+    "perf_gen.mp4": {
+      "bytes": 45089551,
+      "sha256": "5cb4cf77cce144eccf19bdfe2590718ae5016040bfd37e0a706a90ce6fd6ee82"
+    },
+    "perf_real.mp4": {
+      "bytes": 7139582,
+      "sha256": "6573a8688cf3ec91f06ecf7b21efe99444d8079127c4099050ac25e5897b4b95"
+    },
+    "still_gen.jpg": {
+      "bytes": 31101,
+      "sha256": "cb5520149f5550f5d7acf046bde83c4dc6ba19427694b79c1c6fe4bc489651cc"
+    },
+    "still_gen_half.jpg": {
+      "bytes": 12198,
+      "sha256": "d1c1542d1d158b3728e2c5a257525f12b79d4ec099c3ccde7e6a14bf69e28805"
+    },
+    "still_multi.jpg": {
+      "bytes": 155319,
+      "sha256": "846805d8e62be1fa307a3f1b692abacb79e48bc9ea4804cdadb9ae10ecebf389"
+    },
+    "still_real.jpg": {
+      "bytes": 133674,
+      "sha256": "83981537a7baeafbeb9c8cb67b3484dc26433f574b3685d021fa537e277e4726"
+    }
+  }
+}

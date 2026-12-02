@@ -1,0 +1,23 @@
+deploy a9206d07f45e85ad77502126a85dd88eb6c2bece from https://github.com/frtkng/recog-mock.git
+
+== host
+Tesla T4, 595.112.07, 15360 MiB
+5.7.1
+/dev/root        97G   84G   14G  87% /
+== source
+checked out a9206d07f45e85ad77502126a85dd88eb6c2bece
+== build
+built in 50s (built recog-mock:a9206d07f45e85ad77502126a85dd88eb6c2bece (also tagged latest))
+== start
+ Container recog-mock-recog-mock-1 Recreate 
+ Container recog-mock-recog-mock-1 Recreated 
+ Container recog-mock-recog-mock-1 Starting 
+ Container recog-mock-recog-mock-1 Started 
+healthy: http://127.0.0.1:7860 (commit a9206d07f45e85ad77502126a85dd88eb6c2bece)
+
+
+
+
+real	1m19.174s
+user	0m0.538s
+sys	0m0.332s

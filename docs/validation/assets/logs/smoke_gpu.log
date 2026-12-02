@@ -1,0 +1,165 @@
+
+== sample inputs (pinned public image, SHA-256 verified)
+ Container recog-mock-recog-mock-run-bedb2d9aadce Creating 
+ Container recog-mock-recog-mock-run-bedb2d9aadce Created 
+OK: /app/samples/real.mp4 / /app/samples/generated.mp4
+== GPU smoke test
+ Container recog-mock-recog-mock-run-47f874bf5ae9 Creating 
+ Container recog-mock-recog-mock-run-47f874bf5ae9 Created 
+========================================================================
+1. Model load
+========================================================================
+INFO    app.detector: loading PekingU/rtdetr_v2_r50vd (revision=************cab9faa1096ae26856890030c817)
+Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 497/770 [00:00<00:00, 4956.23it/s]Loading weights: 100%|██████████| 770/770 [00:00<00:00, 4953.41it/s]
+INFO    app.detector: model ready on cuda (float32); target class 'person' -> id 0
+  device=cuda (Tesla T4), dtype=torch.float32, load=6.0s
+  [PASS] person class resolved from the checkpoint label map — id=0
+  [PASS] raw score floor is the fixed 0.05
+  [PASS] model revision is the pinned commit SHA — ************cab9faa1096ae26856890030c817
+  [PASS] loaded snapshot is the pinned commit SHA — ************cab9faa1096ae26856890030c817
+  [PASS] running on GPU as requested
+
+========================================================================
+2. Inference + time correspondence
+========================================================================
+INFO    app.pipeline: inference real 'real.mp4': 15 frame(s) on cuda in 2.15s total, model 2.09s (139.2 ms/frame)
+INFO    app.pipeline: inference generated 'generated.mp4': 15 frame(s) on cuda in 0.92s total, model 0.85s (56.8 ms/frame)
+  15 samples x 2 streams in 3.1s (103 ms per frame)
+
+### Time correspondence check
+
+| | Real camera | NuRec generated |
+| --- | --- | --- |
+| Resolution | 960×540 | 960×540 |
+| Frame rate | 20.000 fps | 20.000 fps |
+| Frames | 60 | 60 |
+| Duration | 3.000 s | 3.000 s |
+
+Evaluated on a common timebase of **5.000 fps**, **15** samples over t = [0.000, 2.950] s of the real stream's timeline (offset applied to generated: +0.000 s).
+
+✅ No frame-rate, duration or resolution mismatch beyond tolerance.
+
+**Preconditions (assumed, not verified)**
+
+- Both videos are constant frame rate (CFR): frame i is taken to sit at i / fps. Variable frame rate (VFR) input is not detected and would mis-pair frames.
+- Both videos are already synchronised: t=0 is the same instant in both streams, up to the constant time offset entered here. Clock drift is not corrected.
+- The container-reported fps and frame count are trusted as-is (OpenCV metadata).
+
+<details><summary>Notes</summary>
+
+- real is subsampled: 5.000 of 20.000 fps (25% of frames evaluated).
+- generated is subsampled: 5.000 of 20.000 fps (25% of frames evaluated).
+- 15 sample(s) at 5.000 fps over t=[0.000, 2.950] s of real's timeline.
+
+</details>
+  [PASS] a non-empty evaluation timebase was built — 15 samples at 5 fps
+  [PASS] every sampled real frame is cached exactly once
+
+========================================================================
+3. Evaluation at threshold 0.5
+========================================================================
+### Agreement summary
+
+**15** of **15** samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).
+
+> No ground truth is used. *Real only* / *generated only* are disagreements between two detector outputs, **not** miss or false-positive rates.
+
+#### Detection presence
+
+| Metric | Value | Basis |
+| --- | --- | --- |
+| Detection retention rate | **80.0%** | both / (both + real only) = 12/15 |
+| Real-stream detection rate | 100.0% | 15/15 valid samples |
+| Generated-stream detection rate | 80.0% | 12/15 valid samples |
+| Evaluable rate | 100.0% | 15/15 samples |
+| Detection agreement | 80.0% | 12/15 evaluable samples |
+| Detected in real only | 20.0% | 3/15 |
+| Detected in generated only | 0.0% | 0/15 |
+| Person-count agreement | 80.0% | 15 evaluable samples |
+
+#### Single Target Mode (exactly one detection per stream, no IoU gate)
+
+| Metric | Value | Basis |
+| --- | --- | --- |
+| Single-target samples | 12 | 100.0% of 12 both-detected |
+| Ambiguous (multiple detections) | 0 | held out of single-target figures |
+| Mean IoU | **0.981** | 12 samples, IoU 0 included |
+| Samples with IoU = 0 | 0 | non-overlapping boxes |
+| IoU 5th percentile | 0.946 | |
+| Mean centre distance | 3.88 px | |
+| 95th pct centre distance | 12.69 px | |
+| Mean confidence difference | 0.003 | signed, generated − real |
+| Mean absolute conf. difference | 0.003 | |
+
+#### IoU matching (all detections, one-to-one, IoU ≥ match threshold)
+
+| Metric | Value | Basis |
+| --- | --- | --- |
+| Localised when both detected | 100.0% | 12 both-detected samples |
+| Mean IoU | **0.981** | 12 matched pairs |
+| Median IoU | 0.988 | |
+| IoU 5th percentile | 0.946 | worst-case localisation |
+| Mean centre distance | 3.88 px | |
+| 95th pct centre distance | 12.69 px | |
+| Mean centre distance (norm.) | 0.0035 | fraction of frame diagonal (same resolution only) |
+| Mean confidence difference | 0.003 | signed, generated − real |
+| Mean absolute conf. difference | 0.003 | |
+| Mean confidence (real) | 0.953 | matched pairs |
+| Mean confidence (generated) | 0.956 | matched pairs |
+
+  status counts: {'both': 12, 'real_only': 3}
+  [PASS] every sample was scored
+  [PASS] evaluable samples equal both + real-only + generated-only
+  [PASS] excluded samples are accounted for, not dropped
+  [PASS] detection retention rate is in range — 0.800
+  single-target samples: 12, ambiguous: 0, IoU=0: 0
+  [PASS] both-detected samples split into single-target + ambiguous
+  [PASS] mean IoU is in range — 0.981
+
+========================================================================
+4. Re-threshold to 0.3 — must reuse the cache
+========================================================================
+  re-evaluated 15 samples in 1 ms
+  [PASS] no new frames were run through the model — 30 cached before and after
+  [PASS] re-thresholding is interactive (< 1 s) — 1 ms
+  detections at 0.5: 15 real / 12 generated
+  detections at 0.3: 16 real / 17 generated
+  [PASS] lowering the threshold cannot remove detections
+
+========================================================================
+5. Export
+========================================================================
+  exported in 0.9s
+    frames.csv             4,870 bytes
+    summary.csv            3,797 bytes
+    detections.csv         2,781 bytes
+    manifest.json         10,327 bytes
+    comparison.mp4     1,138,322 bytes
+    note: re-encoded to H.264 (yuv420p, faststart)
+  [PASS] CSV + manifest exports were written
+  [PASS] no export is empty
+  [PASS] manifest records the app git commit — a9206d07f45e85ad77502126a85dd88eb6c2bece
+  [PASS] manifest records the pinned model SHA
+  [PASS] annotated MP4 was written
+    preview.png      sample 9, 1926x604
+  [PASS] side-by-side preview rendered
+
+========================================================================
+22/22 checks passed
+All checks passed.
+Artifacts: /app/outputs/20261202-113947_compare_real_vs_generated
+== unit tests inside the image
+ Container recog-mock-recog-mock-run-909f9975105e Creating 
+ Container recog-mock-recog-mock-run-909f9975105e Created 
+...........................................s............................ [ 36%]
+........................................................................ [ 72%]
+......................................................                   [100%]
+197 passed, 1 skipped in 5.74s
+smoke: all passed for commit a9206d07f45e85ad77502126a85dd88eb6c2bece
+
+
+
+
+real	0m24.774s
+user	0m0.515s
+sys	0m0.200s

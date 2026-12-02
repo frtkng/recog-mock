@@ -1,0 +1,36 @@
+{
+  "label": "wsl-plugin-after-ethtool",
+  "client": "Linux <ip>-microsoft-standard-WSL2",
+  "time": "2026-12-02T20:16:22+0900",
+  "page_latency_s": [
+    0.225,
+    0.22,
+    0.223
+  ],
+  "transfers": [
+    {
+      "mb": 1.0,
+      "upload_s": 1.481,
+      "upload_kbps": 691.4,
+      "download_s": 1.444,
+      "download_kbps": 708.9,
+      "sha256_match": true
+    },
+    {
+      "mb": 5.0,
+      "upload_s": 7.205,
+      "upload_kbps": 710.7,
+      "download_s": 6.924,
+      "download_kbps": 739.5,
+      "sha256_match": true
+    },
+    {
+      "mb": 20.0,
+      "upload_s": 28.911,
+      "upload_kbps": 708.4,
+      "download_s": 27.954,
+      "download_kbps": 732.6,
+      "sha256_match": true
+    }
+  ]
+}

@@ -144,7 +144,7 @@ def test_compose_binds_to_loopback_and_mounts_outputs_and_samples():
 # ------------------------------------------- no account-specific data (#10)
 
 _SKIP_DIRS = {".git", ".venv", "venv", "hf_cache", "outputs", "samples", "deploy", "__pycache__", ".pytest_cache"}
-_TEXT_SUFFIXES = {".py", ".md", ".yml", ".yaml", ".toml", ".txt", ".sh", ".json", ".example", ""}
+_TEXT_SUFFIXES = {".py", ".md", ".yml", ".yaml", ".toml", ".txt", ".sh", ".json", ".example", ".html", ".csv", ".log", ""}
 
 
 def _repo_text_files():
@@ -168,6 +168,9 @@ _KNOWN_NON_ACCOUNT_NUMBERS = {
     (r"\bAKIA[0-9A-Z]{16}\b", "AWS access key ID"),
     (r"\bsg-[0-9a-f]{8,17}\b", "security group ID"),
     (r"\bi-[0-9a-f]{17}\b", "instance ID"),
+    (r"\b(?:vpc|subnet|vol|eni)-[0-9a-f]{8,17}\b", "VPC / subnet / volume / ENI ID"),
+    (r"\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}\b|\bip-172-\d+-\d+-\d+\b", "private VPC address / host name"),
+    (r"\bGPU-[0-9a-f]{8}-[0-9a-f]{4}-", "GPU UUID"),
 ])
 def test_no_aws_account_specific_values_in_the_repo(pattern, what):
     hits = []

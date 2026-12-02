@@ -1,0 +1,37 @@
+## host
+os: Ubuntu 22.04.5 LTS
+kernel: 6.8.0-1069-aws
+name, driver_version, memory.total [MiB], compute_cap
+Tesla T4, 595.112.07, 15360 MiB, 7.5
+CUDA Version: 13.2
+docker: 29.9.3
+compose: 5.7.1
+nvidia-container-toolkit: NVIDIA Container Toolkit CLI version 1.20.1
+ssm-agent: 3.3.4793.0
+root fs: size 97G, used 85G
+## image
+size_bytes: 11192656700
+labels: {"io.recog-mock.model-revision":"282494075698cab9faa1096ae26856890030c817","org.opencontainers.image.revision":"a9206d07f45e85ad77502126a85dd88eb6c2bece","org.opencontainers.image.title":"recog-mock"}
+user: 1000:1000
+## container
+python: 3.12.16
+torch: 2.15.0+cu132 | cuda runtime: 13.2 | cudnn: 92600
+cuda available: True | device: Tesla T4
+torchvision: 0.29.2+cu132 | transformers: 5.24.1 | gradio: 6.32.0
+opencv: 5.1.0 | numpy: 2.5.5
+ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers
+container os: Debian GNU/Linux 12 (bookworm)
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+GRADIO_TEMP_DIR=/tmp/gradio
+HF_HUB_OFFLINE=1
+RECOG_DEVICE=cuda
+RECOG_GIT_COMMIT=a9206d07f45e85ad77502126a85dd88eb6c2bece
+RECOG_IN_CONTAINER=1
+RECOG_MODEL_REVISION=282494075698cab9faa1096ae26856890030c817
+RECOG_OUTPUT_DIR=/app/outputs
+RECOG_OUTPUT_RETENTION_DAYS=0
+RECOG_REQUIRE_GPU=1
+RECOG_UPLOAD_TTL_SEC=86400
+TRANSFORMERS_OFFLINE=1
+## outputs owner
+     32 1000:1000

@@ -1,0 +1,28 @@
+{
+  "label": "wsl-plugin-before",
+  "client": "Linux <ip>-microsoft-standard-WSL2",
+  "time": "2026-12-02T20:03:49+0900",
+  "page_latency_s": [
+    0.244,
+    0.224,
+    0.225
+  ],
+  "transfers": [
+    {
+      "mb": 0.25,
+      "upload_s": 0.372,
+      "upload_kbps": 689.0,
+      "download_s": 4.705,
+      "download_kbps": 54.4,
+      "sha256_match": true
+    },
+    {
+      "mb": 1.0,
+      "upload_s": 135.212,
+      "upload_kbps": 7.6,
+      "download_s": 33.711,
+      "download_kbps": 30.4,
+      "sha256_match": true
+    }
+  ]
+}

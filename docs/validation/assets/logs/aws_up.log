@@ -1,0 +1,8 @@
+$ scripts/aws/recog-aws.sh up --yes          (2026-12-02, ids masked)
+creating IAM role + instance profile recog-mock-verify-ssm (AmazonSSMManagedInstanceCore)
+creating security group recog-mock-verify-sg in vpc-<id> (no inbound rules)
+launching g4dn.xlarge from ami-02fdeae8156888632 in subnet-<id> (auto-stop after 360 min)
+instance i-<id>: waiting for running + SSM online
+up: i-<id> ready. next: scripts/aws/recog-aws.sh deploy
+
+real	2m42.424s

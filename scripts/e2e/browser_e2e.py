@@ -76,8 +76,11 @@ class Run:
     def shot(self, page: Page, name: str, *, selector: str | None = None) -> str:
         path = self.shots / f"{name}.png"
         if selector:
+            page.locator(selector).scroll_into_view_if_needed()
+            page.wait_for_timeout(500)
             page.locator(selector).screenshot(path=str(path))
         else:
+            reveal_page(page)
             page.screenshot(path=str(path), full_page=True)
         self.step.setdefault("screenshots", []).append(path.name)
         return path.name
@@ -115,6 +118,38 @@ def upload(page: Page, elem_id: str, path: Path) -> float:
 
 def text_of(page: Page, elem_id: str) -> str:
     return page.locator(f"#{elem_id}").inner_text()
+
+
+def reveal_page(page: Page) -> None:
+    """Scroll through the page: Gradio renders plots and images only once they enter the viewport."""
+    height = page.evaluate("document.body.scrollHeight")
+    for y in range(0, height + 1, 700):
+        page.evaluate(f"window.scrollTo(0, {y})")
+        page.wait_for_timeout(150)
+    page.wait_for_timeout(800)
+    page.evaluate("window.scrollTo(0, 0)")
+
+
+def plot_rendered(page: Page, elem_id: str, timeout: int = 30_000) -> bool:
+    """True once Plotly has drawn into the component (the empty placeholder has no .main-svg)."""
+    page.locator(f"#{elem_id}").scroll_into_view_if_needed()
+    try:
+        page.locator(f"#{elem_id} .js-plotly-plot .main-svg").first.wait_for(state="visible", timeout=timeout)
+        return True
+    except PWTimeout:
+        return False
+
+
+def image_loaded(page: Page, elem_id: str, timeout: int = 30_000) -> dict | None:
+    """Natural size of the decoded <img> in the component, or None if no picture loaded."""
+    page.locator(f"#{elem_id}").scroll_into_view_if_needed()
+    try:
+        page.wait_for_function(
+            "id => { const i = document.querySelector('#' + id + ' img'); return i && i.complete && i.naturalWidth > 0; }",
+            arg=elem_id, timeout=timeout)
+    except PWTimeout:
+        return None
+    return page.eval_on_selector(f"#{elem_id} img", "i => ({width: i.naturalWidth, height: i.naturalHeight})")
 
 
 def run_job(page: Page, action, watch_id: str, timeout: int = LONG) -> float:
@@ -210,8 +245,9 @@ def step_single(run: Run, page: Page, inputs: Path, name: str, file: str, *, exp
     summary = text_of(page, "single-md")
     run.step["notes"]["summary"] = summary
     run.check("summary rendered for this file", "Detection summary" in summary and file in summary)
-    img = page.locator("#single-image img")
-    run.check("annotated frame (BBox + 'person <conf>') shown", img.count() > 0 and img.first.is_visible())
+    size = image_loaded(page, "single-image")
+    run.check("annotated frame (BBox + 'person <conf>') displayed", size is not None,
+              f"{size['width']}x{size['height']}" if size else "no image")
     table = page.locator("#single-table")
     if not table.is_visible():
         page.get_by_role("button", name="Detections").click()
@@ -253,15 +289,17 @@ def step_compare(run: Run, page: Page, inputs: Path, name: str, real: str, gen: 
     run.check("Detection retention rate shown", "Detection retention rate" in summary)
     run.check("no miss / false-detection wording", "miss rate" not in summary.lower()
               and "false detection rate" not in summary.lower())
-    run.check("CFR / sync preconditions shown", "Preconditions" in run.step["notes"]["alignment"])
+    if real.endswith(".mp4"):   # timing preconditions apply to video pairs only
+        run.check("CFR / sync preconditions shown", "Preconditions" in run.step["notes"]["alignment"])
     if expect_geometry:
         for label in ("Mean IoU", "centre distance", "confidence difference"):
             run.check(f"'{label}' shown", label.lower() in summary.lower())
-        has_plot = page.locator("#timeseries-plot .js-plotly-plot, #timeseries-plot svg").count() > 0
-        run.check("time-series graph rendered", has_plot)
-        run.check("status timeline rendered",
-                  page.locator("#status-plot .js-plotly-plot, #status-plot svg").count() > 0)
-        run.check("side-by-side frame with boxes shown", page.locator("#comparison-image img").count() > 0)
+        run.check("time-series graph (IoU / centre distance / confidence) drawn by Plotly",
+                  plot_rendered(page, "timeseries-plot"))
+        run.check("detection status timeline drawn by Plotly", plot_rendered(page, "status-plot"))
+        size = image_loaded(page, "comparison-image")
+        run.check("side-by-side frame with boxes displayed", size is not None,
+                  f"{size['width']}x{size['height']}" if size else "no image")
     else:
         run.check("geometric metrics disabled for different resolutions",
                   "Geometric metrics are disabled" in summary)

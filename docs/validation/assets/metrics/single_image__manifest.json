@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-12-02T12:03:58+00:00",
+  "app_git_commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+  "model_revision": "282494075698cab9faa1096ae26856890030c817",
+  "inference_config": {
+    "model_id": "PekingU/rtdetr_v2_r50vd",
+    "model_variant": "RT-DETRv2-L",
+    "revision": "282494075698cab9faa1096ae26856890030c817",
+    "device": "cuda",
+    "dtype": "float32",
+    "raw_score_floor": 0.05,
+    "target_class": "person",
+    "batch_size": 8,
+    "seed": 0,
+    "deterministic": true
+  },
+  "eval_config": {
+    "score_threshold": 0.5,
+    "iou_match_threshold": 0.3,
+    "sample_fps": null,
+    "max_seconds": 0.0,
+    "offset_sec": 0.0,
+    "fps_tolerance": 0.01,
+    "duration_tolerance_sec": 0.2,
+    "single_target_mode": true
+  },
+  "resolved": {
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "dtype": "torch.float32",
+    "processor_class": "RTDetrImageProcessor",
+    "processor_size": {
+      "height": 640,
+      "width": 640
+    },
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "do_normalize": false,
+    "do_resize": true,
+    "num_labels": 80,
+    "num_queries": 300,
+    "target_class": "person",
+    "target_label_id": 0,
+    "raw_score_floor": 0.05,
+    "model_revision_requested": "282494075698cab9faa1096ae26856890030c817",
+    "model_revision_loaded": "282494075698cab9faa1096ae26856890030c817",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "inputs": {
+    "input": {
+      "path": "/tmp/gradio/f22fa445752a2fa3b65ba41cd7559d9151e0070ba3778384d2085fcc732edad3/still_real.jpg",
+      "name": "still_real.jpg",
+      "kind": "image",
+      "width": 640,
+      "height": 425,
+      "fps": 0.0,
+      "frame_count": 1,
+      "duration_sec": 0.0,
+      "fourcc": "",
+      "size_bytes": 133674,
+      "sha256": "83981537a7baeafbeb9c8cb67b3484dc26433f574b3685d021fa537e277e4726"
+    }
+  },
+  "runtime": {
+    "app": "recog-mock",
+    "app_version": "0.1.0",
+    "git_commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+    "git": {
+      "commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+      "source": "image",
+      "is_full_sha": true,
+      "dirty": null
+    },
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "True",
+      "GRADIO_ANALYTICS_ENABLED": "False",
+      "offline": true
+    },
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-1069-aws-x86_64-with-glibc2.36",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "gradio": "6.32.0",
+      "opencv-python-headless": "5.1.0.95",
+      "plotly": "7.2.0",
+      "numpy": "2.5.5"
+    },
+    "torch": {
+      "available": true,
+      "version": "2.15.0+cu132",
+      "cuda_available": true,
+      "cuda_version": "13.2",
+      "device_count": 1,
+      "device_names": [
+        "Tesla T4"
+      ]
+    }
+  },
+  "mode": "single",
+  "n_samples": 1,
+  "frames_with_person": 1,
+  "total_detections": 1
+}

@@ -1,0 +1,36 @@
+{
+  "label": "windows-plugin",
+  "client": "Windows 11",
+  "time": "2026-12-02T20:01:57+0900",
+  "page_latency_s": [
+    0.23,
+    0.216,
+    1.769
+  ],
+  "transfers": [
+    {
+      "mb": 1.0,
+      "upload_s": 5.785,
+      "upload_kbps": 177.0,
+      "download_s": 1.371,
+      "download_kbps": 747.0,
+      "sha256_match": true
+    },
+    {
+      "mb": 5.0,
+      "upload_s": 7.847,
+      "upload_kbps": 652.5,
+      "download_s": 6.738,
+      "download_kbps": 759.9,
+      "sha256_match": true
+    },
+    {
+      "mb": 20.0,
+      "upload_s": 36.139,
+      "upload_kbps": 566.7,
+      "download_s": 26.29,
+      "download_kbps": 779.0,
+      "sha256_match": true
+    }
+  ]
+}

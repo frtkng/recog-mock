@@ -1,0 +1,25 @@
+# Fresh clone of branch dev (a9206d0) into an empty directory, new venv, CPU torch:
+#   git clone --branch dev https://github.com/frtkng/recog-mock.git && cd recog-mock
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements-dev.txt -c constraints.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+#   python -m pytest -q ; python scripts/prepare_smoke_samples.py ; python scripts/smoke_test.py --device cpu --no-video
+Wed Dec  2 21:21:39 JST 2026
+a9206d0 Show the category in the detections table; harden browser E2E and tunnels
+
+real	1m2.204s
+user	0m32.802s
+sys	0m7.162s
+197 passed, 1 skipped in 14.58s
+       <scratch>
+next:  python scripts/smoke_test.py
+784d37298355c0067739463c81f974910d4119bd6f84341d8daf64aea46001a2  samples/real.mp4
+8125eed8aec655c98a929f047cc159a6307024c4a1d6dfff8d28a22befce6a9d  samples/generated.mp4
+  device=cpu (cpu), dtype=torch.float32, load=10.6s
+20/20 checks passed
+All checks passed.
+
+real	0m34.863s
+user	2m10.647s
+sys	0m46.743s
+Wed Dec  2 21:23:36 JST 2026
+exit=0

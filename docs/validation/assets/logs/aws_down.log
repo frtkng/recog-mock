@@ -1,0 +1,14 @@
+terminating i-<id>
+deleting security group sg-<id>
+deleting instance profile recog-mock-verify-ssm
+deleting IAM role recog-mock-verify-ssm
+verifying nothing tagged Project=recog-mock-verify is left
+  instances : 0
+  volumes   : 0
+  SGs       : 0
+  IAM role  : none
+down: nothing left
+
+real	6m56.934s
+user	0m5.482s
+sys	0m1.004s

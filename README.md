@@ -8,6 +8,13 @@
 
 > UI・コード・CSV のカラム名は英語、ドキュメントは日本語です。
 
+| 文書 | 内容 |
+|---|---|
+| **[検証レポート（docs/validation/index.html）](docs/validation/index.html)** | AWS GPU（Tesla T4）上での動作検証の結果・画面・証跡。ブラウザで直接開けます |
+| [docs/deploy_ec2.md](docs/deploy_ec2.md) | AWS への構築・デプロイ・Windows からの接続・削除の手順 |
+| [HANDOVER.md](HANDOVER.md) | 現在の状況・残課題・別環境での再開手順 |
+| [CLAUDE.md](CLAUDE.md) | 開発方針・守るべき制約・テスト・Done 基準（Claude Code / 開発者向け） |
+
 ---
 
 ## 1. できること
@@ -15,7 +22,7 @@
 | # | 要件 | 実装 |
 |---|---|---|
 | 1 | 静止画・MP4 のアップロード | 「Real vs generated」「Single input」両タブ。jpg/png/bmp/webp/tiff、mp4/mov/avi/mkv/webm |
-| 2 | person の認識、BBox・Confidence 表示 | 画像・動画に BBox と信頼度を描画。実映像=青、生成映像=橙 |
+| 2 | person の認識、BBox・カテゴリ・Confidence 表示 | 画像・動画に BBox と「person 0.95」形式のラベルを描画（実映像=青、生成映像=橙）。検出表に label・confidence・座標 |
 | 3 | Confidence 閾値の変更 | スライダー。**再推論なし**で即時反映（§4 参照） |
 | 4 | 実映像と生成映像の並列比較 | 左右 2 面の比較ビューア＋比較 MP4。相手側の BBox を細線で重畳 |
 | 5 | 検知有無 / IoU / 中心座標差 / Confidence 差 | フレーム単位で算出し、系列全体を集計（§3）。**Single Target Mode**（§3.4）と IoU マッチングの両方を算出 |
@@ -47,6 +54,15 @@ main.py          エントリポイント（モデルロード → 起動）
 ```
 
 `pipeline.py` までは Gradio なしで呼び出せます。`scripts/smoke_test.py` が実例です。
+
+### 実行環境の構成（AWS）
+
+```
+Windows のブラウザ ─ localhost:7860 ─ Session Manager トンネル ─ EC2 g4dn.xlarge (T4) 127.0.0.1:7860 ─ Docker（GPU 必須）
+```
+
+インバウンドを開けず、アプリはホストの `127.0.0.1` のみで待ち受けます。構築・デプロイ・削除は
+`scripts/aws/recog-aws.sh`（AWS CLI）、ホスト上の操作は `scripts/ec2/*.sh` です（[docs/deploy_ec2.md](docs/deploy_ec2.md)）。
 
 ---
 
@@ -181,27 +197,29 @@ BBox マッチングを一切算出しません**（CSV では空欄、`geometry
 git clone https://github.com/frtkng/recog-mock.git
 cd recog-mock
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -c constraints.txt
 python main.py --device cuda          # http://127.0.0.1:7860
 ```
 
 ### 6.2 ローカル（CPU・動作確認用）
 
 ```bash
-pip install -r requirements.txt \
+pip install -r requirements-dev.txt -c constraints.txt \
   --index-url https://download.pytorch.org/whl/cpu \
   --extra-index-url https://pypi.org/simple
 python main.py --device cpu
 ```
+
+新規 clone からこの手順で単体テスト 197 件・CPU スモークテストまで通ることを確認済みです（[証跡](docs/validation/assets/logs/fresh_clone_setup.log)）。
 
 CPU でも動作しますが、推論は 1 フレームあたり 0.6〜0.8 秒程度かかります（16 コア実測）。
 
 ### 6.3 Docker（AWS GPU 向け・GPU 必須）
 
 ```bash
-scripts/build_image.sh                                  # GIT_COMMIT / APP_UID / APP_GID を自動設定
-export GIT_COMMIT=$(git rev-parse HEAD) APP_UID=$(id -u) APP_GID=$(id -g)
-docker compose up -d
+scripts/build_image.sh            # GIT_COMMIT / APP_UID / APP_GID を埋め込んでビルド（未コミット変更があれば拒否）
+scripts/ec2/app.sh up             # docker compose up -d → healthy まで待つ（down / restart / status / logs も可）
+scripts/ec2/smoke.sh              # デプロイ判定: サンプル生成 → GPU スモーク → イメージ内テスト
 ```
 
 * イメージは **GPU 必須**です（`RECOG_DEVICE=cuda` / `RECOG_REQUIRE_GPU=1`）。GPU がなければ終了コード 2 で停止します。
@@ -272,6 +290,9 @@ docker compose up -d
 * 入力ファイルの SHA-256、解像度、fps、フレーム数、長さ
 * 評価設定（閾値・IoU 閾値・サンプリング fps・オフセット）と時刻対応の findings
 
+* **依存ライブラリ**: 直接依存は `requirements*.txt`、間接依存を含む全 87 パッケージは `constraints.txt` で固定。
+  Docker のベースイメージは digest で固定し、イメージ内テストがインストール済みの版と `constraints.txt` の一致を検査します
+
 `person` のラベル ID はマジックナンバーではなく、チェックポイントの `id2label` から
 **クラス名で逆引き**しています（本モデルでは 80 クラス中 id=0）。
 
@@ -281,7 +302,7 @@ docker compose up -d
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                      # 190 tests（Docker イメージ内では 189 件成功・1 件スキップ）
+python -m pytest -q -o addopts=""   # 197 件成功・1 件スキップ（環境依存の 1 件。イメージ内でも同数）
 ```
 
 比較ロジックのテストは **torch も OpenCV も Gradio も必要としません**（実行 ~1.5 秒）。
@@ -298,7 +319,7 @@ pytest                      # 190 tests（Docker イメージ内では 189 件�
 | `tests/test_rates.py` | Detection Retention Rate・各検知率・評価対象率、Ground Truth を前提とした文言の排除、時刻対応の前提条件 |
 | `tests/test_provenance.py` | モデルリビジョンの SHA 固定と検証、アプリ Git SHA の取得元、manifest への記録 |
 | `tests/test_housekeeping.py` | 出力先の書込確認、保持期間による削除、アップロード TTL、中間ファイル削除、サンプル画像の SHA-256 検証 |
-| `tests/test_deploy_config.py` | Dockerfile/compose の静的検査（SHA 一致・GPU 必須・オフライン・権限）、AWS アカウント固有値の混入検出 |
+| `tests/test_deploy_config.py` | Dockerfile/compose の静的検査（SHA 一致・GPU 必須・オフライン・権限）、依存の固定（`constraints.txt`・digest）、E2E 用 `elem_id`、AWS アカウント固有値の混入検出 |
 
 既存 98 件のうち `test_normalised_distance_uses_the_real_stream_frame_size` は、実 300×400 と生成 640×480
 という**解像度の異なる**ペアで幾何指標が出ることを前提にしており、要件「解像度差での幾何評価禁止」と矛盾するため、
@@ -312,6 +333,9 @@ python scripts/prepare_smoke_samples.py --image <承認済みの人物写真>.jp
 python scripts/smoke_test.py                 # CPU
 python scripts/smoke_test.py --device cuda   # AWS での GPU 確認（GPU でなければ FAIL）
 ```
+
+ブラウザでの E2E（Playwright）・通信速度の計測・検証レポートの生成は `scripts/e2e/` にあります
+（`make_inputs.py` / `browser_e2e.py` / `tunnel_speed.py` / `sanitize_evidence.py` / `build_report.py`。手順は docs/deploy_ec2.md §7.4）。
 
 `smoke_test.py` はモデルロードから CSV/MP4 出力までを通しで実行し、
 21 項目（GPU 指定時 22 項目）のアサーションを検証して失敗時に非ゼロ終了します（デプロイのゲートに使えます）。
@@ -334,48 +358,30 @@ python scripts/smoke_test.py --device cuda   # AWS での GPU 確認（GPU で�
 
 ## 11. AWS EC2 へのデプロイ
 
-→ **[docs/deploy_ec2.md](docs/deploy_ec2.md)**（認証・接続方式、インスタンス選定、ビルド、スモークテスト、Windows PC からのアクセス（§7.1）、データ取り扱い、コスト、AWS 検証結果（§11））
+```bash
+cp docs/aws.env.example deploy/aws.env && $EDITOR deploy/aws.env   # 環境固有値（git 管理外）
+scripts/aws/recog-aws.sh check            # 読み取りのみの事前確認
+scripts/aws/recog-aws.sh up --yes         # IAM / SG（インバウンド 0 件）/ g4dn.xlarge を作成
+scripts/aws/recog-aws.sh deploy && scripts/aws/recog-aws.sh smoke
+scripts/aws/recog-aws.sh tunnel --windows # Windows のブラウザで http://localhost:7860
+scripts/aws/recog-aws.sh down --yes       # 削除と残存確認
+```
 
-> **社内 AWS の認証・接続方法は未確定です。** 社内標準に従う構成とし、本リポジトリでは特定の方式を前提にしていません。
+手順・IAM 権限・ネットワーク・Windows からの接続・トラブルシュート・課金は **[docs/deploy_ec2.md](docs/deploy_ec2.md)**。
+
+> **社内 AWSの認証・接続方法は未確定です。** スクリプトは認証を扱わず、環境固有値は `deploy/aws.env` に分離しています。
 
 ---
 
-## 12. 既知の制約・確認済み事項・未確認事項
+## 12. 検証状況と既知の制約
 
-### AWS GPU 上で確認済み（2026-12-02、g4dn.xlarge / Tesla T4、詳細は [docs/deploy_ec2.md §11](docs/deploy_ec2.md)）
+**2026-12-02、個人 AWS アカウントの g4dn.xlarge（Tesla T4）で検証済み**（[検証レポート](docs/validation/index.html)）:
+Windows の Edge からの静止画・MP4 のアップロード → GPU 推論 → BBox・カテゴリ・Confidence の表示、動画・画像ペアの一致性評価、
+閾値変更（再推論なし）、CSV・manifest・BBox 付き MP4 のダウンロードまで、ブラウザ E2E 64/64・GPU スモーク 22/22。
+1080p・30 fps・20 秒の推論は約 38 秒（59 ms/フレーム）。
 
-* `scripts/build_image.sh` によるビルド。イメージの来歴（git SHA・モデル SHA）が manifest まで一貫していること
-* `smoke_test.py --device cuda` **22/22 通過**（推論 約 110 ms/フレーム）、コンテナ内の単体テスト 189 件成功・1 件スキップ
-* 静止画・MP4 の単体認識、動画ペア・画像ペアの比較評価、再閾値化（再推論なし）、CSV / manifest / H.264 MP4 の書き出しを、
-  Gradio API 経由の E2E で **22/22 通過**
-* 解像度が違うペアで幾何指標が無効になること、Ground Truth なしの注記、CFR・同期の前提条件の表示
-* GPU なしで起動すると**終了コード 2**で停止し、CPU で再試行しないこと
-* 非 root（ホストと同じ uid）での実行と `outputs/` への書き込み、`HF_HUB_OFFLINE=1` での動作、動画書き出しの中間ファイル削除
-* SSM ポートフォワード（インバウンド 0 件）経由で、Windows 側から `http://localhost:7860` に到達できること
-* サンプル動画がローカル（WSL2）と AWS 上でバイト単位で一致すること（生成の再現性）
-
-AWS 検証で見つけた不具合 4 件（イメージに pytest がない、イメージ内でのテスト失敗、GPU なし時の案内文、
-`docker compose run` の標準入力）は修正済みです（docs/deploy_ec2.md §11）。
-
-### ローカルで確認済み（WSL2 / CPU / Python 3.12 / torch 2.15.0+cpu / transformers 5.24.1）
-
-* 単体テスト **190 件すべて成功**（既存 98 件＋レビュー対応で追加 90 件＋AWS 検証の修正で追加 2 件）
-* `smoke_test.py --device cpu` の **21/21 項目通過**
-* 固定 SHA `282494075698cab9faa1096ae26856890030c817` のモデルを**オフライン**でロードでき、読み込んだスナップショットの SHA が一致すること
-
-### 未確認
-
-1. **Windows のブラウザでの実操作** — 到達性（HTTP 200）と、同じ API を使った E2E までは確認済み。実ブラウザでのアップロード・
-   スライダー・チェックボックス操作、`gr.State` のセッション挙動は未確認です。
-2. **WSL2 経由のトンネルの転送速度** — 検証した PC では WSL2 からの送信が極端に遅く（約 1.6 KB/s）、トンネル経由の転送が
-   10〜30 KB/s でした。Windows で直接トンネルを張る方式（docs/deploy_ec2.md §7.1 方式 A）は未実施です。
-3. **Gradio のアップロード自動削除（TTL 24 時間）の実挙動** — 設定がコンテナに渡ることのみ確認しました。
-4. **長尺・高解像度動画**での処理時間と GPU メモリ。
-5. **実際の NuRec 生成映像** — 入手していないため、公開写真をパン＋劣化処理した合成ペアで検証しています。
-6. **可変フレームレート・非同期の入力** — 前提条件として明記したのみで、検出機能はありません（§5.1）。
-7. **社内 AWS の認証・接続方式** — 未確定。AWS 検証は個人アカウントで実施しました。
-8. **公開画像のライセンス** — スモークテスト用の COCO 画像（Flickr 由来）は検証用途に限定し、リポジトリ・イメージには含めません。
-   利用規約の最終確認は未実施です。
+**主な未確認事項**（全体はレポート §18 と [HANDOVER.md](HANDOVER.md)）: 実際の NuRec 生成映像・長尺・高解像度の入力、
+人が画面を操作する確認（今回は Edge の自動操作）、社内 AWSの認証・ネットワーク、Linux 版 Session Manager plugin の署名検証。
 
 ### 設計上の制約
 

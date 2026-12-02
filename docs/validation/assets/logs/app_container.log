@@ -1,0 +1,27 @@
+recog-mock-1  | 2026-12-02T12:03:39.802917774Z 2026-12-02 12:03:39,802 INFO    main: app 0.1.0 git=a9206d07f45e85ad77502126a85dd88eb6c2bece (source=image, dirty=None)
+recog-mock-1  | 2026-12-02T12:03:39.802957060Z 2026-12-02 12:03:39,802 INFO    main: network: {'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1', 'HF_HUB_DISABLE_TELEMETRY': '1', 'GRADIO_ANALYTICS_ENABLED': 'False', 'offline': True}
+recog-mock-1  | 2026-12-02T12:03:39.803039508Z 2026-12-02 12:03:39,802 INFO    main: loading PekingU/rtdetr_v2_r50vd@282494075698cab9faa1096ae26856890030c817 on device=cuda ...
+recog-mock-1  | 2026-12-02T12:03:44.878346410Z 2026-12-02 12:03:44,878 INFO    app.detector: loading PekingU/rtdetr_v2_r50vd (revision=282494075698cab9faa1096ae26856890030c817)
+recog-mock-1  | 2026-12-02T12:03:45.391889823Z 
+Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]
+Loading weights:  67%|██████▋   | 518/770 [00:00<00:00, 5163.31it/s]
+Loading weights: 100%|██████████| 770/770 [00:00<00:00, 5199.08it/s]
+recog-mock-1  | 2026-12-02T12:03:45.620355362Z 2026-12-02 12:03:45,620 INFO    app.detector: model ready on cuda (float32); target class 'person' -> id 0
+recog-mock-1  | 2026-12-02T12:03:45.620491035Z 2026-12-02 12:03:45,620 INFO    main: model ready: device=cuda (Tesla T4), target=person id=0
+recog-mock-1  | 2026-12-02T12:03:48.172967104Z 2026-12-02 12:03:48,172 INFO    main: serving on http://0.0.0.0:7860 (share disabled, telemetry disabled)
+recog-mock-1  | 2026-12-02T12:03:48.543410148Z * Running on local URL:  http://0.0.0.0:7860
+recog-mock-1  | 2026-12-02T12:03:48.623474578Z 2026-12-02 12:03:48,623 INFO    httpx: HTTP Request: GET http://localhost:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+recog-mock-1  | 2026-12-02T12:03:48.666185699Z 2026-12-02 12:03:48,666 INFO    httpx: HTTP Request: HEAD http://localhost:7860/ "HTTP/1.1 200 OK"
+recog-mock-1  | 2026-12-02T12:03:48.666618214Z * To create a public link, set `share=True` in `launch()`.
+recog-mock-1  | 2026-12-02T12:03:58.246617017Z 2026-12-02 12:03:58,246 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 1.41s total, model 1.41s (1409.9 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:02.142453152Z 2026-12-02 12:04:02,142 INFO    app.pipeline: inference real 'still_multi.jpg': 1 frame(s) on cuda in 0.07s total, model 0.06s (60.8 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:10.797451708Z 2026-12-02 12:04:10,797 INFO    app.pipeline: inference real 'clip_real.mp4': 60 frame(s) on cuda in 3.33s total, model 3.20s (53.4 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:22.137957600Z 2026-12-02 12:04:22,137 INFO    app.pipeline: inference real 'clip_real.mp4': 60 frame(s) on cuda in 3.35s total, model 3.23s (53.9 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:25.504248536Z 2026-12-02 12:04:25,504 INFO    app.pipeline: inference generated 'clip_gen.mp4': 60 frame(s) on cuda in 3.37s total, model 3.22s (53.6 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:46.391429466Z 2026-12-02 12:04:46,391 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.06s total, model 0.06s (56.3 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:46.449345243Z 2026-12-02 12:04:46,449 INFO    app.pipeline: inference generated 'still_gen.jpg': 1 frame(s) on cuda in 0.06s total, model 0.06s (56.2 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:51.908733823Z 2026-12-02 12:04:51,908 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.06s total, model 0.05s (53.9 ms/frame)
+recog-mock-1  | 2026-12-02T12:04:51.964688524Z 2026-12-02 12:04:51,964 INFO    app.pipeline: inference generated 'still_gen_half.jpg': 1 frame(s) on cuda in 0.06s total, model 0.06s (55.2 ms/frame)
+recog-mock-1  | 2026-12-02T12:05:45.099145995Z 2026-12-02 12:05:45,098 INFO    app.pipeline: inference real 'perf_real.mp4': 600 frame(s) on cuda in 38.22s total, model 35.56s (59.3 ms/frame)
+recog-mock-1  | 2026-12-02T12:08:26.354493906Z 2026-12-02 12:08:26,354 INFO    app.pipeline: inference real 'perf_real.mp4': 600 frame(s) on cuda in 38.19s total, model 35.55s (59.2 ms/frame)
+recog-mock-1  | 2026-12-02T12:09:05.715279016Z 2026-12-02 12:09:05,715 INFO    app.pipeline: inference generated 'perf_gen.mp4': 600 frame(s) on cuda in 39.36s total, model 35.65s (59.4 ms/frame)

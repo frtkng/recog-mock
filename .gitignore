@@ -42,3 +42,10 @@ deploy/state/
 .aws/
 *.tfvars
 *.tfstate*
+
+# Local compose overrides (retention / TTL tuning) -- see docs/deploy_ec2.md section 6
+docker-compose.override.yml
+
+# Validation evidence is committed on purpose (small, sanitised; see docs/validation/index.html).
+!docs/validation/assets/**/*.mp4
+!docs/validation/assets/**/*.csv

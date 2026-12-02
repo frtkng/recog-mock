@@ -1,0 +1,128 @@
+
+=== home: Open the app in the browser
+  page_load: 1.25s
+  [PASS] header shows inference device cuda — Model PekingU/rtdetr_v2_r50vd · device cuda · raw score floor 0.05 (fixed) · FFmpeg available · app v0.1.0
+
+=== single_image: Single input: still_real.jpg
+  upload: 0.27s
+  process_click_to_result: 1.61s
+  [PASS] summary rendered for this file
+  [PASS] annotated frame (BBox + 'person <conf>') displayed — 640x425
+  [PASS] detections table lists category 'person' with its confidence — 1 row(s), confidences [0.9555]
+  [PASS] 1 person(s) detected — rows=1
+  download_single-files: 0.87s
+
+=== single_image_multi: Single input: still_multi.jpg
+  upload: 0.29s
+  process_click_to_result: 0.30s
+  [PASS] summary rendered for this file
+  [PASS] annotated frame (BBox + 'person <conf>') displayed — 1280x425
+  [PASS] detections table lists category 'person' with its confidence — 2 row(s), confidences [0.948, 0.9453]
+  [PASS] 2 person(s) detected — rows=2
+  download_single-files: 1.88s
+
+=== single_video: Single input: clip_real.mp4
+  upload: 0.79s
+  process_click_to_result: 4.58s
+  [PASS] summary rendered for this file
+  [PASS] annotated frame (BBox + 'person <conf>') displayed — 960x570
+  [PASS] detections table lists category 'person' with its confidence — 24 row(s), confidences [0.9556, 0.9574, 0.9572, 0.957, 0.957]
+  [PASS] annotated MP4 plays in the browser — 960x570, 3.0s
+  download_video: 1.03s
+  download_single-files: 0.05s
+
+=== compare_video: Compare: clip_real.mp4 vs clip_gen.mp4
+  upload_real: 0.79s
+  upload_gen: 2.31s
+  process_click_to_result: 7.33s
+  [PASS] Detection retention rate shown
+  [PASS] no miss / false-detection wording
+  [PASS] CFR / sync preconditions shown
+  [PASS] 'Mean IoU' shown
+  [PASS] 'centre distance' shown
+  [PASS] 'confidence difference' shown
+  [PASS] time-series graph (IoU / centre distance / confidence) drawn by Plotly
+  [PASS] detection status timeline drawn by Plotly
+  [PASS] side-by-side frame with boxes displayed — 1926x604
+
+=== threshold: Change the confidence threshold 0.50 -> 0.30 -> 0.50 (no re-inference)
+  rescore_to_0.30: 0.55s
+  [PASS] slider moved to 0.30 — 0.30
+  [PASS] summary re-evaluated (counts changed)
+  rescore_back_to_0.50: 0.53s
+  [PASS] back at 0.50 gives the original summary
+
+=== export_video: Export CSV + manifest + annotated MP4 and download them in the browser
+  export_click_to_files: 2.42s
+  download_export-files: 1.14s
+  [PASS] frames.csv downloaded and non-empty — 17546 B
+  [PASS] summary.csv downloaded and non-empty — 3803 B
+  [PASS] detections.csv downloaded and non-empty — 10871 B
+  [PASS] manifest.json downloaded and non-empty — 10198 B
+  [PASS] annotated comparison MP4 plays in the browser — 1926x604, 3.0s
+  download_video: 3.45s
+  [PASS] manifest records the app commit
+  [PASS] manifest records CUDA / T4
+
+=== compare_image: Compare: still_real.jpg vs still_gen.jpg
+  upload_real: 0.24s
+  upload_gen: 0.08s
+  process_click_to_result: 0.47s
+  [PASS] Detection retention rate shown
+  [PASS] no miss / false-detection wording
+  [PASS] 'Mean IoU' shown
+  [PASS] 'centre distance' shown
+  [PASS] 'confidence difference' shown
+  [PASS] time-series graph (IoU / centre distance / confidence) drawn by Plotly
+  [PASS] detection status timeline drawn by Plotly
+  [PASS] side-by-side frame with boxes displayed — 1286x489
+
+=== compare_resolution_guard: Compare: still_real.jpg vs still_gen_half.jpg
+  upload_real: 0.24s
+  upload_gen: 0.05s
+  process_click_to_result: 0.46s
+  [PASS] Detection retention rate shown
+  [PASS] no miss / false-detection wording
+  [PASS] geometric metrics disabled for different resolutions
+
+=== settings: Model & run settings tab
+  [PASS] pinned model revision shown
+
+=== perf_single_video: Single input: perf_real.mp4
+  upload: 10.78s
+  process_click_to_result: 62.77s
+  [PASS] summary rendered for this file
+  [PASS] annotated frame (BBox + 'person <conf>') displayed — 1920x1110
+  [PASS] detections table lists category 'person' with its confidence — 24 row(s), confidences [0.9534, 0.9552, 0.9541, 0.9538, 0.9535]
+  [PASS] annotated MP4 plays in the browser — 1920x1110, 20.0s
+  download_video: 16.95s
+  download_single-files: 0.08s
+
+=== perf_compare_video: Compare: perf_real.mp4 vs perf_gen.mp4
+  upload_real: 10.74s
+  upload_gen: 67.74s
+  process_click_to_result: 81.83s
+  [PASS] Detection retention rate shown
+  [PASS] no miss / false-detection wording
+  [PASS] CFR / sync preconditions shown
+  [PASS] 'Mean IoU' shown
+  [PASS] 'centre distance' shown
+  [PASS] 'confidence difference' shown
+  [PASS] time-series graph (IoU / centre distance / confidence) drawn by Plotly
+  [PASS] detection status timeline drawn by Plotly
+  [PASS] side-by-side frame with boxes displayed — 3846x1144
+
+=== perf_export: Export CSV + manifest + annotated MP4 and download them in the browser
+  export_click_to_files: 65.08s
+  download_export-files: 1.43s
+  [PASS] frames.csv downloaded and non-empty — 198092 B
+  [PASS] summary.csv downloaded and non-empty — 3841 B
+  [PASS] detections.csv downloaded and non-empty — 131851 B
+  [PASS] manifest.json downloaded and non-empty — 10330 B
+  [PASS] annotated comparison MP4 plays in the browser — 3846x1144, 20.0s
+  download_video: 84.86s
+  [PASS] manifest records the app commit
+  [PASS] manifest records CUDA / T4
+
+64/64 checks passed -> out\browser\results.json
+exit=0

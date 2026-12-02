@@ -1,0 +1,667 @@
+{
+  "started": "2026-12-02T20:40:12+0900",
+  "steps": [
+    {
+      "name": "home",
+      "title": "Open the app in the browser",
+      "checks": [
+        {
+          "check": "header shows inference device cuda",
+          "pass": true,
+          "detail": "Model PekingU/rtdetr_v2_r50vd · device cuda · raw score floor 0.05 (fixed) · FFmpeg available · app v0.1.0"
+        }
+      ],
+      "timings_s": {
+        "page_load": 1.197
+      },
+      "files": {},
+      "notes": {},
+      "screenshots": [
+        "01_home.png"
+      ]
+    },
+    {
+      "name": "single_image",
+      "title": "Single input: still_real.jpg",
+      "checks": [
+        {
+          "check": "summary rendered for this file",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "annotated frame (BBox + 'person <conf>') shown",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "detections table lists category 'person' with its confidence",
+          "pass": true,
+          "detail": "1 row(s), confidences [0.9555]"
+        },
+        {
+          "check": "1 person(s) detected",
+          "pass": true,
+          "detail": "rows=1"
+        }
+      ],
+      "timings_s": {
+        "upload": 0.238,
+        "process_click_to_result": 1.626,
+        "download_single-files": 0.642
+      },
+      "files": {
+        "single_image/annotated.png": 429430,
+        "single_image/manifest.json": 3021,
+        "single_image/detections.csv": 215
+      },
+      "notes": {
+        "summary": "Detection summary\n\nstill_real.jpg — image, 640×425\n\nMetric\tValue\nSamples analysed\t1\nSamples containing a person\t1 (100.0%)\nTotal person detections\t1\nConfidence threshold\t0.50\nSHA-256\t83981537a7baeafb…\nHighest confidence\t0.956",
+        "table_excerpt": "Per-detection rows\n\nsample\n\t\nt_sec\n\t\nframe\n\t\ndetection\n\t\nlabel\n\t\nconfidence\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\ncenter_x\n\t\ncenter_y\n\n\n0\n0\n0\n0\nperson\n0.9555\n279.4\n43.4\n496.6\n391.2\n388\n217.3",
+        "download_single-files_bytes": 432666
+      },
+      "screenshots": [
+        "02_single_image.png",
+        "02_single_image_frame.png"
+      ]
+    },
+    {
+      "name": "single_image_multi",
+      "title": "Single input: still_multi.jpg",
+      "checks": [
+        {
+          "check": "summary rendered for this file",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "annotated frame (BBox + 'person <conf>') shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "detections table lists category 'person' with its confidence",
+          "pass": true,
+          "detail": "2 row(s), confidences [0.948, 0.9453]"
+        },
+        {
+          "check": "2 person(s) detected",
+          "pass": true,
+          "detail": "rows=2"
+        }
+      ],
+      "timings_s": {
+        "upload": 0.272,
+        "process_click_to_result": 0.303,
+        "download_single-files": 1.316
+      },
+      "files": {
+        "single_image_multi/detections.csv": 310,
+        "single_image_multi/manifest.json": 3024,
+        "single_image_multi/annotated.png": 904592
+      },
+      "notes": {
+        "summary": "Detection summary\n\nstill_multi.jpg — image, 1280×425\n\nMetric\tValue\nSamples analysed\t1\nSamples containing a person\t1 (100.0%)\nTotal person detections\t2\nConfidence threshold\t0.50\nSHA-256\t846805d8e62be1fa…\nHighest confidence\t0.948",
+        "table_excerpt": "Per-detection rows\n\nsample\n\t\nt_sec\n\t\nframe\n\t\ndetection\n\t\nlabel\n\t\nconfidence\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\ncenter_x\n\t\ncenter_y\n\n\n0\n0\n0\n0\nperson\n0.948\n781.2\n43.6\n1000.6\n391.3\n890.9\n217.4\n0\n0\n0\n1\nperson\n0.9453\n279.8\n43.7\n499.8\n391.9\n389.8\n217.8",
+        "download_single-files_bytes": 907926
+      },
+      "screenshots": [
+        "03_single_image_multi.png",
+        "03_single_image_multi_frame.png"
+      ]
+    },
+    {
+      "name": "single_video",
+      "title": "Single input: clip_real.mp4",
+      "checks": [
+        {
+          "check": "summary rendered for this file",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "annotated frame (BBox + 'person <conf>') shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "detections table lists category 'person' with its confidence",
+          "pass": true,
+          "detail": "24 row(s), confidences [0.9556, 0.9574, 0.9572, 0.957, 0.957]"
+        },
+        {
+          "check": "annotated MP4 plays in the browser",
+          "pass": true,
+          "detail": "960x570, 3.0s"
+        }
+      ],
+      "timings_s": {
+        "upload": 0.817,
+        "process_click_to_result": 4.608,
+        "download_video": 1.063,
+        "download_single-files": 0.056
+      },
+      "files": {
+        "single_video/annotated.mp4": 472462,
+        "single_video/manifest.json": 3028,
+        "single_video/detections.csv": 5954
+      },
+      "notes": {
+        "summary": "Detection summary\n\nclip_real.mp4 — video, 960×540, 20.000 fps, 60 frames, 3.000 s\n\nMetric\tValue\nSamples analysed\t60\nSamples containing a person\t60 (100.0%)\nTotal person detections\t60\nConfidence threshold\t0.50\nSHA-256\t14cdcd1300c9f317…\nHighest confidence\t0.961\n\nℹ re-encoded to H.264 (yuv420p, faststart)",
+        "table_excerpt": "Per-detection rows\n\nsample\n\t\nt_sec\n\t\nframe\n\t\ndetection\n\t\nlabel\n\t\nconfidence\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\ncenter_x\n\t\ncenter_y\n\n\n0\n0\n0\n0\nperson\n0.9556\n644.8\n0.9\n959.7\n538.8\n802.2\n269.9\n1\n0.05\n1\n0\nperson\n0.9574\n636.1\n0.8\n959.7\n538.6\n797.9\n269.7\n2\n0.1\n2\n0\nperson\n0.9572\n626.5\n1\n959.3\n538.7\n792.9\n269.8\n3\n0.15\n3\n0\nperson\n0.957\n619.6\n0.7\n959.8\n531.9\n789.7\n266.3\n4\n0.2\n4\n0\nperson\n0.957\n610.5\n0.3\n959.7\n520\n785.1\n260.2\n5\n0.25\n5\n0\nperson\n0.9555\n600.7\n0.3\n959.9\n507.2\n780.3\n253.7\n6\n0.3\n6\n0\nperson\n0.9508\n592.2\n0.4\n960\n493.7\n776.1\n247\n7\n0.35\n7\n0\nperson\n0.9511\n582.9\n0.3\n959.9\n481.7\n771.4\n241\n8\n0.4\n8\n0\nperson\n0.9475\n576.2\n0.3\n959.9\n513.6\n768\n256.9\n9\n0.45\n9\n0\nperson\n0.9315\n566.9\n0.3\n959.7\n491.4\n763.3\n245.8\n10\n0.5\n10\n0\nperson\n0.9493\n557.3\n0.4\n960\n455.8\n758.7\n228.1\n11\n0.55\n11\n0\nperson\n0.9473\n548.2\n0.6\n959.8\n489\n754\n244.8\n12\n0.6\n12\n0\nperson\n0.955\n539.2\n0.4\n960\n482.4\n749.6\n241.4\n13\n0.65\n13\n0\nperson\n0.9532\n532.7\n0.5\n960\n477.4\n746.4\n239\n14\n0.7\n14\n0\nperson\n0.9542\n523.6\n0.4\n959.1\n474.4\n741.4\n237.4\n15\n0.75\n15\n0\nperson\n0.9544\n514.8\n0.5\n959.8\n472.7\n737.3\n236.6\n16\n0.8\n16\n0\nperson\n0.9565\n505.8\n0.3\n959.6\n475.9\n732.7\n238.1\n17\n0.85\n17\n0\nperson\n0.9558\n497\n0.2\n959.8\n477.1\n728.4\n238.7\n18\n0.9\n18\n0\nperson\n0.9584\n489.2\n0.4\n960\n483.3\n724.6\n241.8\n19\n0.95\n19\n0\nperson\n0.9604\n478.9\n0.2\n959.7\n489.8\n719.3\n245\n20\n1\n20\n0\nperson\n0.9591\n471.4\n0.3\n959.5\n495.2\n715.4\n247.7\n21\n1.05\n21\n0\nperson\n0.9603\n461.3\n0\n958.6\n504.9\n710\n252.5\n22\n1.1\n22\n0\nperson\n0.9571\n451.9\n0.3\n954.7\n514.3\n703.3\n257.3\n23\n1.15\n23\n0\nperson\n0.9507\n445.2\n0.1\n948.5\n522.9\n6",
+        "video": {
+          "src": "http://127.0.0.1:7860/gradio_api/file=/tmp/gradio/a2628d92225ec026730a4b225bc797844ab2b27a19e7f38e1be20138f6698332/annotated.mp4",
+          "duration": 3,
+          "width": 960,
+          "height": 570,
+          "readyState": 3
+        },
+        "download_single-files_bytes": 8982
+      },
+      "screenshots": [
+        "04_single_video.png",
+        "04_single_video_frame.png"
+      ]
+    },
+    {
+      "name": "compare_video",
+      "title": "Compare: clip_real.mp4 vs clip_gen.mp4",
+      "checks": [
+        {
+          "check": "Detection retention rate shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no miss / false-detection wording",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "CFR / sync preconditions shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'Mean IoU' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'centre distance' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'confidence difference' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "time-series graph rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "status timeline rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "side-by-side frame with boxes shown",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "upload_real": 0.79,
+        "upload_gen": 2.289,
+        "process_click_to_result": 7.369
+      },
+      "files": {},
+      "notes": {
+        "status": "✅ Inference complete.\n60 samples compared · 120 frames held in the detection cache (threshold changes re-use them, no second forward pass).",
+        "alignment": "Time correspondence check\n\tReal camera\tNuRec generated\nResolution\t960×540\t960×540\nFrame rate\t20.000 fps\t20.000 fps\nFrames\t60\t60\nDuration\t3.000 s\t3.000 s\n\nEvaluated on a common timebase of 20.000 fps, 60 samples over t = [0.000, 2.950] s of the real stream's timeline (offset applied to generated: +0.000 s).\n\n✅ No frame-rate, duration or resolution mismatch beyond tolerance.\n\nPreconditions (assumed, not verified)\n\nBoth videos are constant frame rate (CFR): frame i is taken to sit at i / fps. Variable frame rate (VFR) input is not detected and would mis-pair frames.\nBoth videos are already synchronised: t=0 is the same instant in both streams, up to the constant time offset entered here. Clock drift is not corrected.\nThe container-reported fps and frame count are trusted as-is (OpenCV metadata).\nNotes",
+        "summary": "Agreement summary\n\n60 of 60 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t80.0%\tboth / (both + real only) = 48/60\nReal-stream detection rate\t100.0%\t60/60 valid samples\nGenerated-stream detection rate\t80.0%\t48/60 valid samples\nEvaluable rate\t100.0%\t60/60 samples\nDetection agreement\t80.0%\t48/60 evaluable samples\nDetected in real only\t20.0%\t12/60\nDetected in generated only\t0.0%\t0/60\nPerson-count agreement\t80.0%\t60 evaluable samples\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t48\t100.0% of 48 both-detected\nAmbiguous (multiple detections)\t0\theld out of single-target figures\nMean IoU\t0.985\t48 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\t0.963\t\nMean centre distance\t2.82 px\t\n95th pct centre distance\t7.92 px\t\nMean confidence difference\t0.000\tsigned, generated − real\nMean absolute conf. difference\t0.002\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\t100.0%\t48 both-detected samples\nMean IoU\t0.985\t48 matched pairs\nMedian IoU\t0.989\t\nIoU 5th percentile\t0.963\tworst-case localisation\nMean centre distance\t2.82 px\t\n95th pct centre distance\t7.92 px\t\nMean centre distance (norm.)\t0.0026\tfraction of frame diagonal (same resolution only)\nMean confidence difference\t0.000\tsigned, generated − real\nMean absolute conf. difference\t0.002\t\nMean confidence (real)\t0.955\tmatched pairs\nMean confidence (generated)\t0.955\tmatched pairs"
+      },
+      "screenshots": [
+        "05_compare_video.png",
+        "05_compare_video_timeseries.png",
+        "05_compare_video_status.png",
+        "05_compare_video_frame.png"
+      ]
+    },
+    {
+      "name": "threshold",
+      "title": "Change the confidence threshold 0.50 -> 0.30 -> 0.50 (no re-inference)",
+      "checks": [
+        {
+          "check": "slider moved to 0.30",
+          "pass": true,
+          "detail": "0.30"
+        },
+        {
+          "check": "summary re-evaluated (counts changed)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "back at 0.50 gives the original summary",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "rescore_to_0.30": 0.825,
+        "rescore_back_to_0.50": 0.527
+      },
+      "files": {},
+      "notes": {
+        "value_set": 0.3,
+        "summary_at_0.50": "Agreement summary\n\n60 of 60 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t80.0%\tboth / (both + real only) = 48/60\nReal-stream detection rate\t100.0%\t60/60 valid samples\nGenerated-stream detection rate\t80.0%\t48/60 valid samples\nEvaluable rate\t100.0%\t60/60 samples\nDetection agreement\t80.0%\t48/60 evaluable samples\nDetected in real only\t20.0%\t12/60\nDetected in generated only\t0.0%\t0/60\nPerson-count agreement\t80.0%\t60 evaluable samples\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t48\t100.0% of 48 both-detected\nAmbiguous (multiple detections)\t0\theld out of single-target figures\nMean IoU\t0.985\t48 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\t0.963\t\nMean centre distance\t2.82 px\t\n95th pct centre distance\t7.92 px\t\nMean confidence difference\t0.000\tsigned, generated − real\nMean absolute conf. difference\t0.002\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\t100.0%\t48 both-detected samples\nMean IoU\t0.985\t48 matched pairs\nMedian IoU\t0.989\t\nIoU 5th percentile\t0.963\tworst-case localisation\nMean centre distance\t2.82 px\t\n95th pct centre distance\t7.92 px\t\nMean centre distance (norm.)\t0.0026\tfraction of frame diagonal (same resolution only)\nMean confidence difference\t0.000\tsigned, generated − real\nMean absolute conf. difference\t0.002\t\nMean confidence (real)\t0.955\tmatched pairs\nMean confidence (generated)\t0.955\tmatched pairs",
+        "summary_at_0.30": "Agreement summary\n\n60 of 60 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t93.3%\tboth / (both + real only) = 56/60\nReal-stream detection rate\t100.0%\t60/60 valid samples\nGenerated-stream detection rate\t93.3%\t56/60 valid samples\nEvaluable rate\t100.0%\t60/60 samples\nDetection agreement\t93.3%\t56/60 evaluable samples\nDetected in real only\t6.7%\t4/60\nDetected in generated only\t0.0%\t0/60\nPerson-count agreement\t70.0%\t60 evaluable samples\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t42\t75.0% of 56 both-detected\nAmbiguous (multiple detections)\t14\theld out of single-target figures\nMean IoU\t0.974\t42 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\t0.955\t\nMean centre distance\t6.08 px\t\n95th pct centre distance\t11.23 px\t\nMean confidence difference\t-0.015\tsigned, generated − real\nMean absolute conf. difference\t0.017\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\t100.0%\t56 both-detected samples\nMean IoU\t0.957\t56 matched pairs\nMedian IoU\t0.989\t\nIoU 5th percentile\t0.860\tworst-case localisation\nMean centre distance\t8.55 px\t\n95th pct centre distance\t20.20 px\t\nMean centre distance (norm.)\t0.0078\tfraction of frame diagonal (same resolution only)\nMean confidence difference\t-0.079\tsigned, generated − real\nMean absolute conf. difference\t0.081\t\nMean confidence (real)\t0.954\tmatched pairs\nMean confidence (generated)\t0.876\tmatched pairs"
+      },
+      "screenshots": [
+        "06_threshold_low.png"
+      ]
+    },
+    {
+      "name": "export_video",
+      "title": "Export CSV + manifest + annotated MP4 and download them in the browser",
+      "checks": [
+        {
+          "check": "frames.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "17546 B"
+        },
+        {
+          "check": "summary.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "3803 B"
+        },
+        {
+          "check": "detections.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "10871 B"
+        },
+        {
+          "check": "manifest.json downloaded and non-empty",
+          "pass": true,
+          "detail": "10198 B"
+        },
+        {
+          "check": "annotated comparison MP4 plays in the browser",
+          "pass": true,
+          "detail": "1926x604, 3.0s"
+        },
+        {
+          "check": "manifest records the app commit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "manifest records CUDA / T4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "export_click_to_files": 2.364,
+        "download_export-files": 1.107,
+        "download_video": 3.456
+      },
+      "files": {
+        "export_video/summary.csv": 3803,
+        "export_video/manifest.json": 10198,
+        "export_video/frames.csv": 17546,
+        "export_video/detections.csv": 10871,
+        "export_video/comparison.mp4": 1764430
+      },
+      "notes": {
+        "download_export-files_bytes": 42418,
+        "video": {
+          "src": "http://127.0.0.1:7860/gradio_api/file=/tmp/gradio/dad473c4de471edeb8cf6d56f52e4b3623c85c8ac63b1cfa5ef475381dcbdec2/comparison.mp4",
+          "duration": 3,
+          "width": 1926,
+          "height": 604,
+          "readyState": 4
+        },
+        "manifest_excerpt": {
+          "app_git_commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+          "model_revision": "282494075698cab9faa1096ae26856890030c817",
+          "device": "cuda"
+        }
+      },
+      "screenshots": [
+        "07_export.png"
+      ]
+    },
+    {
+      "name": "compare_image",
+      "title": "Compare: still_real.jpg vs still_gen.jpg",
+      "checks": [
+        {
+          "check": "Detection retention rate shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no miss / false-detection wording",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "CFR / sync preconditions shown",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "'Mean IoU' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'centre distance' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'confidence difference' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "time-series graph rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "status timeline rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "side-by-side frame with boxes shown",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "upload_real": 0.248,
+        "upload_gen": 0.078,
+        "process_click_to_result": 0.477
+      },
+      "files": {},
+      "notes": {
+        "status": "✅ Inference complete.\n1 sample compared · 2 frames held in the detection cache (threshold changes re-use them, no second forward pass).",
+        "alignment": "Time correspondence check\n\tReal camera\tNuRec generated\nResolution\t640×425\t640×425\nFrame rate\t0.000 fps\t0.000 fps\nFrames\t1\t1\nDuration\t0.000 s\t0.000 s\n\nEvaluated on a common timebase of 1.000 fps, 1 sample over t = [0.000, 0.000] s of the real stream's timeline (offset applied to generated: +0.000 s).\n\n✅ No frame-rate, duration or resolution mismatch beyond tolerance.\n\nNotes",
+        "summary": "Agreement summary\n\n1 of 1 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t100.0%\tboth / (both + real only) = 1/1\nReal-stream detection rate\t100.0%\t1/1 valid samples\nGenerated-stream detection rate\t100.0%\t1/1 valid samples\nEvaluable rate\t100.0%\t1/1 samples\nDetection agreement\t100.0%\t1/1 evaluable samples\nDetected in real only\t0.0%\t0/1\nDetected in generated only\t0.0%\t0/1\nPerson-count agreement\t100.0%\t1 evaluable samples\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t1\t100.0% of 1 both-detected\nAmbiguous (multiple detections)\t0\theld out of single-target figures\nMean IoU\t0.986\t1 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\t0.986\t\nMean centre distance\t1.04 px\t\n95th pct centre distance\t1.04 px\t\nMean confidence difference\t-0.009\tsigned, generated − real\nMean absolute conf. difference\t0.009\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\t100.0%\t1 both-detected samples\nMean IoU\t0.986\t1 matched pairs\nMedian IoU\t0.986\t\nIoU 5th percentile\t0.986\tworst-case localisation\nMean centre distance\t1.04 px\t\n95th pct centre distance\t1.04 px\t\nMean centre distance (norm.)\t0.0014\tfraction of frame diagonal (same resolution only)\nMean confidence difference\t-0.009\tsigned, generated − real\nMean absolute conf. difference\t0.009\t\nMean confidence (real)\t0.956\tmatched pairs\nMean confidence (generated)\t0.946\tmatched pairs"
+      },
+      "screenshots": [
+        "09_compare_image.png",
+        "09_compare_image_timeseries.png",
+        "09_compare_image_status.png",
+        "09_compare_image_frame.png"
+      ]
+    },
+    {
+      "name": "compare_resolution_guard",
+      "title": "Compare: still_real.jpg vs still_gen_half.jpg",
+      "checks": [
+        {
+          "check": "Detection retention rate shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no miss / false-detection wording",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "CFR / sync preconditions shown",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "geometric metrics disabled for different resolutions",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "upload_real": 0.224,
+        "upload_gen": 0.051,
+        "process_click_to_result": 0.446
+      },
+      "files": {},
+      "notes": {
+        "status": "✅ Inference complete.\n1 sample compared · 2 frames held in the detection cache (threshold changes re-use them, no second forward pass).",
+        "alignment": "Time correspondence check\n\tReal camera\tNuRec generated\nResolution\t640×425\t320×212\nFrame rate\t0.000 fps\t0.000 fps\nFrames\t1\t1\nDuration\t0.000 s\t0.000 s\n\nEvaluated on a common timebase of 1.000 fps, 1 sample over t = [0.000, 0.000] s of the real stream's timeline (offset applied to generated: +0.000 s).\n\nFindings requiring attention\n\n⚠ resolutions differ: real=640x425, generated=320x212. Geometric metrics (IoU, centre offsets, center_distance_norm) are disabled; only detection presence and confidence are compared.\nNotes",
+        "summary": "Agreement summary\n\n1 of 1 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t100.0%\tboth / (both + real only) = 1/1\nReal-stream detection rate\t100.0%\t1/1 valid samples\nGenerated-stream detection rate\t100.0%\t1/1 valid samples\nEvaluable rate\t100.0%\t1/1 samples\nDetection agreement\t100.0%\t1/1 evaluable samples\nDetected in real only\t0.0%\t0/1\nDetected in generated only\t0.0%\t0/1\nPerson-count agreement\t100.0%\t1 evaluable samples\n\n⛔ Geometric metrics are disabled: the two inputs differ in resolution, so IoU, centre offsets and box matching are not computed. Presence and confidence above are still valid.\n\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t1\t100.0% of 1 both-detected\nAmbiguous (multiple detections)\t0\theld out of single-target figures\nMean IoU\tn/a\t0 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\tn/a\t\nMean centre distance\tn/a\t\n95th pct centre distance\tn/a\t\nMean confidence difference\t-0.014\tsigned, generated − real\nMean absolute conf. difference\t0.014\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\tn/a\t1 both-detected samples\nMean IoU\tn/a\t0 matched pairs\nMedian IoU\tn/a\t\nIoU 5th percentile\tn/a\tworst-case localisation\nMean centre distance\tn/a\t\n95th pct centre distance\tn/a\t\nMean centre distance (norm.)\tn/a\tfraction of frame diagonal (same resolution only)\nMean confidence difference\tn/a\tsigned, generated − real\nMean absolute conf. difference\tn/a\t\nMean confidence (real)\tn/a\tmatched pairs\nMean confidence (generated)\tn/a\tmatched pairs"
+      },
+      "screenshots": [
+        "10_resolution_guard.png"
+      ]
+    },
+    {
+      "name": "settings",
+      "title": "Model & run settings tab",
+      "checks": [
+        {
+          "check": "pinned model revision shown",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {},
+      "files": {},
+      "notes": {},
+      "screenshots": [
+        "11_settings.png"
+      ]
+    },
+    {
+      "name": "perf_single_video",
+      "title": "Single input: perf_real.mp4",
+      "checks": [
+        {
+          "check": "summary rendered for this file",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "annotated frame (BBox + 'person <conf>') shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "detections table lists category 'person' with its confidence",
+          "pass": true,
+          "detail": "24 row(s), confidences [0.9534, 0.9552, 0.9541, 0.9538, 0.9535]"
+        },
+        {
+          "check": "annotated MP4 plays in the browser",
+          "pass": true,
+          "detail": "1920x1110, 20.0s"
+        }
+      ],
+      "timings_s": {
+        "upload": 10.738,
+        "process_click_to_result": 63.406,
+        "download_video": 17.297,
+        "download_single-files": 0.082
+      },
+      "files": {
+        "perf_single_video/annotated.mp4": 7083409,
+        "perf_single_video/manifest.json": 3036,
+        "perf_single_video/detections.csv": 61144
+      },
+      "notes": {
+        "summary": "Detection summary\n\nperf_real.mp4 — video, 1920×1080, 30.000 fps, 600 frames, 20.000 s\n\nMetric\tValue\nSamples analysed\t600\nSamples containing a person\t600 (100.0%)\nTotal person detections\t600\nConfidence threshold\t0.50\nSHA-256\t6573a8688cf3ec91…\nHighest confidence\t0.962\n\nℹ re-encoded to H.264 (yuv420p, faststart)",
+        "table_excerpt": "Per-detection rows\n\nsample\n\t\nt_sec\n\t\nframe\n\t\ndetection\n\t\nlabel\n\t\nconfidence\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\ncenter_x\n\t\ncenter_y\n\n\n0\n0\n0\n0\nperson\n0.9534\n1288.7\n1.9\n1919.6\n1077.5\n1604.1\n539.7\n1\n0.033\n1\n0\nperson\n0.9552\n1289.2\n1.8\n1919.3\n1077.2\n1604.3\n539.5\n2\n0.067\n2\n0\nperson\n0.9541\n1285.7\n1.5\n1919.6\n1077.2\n1602.7\n539.4\n3\n0.1\n3\n0\nperson\n0.9538\n1285.7\n1.5\n1919.7\n1077.1\n1602.7\n539.3\n4\n0.133\n4\n0\nperson\n0.9535\n1285.2\n1.6\n1919.8\n1077\n1602.5\n539.3\n5\n0.167\n5\n0\nperson\n0.9546\n1280.4\n1.5\n1919.9\n1077\n1600.2\n539.2\n6\n0.2\n6\n0\nperson\n0.9539\n1280.5\n1.4\n1919.7\n1077.1\n1600.1\n539.2\n7\n0.233\n7\n0\nperson\n0.9539\n1277.3\n1.3\n1919.5\n1077.2\n1598.4\n539.2\n8\n0.267\n8\n0\nperson\n0.9551\n1277.3\n1.4\n1919.3\n1077.1\n1598.3\n539.3\n9\n0.3\n9\n0\nperson\n0.9546\n1276.7\n1.8\n1919.4\n1077.1\n1598.1\n539.5\n10\n0.333\n10\n0\nperson\n0.9555\n1272.7\n1.6\n1919.5\n1077.2\n1596.1\n539.4\n11\n0.367\n11\n0\nperson\n0.9533\n1272.7\n1.5\n1919.4\n1077.2\n1596\n539.4\n12\n0.4\n12\n0\nperson\n0.9541\n1271.5\n1.2\n1919.6\n1077.6\n1595.5\n539.4\n13\n0.433\n13\n0\nperson\n0.9559\n1267.2\n0.8\n1919.3\n1077.8\n1593.3\n539.3\n14\n0.467\n14\n0\nperson\n0.9561\n1267\n0.8\n1919.4\n1077.8\n1593.2\n539.3\n15\n0.5\n15\n0\nperson\n0.9575\n1262.1\n1.2\n1919.5\n1077.8\n1590.8\n539.5\n16\n0.533\n16\n0\nperson\n0.9566\n1262.2\n1.5\n1919.5\n1077.4\n1590.9\n539.5\n17\n0.567\n17\n0\nperson\n0.956\n1262.4\n1.4\n1919.3\n1077.6\n1590.9\n539.5\n18\n0.6\n18\n0\nperson\n0.9575\n1257.1\n1.4\n1919.2\n1077.5\n1588.2\n539.4\n19\n0.633\n19\n0\nperson\n0.9574\n1256.7\n1.3\n1919.4\n1077.9\n1588\n539.6\n20\n0.667\n20\n0\nperson\n0.9562\n1257.4\n1.7\n1919\n1077.3\n1588.2\n539.5\n21\n0.7\n21\n0\nperson\n0.9577\n1252.7\n2.1\n1918.9",
+        "video": {
+          "src": "http://127.0.0.1:7860/gradio_api/file=/tmp/gradio/0f164a3af5072ecc351e2763a8b3fff00b4f63bf23e29dd55267eac18c9273f6/annotated.mp4",
+          "duration": 20,
+          "width": 1920,
+          "height": 1110,
+          "readyState": 4
+        },
+        "download_single-files_bytes": 64180
+      },
+      "screenshots": [
+        "12_perf_single.png",
+        "12_perf_single_frame.png"
+      ]
+    },
+    {
+      "name": "perf_compare_video",
+      "title": "Compare: perf_real.mp4 vs perf_gen.mp4",
+      "checks": [
+        {
+          "check": "Detection retention rate shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no miss / false-detection wording",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "CFR / sync preconditions shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'Mean IoU' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'centre distance' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "'confidence difference' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "time-series graph rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "status timeline rendered",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "side-by-side frame with boxes shown",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "upload_real": 10.772,
+        "upload_gen": 67.801,
+        "process_click_to_result": 82.19
+      },
+      "files": {},
+      "notes": {
+        "status": "✅ Inference complete.\n600 samples compared · 1200 frames held in the detection cache (threshold changes re-use them, no second forward pass).",
+        "alignment": "Time correspondence check\n\tReal camera\tNuRec generated\nResolution\t1920×1080\t1920×1080\nFrame rate\t30.000 fps\t30.000 fps\nFrames\t600\t600\nDuration\t20.000 s\t20.000 s\n\nEvaluated on a common timebase of 30.000 fps, 600 samples over t = [0.000, 19.967] s of the real stream's timeline (offset applied to generated: +0.000 s).\n\n✅ No frame-rate, duration or resolution mismatch beyond tolerance.\n\nPreconditions (assumed, not verified)\n\nBoth videos are constant frame rate (CFR): frame i is taken to sit at i / fps. Variable frame rate (VFR) input is not detected and would mis-pair frames.\nBoth videos are already synchronised: t=0 is the same instant in both streams, up to the constant time offset entered here. Clock drift is not corrected.\nThe container-reported fps and frame count are trusted as-is (OpenCV metadata).\nNotes",
+        "summary": "Agreement summary\n\n600 of 600 samples are evaluable (0 excluded: 0 with no person in either stream, 0 with no counterpart frame).\n\nNo ground truth is used. Real only / generated only are disagreements between two detector outputs, not miss or false-positive rates.\n\nDetection presence\nMetric\tValue\tBasis\nDetection retention rate\t99.8%\tboth / (both + real only) = 599/600\nReal-stream detection rate\t100.0%\t600/600 valid samples\nGenerated-stream detection rate\t99.8%\t599/600 valid samples\nEvaluable rate\t100.0%\t600/600 samples\nDetection agreement\t99.8%\t599/600 evaluable samples\nDetected in real only\t0.2%\t1/600\nDetected in generated only\t0.0%\t0/600\nPerson-count agreement\t90.3%\t600 evaluable samples\nSingle Target Mode (exactly one detection per stream, no IoU gate)\nMetric\tValue\tBasis\nSingle-target samples\t542\t90.5% of 599 both-detected\nAmbiguous (multiple detections)\t57\theld out of single-target figures\nMean IoU\t0.984\t542 samples, IoU 0 included\nSamples with IoU = 0\t0\tnon-overlapping boxes\nIoU 5th percentile\t0.944\t\nMean centre distance\t6.88 px\t\n95th pct centre distance\t18.84 px\t\nMean confidence difference\t-0.029\tsigned, generated − real\nMean absolute conf. difference\t0.031\t\nIoU matching (all detections, one-to-one, IoU ≥ match threshold)\nMetric\tValue\tBasis\nLocalised when both detected\t100.0%\t599 both-detected samples\nMean IoU\t0.980\t599 matched pairs\nMedian IoU\t0.992\t\nIoU 5th percentile\t0.940\tworst-case localisation\nMean centre distance\t8.18 px\t\n95th pct centre distance\t20.13 px\t\nMean centre distance (norm.)\t0.0037\tfraction of frame diagonal (same resolution only)\nMean confidence difference\t-0.055\tsigned, generated − real\nMean absolute conf. difference\t0.058\t\nMean confidence (real)\t0.954\tmatched pairs\nMean confidence (generated)\t0.898\tmatched pairs"
+      },
+      "screenshots": [
+        "13_perf_compare.png",
+        "13_perf_compare_timeseries.png",
+        "13_perf_compare_status.png",
+        "13_perf_compare_frame.png"
+      ]
+    },
+    {
+      "name": "perf_export",
+      "title": "Export CSV + manifest + annotated MP4 and download them in the browser",
+      "checks": [
+        {
+          "check": "frames.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "198092 B"
+        },
+        {
+          "check": "summary.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "3841 B"
+        },
+        {
+          "check": "detections.csv downloaded and non-empty",
+          "pass": true,
+          "detail": "131851 B"
+        },
+        {
+          "check": "manifest.json downloaded and non-empty",
+          "pass": true,
+          "detail": "10330 B"
+        },
+        {
+          "check": "annotated comparison MP4 plays in the browser",
+          "pass": true,
+          "detail": "3846x1144, 20.0s"
+        },
+        {
+          "check": "manifest records the app commit",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "manifest records CUDA / T4",
+          "pass": true,
+          "detail": ""
+        }
+      ],
+      "timings_s": {
+        "export_click_to_files": 65.627,
+        "download_export-files": 1.295,
+        "download_video": 85.437
+      },
+      "files": {
+        "perf_export/detections.csv": 131851,
+        "perf_export/frames.csv": 198092,
+        "perf_export/manifest.json": 10330,
+        "perf_export/summary.csv": 3841,
+        "perf_export/comparison.mp4": 42863017
+      },
+      "notes": {
+        "download_export-files_bytes": 344114,
+        "video": {
+          "src": "http://127.0.0.1:7860/gradio_api/file=/tmp/gradio/954e47363ab5f16c9298d6e7fbe1477dc280ddbaf47a2e56e65306671cc67ad6/comparison.mp4",
+          "duration": 20,
+          "width": 3846,
+          "height": 1144,
+          "readyState": 3
+        },
+        "manifest_excerpt": {
+          "app_git_commit": "a9206d07f45e85ad77502126a85dd88eb6c2bece",
+          "model_revision": "282494075698cab9faa1096ae26856890030c817",
+          "device": "cuda"
+        }
+      },
+      "screenshots": [
+        "14_perf_export.png"
+      ]
+    }
+  ],
+  "console_errors": [],
+  "browser_version": "158.0.4370.45",
+  "client_os": "Windows 11 (10.0.26300)",
+  "browser": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<ip> Safari/537.36 Edg/<ip>",
+    "platform": "Win32"
+  },
+  "finished": "2026-12-02T20:47:41+0900",
+  "passed": 63,
+  "total": 66
+}

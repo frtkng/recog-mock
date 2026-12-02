@@ -1,0 +1,3 @@
+sample_index,timestamp_sec,frame_index,stream,detection_index,label,confidence,x1,y1,x2,y2,center_x,center_y,width,height
+0,0,0,real,0,person,0.948032,781.241,43.5749,1000.56,391.317,890.902,217.446,219.322,347.742
+0,0,0,real,1,person,0.945337,279.807,43.7432,499.764,391.903,389.785,217.823,219.957,348.16

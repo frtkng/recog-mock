@@ -1,0 +1,322 @@
+2026-12-02T12:03:51,29523, python, 282 MiB
+2026-12-02T12:03:51,stats,recog-mock-recog-mock-1,2.54%,544.9MiB / 15.42GiB
+2026-12-02T12:03:54,29523, python, 282 MiB
+2026-12-02T12:03:54,stats,recog-mock-recog-mock-1,17.12%,549.6MiB / 15.42GiB
+2026-12-02T12:03:57,29523, python, 466 MiB
+2026-12-02T12:03:57,stats,recog-mock-recog-mock-1,102.98%,1.119GiB / 15.42GiB
+2026-12-02T12:04:00,29523, python, 480 MiB
+2026-12-02T12:04:00,stats,recog-mock-recog-mock-1,2.58%,1.129GiB / 15.42GiB
+2026-12-02T12:04:03,29523, python, 480 MiB
+2026-12-02T12:04:03,stats,recog-mock-recog-mock-1,2.79%,1.143GiB / 15.42GiB
+2026-12-02T12:04:06,29523, python, 480 MiB
+2026-12-02T12:04:06,stats,recog-mock-recog-mock-1,4.52%,1.143GiB / 15.42GiB
+2026-12-02T12:04:09,29523, python, 2180 MiB
+2026-12-02T12:04:09,stats,recog-mock-recog-mock-1,125.13%,1.24GiB / 15.42GiB
+2026-12-02T12:04:12,29523, python, 2180 MiB
+2026-12-02T12:04:12,stats,recog-mock-recog-mock-1,3.70%,1.203GiB / 15.42GiB
+2026-12-02T12:04:15,29523, python, 2180 MiB
+2026-12-02T12:04:15,stats,recog-mock-recog-mock-1,5.32%,1.203GiB / 15.42GiB
+2026-12-02T12:04:18,29523, python, 2180 MiB
+2026-12-02T12:04:18,stats,recog-mock-recog-mock-1,124.66%,1.214GiB / 15.42GiB
+2026-12-02T12:04:21,29523, python, 2180 MiB
+2026-12-02T12:04:21,stats,recog-mock-recog-mock-1,132.38%,1.214GiB / 15.42GiB
+2026-12-02T12:04:24,29523, python, 2180 MiB
+2026-12-02T12:04:24,stats,recog-mock-recog-mock-1,139.50%,1.224GiB / 15.42GiB
+2026-12-02T12:04:27,29523, python, 2180 MiB
+2026-12-02T12:04:27,stats,recog-mock-recog-mock-1,2.64%,1.226GiB / 15.42GiB
+2026-12-02T12:04:30,29523, python, 2180 MiB
+2026-12-02T12:04:30,stats,recog-mock-recog-mock-1,2.55%,1.226GiB / 15.42GiB
+2026-12-02T12:04:33,29523, python, 2180 MiB
+2026-12-02T12:04:33,stats,recog-mock-recog-mock-1,2.49%,1.245GiB / 15.42GiB
+2026-12-02T12:04:37,29523, python, 2180 MiB
+2026-12-02T12:04:37,stats,recog-mock-recog-mock-1,249.09%,1.506GiB / 15.42GiB
+2026-12-02T12:04:40,29523, python, 2180 MiB
+2026-12-02T12:04:40,stats,recog-mock-recog-mock-1,3.46%,1.292GiB / 15.42GiB
+2026-12-02T12:04:43,29523, python, 2180 MiB
+2026-12-02T12:04:43,stats,recog-mock-recog-mock-1,2.69%,1.292GiB / 15.42GiB
+2026-12-02T12:04:46,29523, python, 2180 MiB
+2026-12-02T12:04:46,stats,recog-mock-recog-mock-1,38.38%,1.292GiB / 15.42GiB
+2026-12-02T12:04:49,29523, python, 2190 MiB
+2026-12-02T12:04:49,stats,recog-mock-recog-mock-1,8.18%,1.293GiB / 15.42GiB
+2026-12-02T12:04:52,29523, python, 2190 MiB
+2026-12-02T12:04:52,stats,recog-mock-recog-mock-1,2.58%,1.293GiB / 15.42GiB
+2026-12-02T12:04:55,29523, python, 2190 MiB
+2026-12-02T12:04:55,stats,recog-mock-recog-mock-1,3.80%,1.293GiB / 15.42GiB
+2026-12-02T12:04:58,29523, python, 2190 MiB
+2026-12-02T12:04:58,stats,recog-mock-recog-mock-1,4.58%,1.293GiB / 15.42GiB
+2026-12-02T12:05:01,29523, python, 2190 MiB
+2026-12-02T12:05:01,stats,recog-mock-recog-mock-1,4.57%,1.292GiB / 15.42GiB
+2026-12-02T12:05:04,29523, python, 2190 MiB
+2026-12-02T12:05:04,stats,recog-mock-recog-mock-1,4.35%,1.293GiB / 15.42GiB
+2026-12-02T12:05:07,29523, python, 2190 MiB
+2026-12-02T12:05:07,stats,recog-mock-recog-mock-1,141.53%,1.449GiB / 15.42GiB
+2026-12-02T12:05:10,29523, python, 2190 MiB
+2026-12-02T12:05:10,stats,recog-mock-recog-mock-1,139.02%,1.485GiB / 15.42GiB
+2026-12-02T12:05:13,29523, python, 2190 MiB
+2026-12-02T12:05:13,stats,recog-mock-recog-mock-1,138.77%,1.467GiB / 15.42GiB
+2026-12-02T12:05:16,29523, python, 2190 MiB
+2026-12-02T12:05:16,stats,recog-mock-recog-mock-1,140.36%,1.473GiB / 15.42GiB
+2026-12-02T12:05:19,29523, python, 2190 MiB
+2026-12-02T12:05:19,stats,recog-mock-recog-mock-1,141.58%,1.473GiB / 15.42GiB
+2026-12-02T12:05:23,29523, python, 2190 MiB
+2026-12-02T12:05:23,stats,recog-mock-recog-mock-1,140.30%,1.473GiB / 15.42GiB
+2026-12-02T12:05:26,29523, python, 2190 MiB
+2026-12-02T12:05:26,stats,recog-mock-recog-mock-1,139.24%,1.473GiB / 15.42GiB
+2026-12-02T12:05:29,29523, python, 2190 MiB
+2026-12-02T12:05:29,stats,recog-mock-recog-mock-1,140.12%,1.473GiB / 15.42GiB
+2026-12-02T12:05:32,29523, python, 2190 MiB
+2026-12-02T12:05:32,stats,recog-mock-recog-mock-1,137.99%,1.473GiB / 15.42GiB
+2026-12-02T12:05:35,29523, python, 2190 MiB
+2026-12-02T12:05:35,stats,recog-mock-recog-mock-1,140.32%,1.473GiB / 15.42GiB
+2026-12-02T12:05:38,29523, python, 2190 MiB
+2026-12-02T12:05:38,stats,recog-mock-recog-mock-1,138.35%,1.474GiB / 15.42GiB
+2026-12-02T12:05:41,29523, python, 2190 MiB
+2026-12-02T12:05:41,stats,recog-mock-recog-mock-1,138.61%,1.474GiB / 15.42GiB
+2026-12-02T12:05:44,29523, python, 2190 MiB
+2026-12-02T12:05:44,stats,recog-mock-recog-mock-1,156.97%,1.475GiB / 15.42GiB
+2026-12-02T12:05:47,29523, python, 2190 MiB
+2026-12-02T12:05:47,stats,recog-mock-recog-mock-1,201.91%,1.475GiB / 15.42GiB
+2026-12-02T12:05:50,29523, python, 2190 MiB
+2026-12-02T12:05:50,stats,recog-mock-recog-mock-1,203.41%,1.476GiB / 15.42GiB
+2026-12-02T12:05:53,29523, python, 2190 MiB
+2026-12-02T12:05:53,stats,recog-mock-recog-mock-1,206.53%,1.476GiB / 15.42GiB
+2026-12-02T12:05:56,29523, python, 2190 MiB
+2026-12-02T12:05:56,stats,recog-mock-recog-mock-1,190.83%,1.494GiB / 15.42GiB
+2026-12-02T12:05:59,29523, python, 2190 MiB
+2026-12-02T12:05:59,stats,recog-mock-recog-mock-1,369.41%,1.819GiB / 15.42GiB
+2026-12-02T12:06:02,29523, python, 2190 MiB
+2026-12-02T12:06:02,stats,recog-mock-recog-mock-1,364.30%,1.82GiB / 15.42GiB
+2026-12-02T12:06:06,29523, python, 2190 MiB
+2026-12-02T12:06:06,stats,recog-mock-recog-mock-1,352.43%,1.821GiB / 15.42GiB
+2026-12-02T12:06:09,29523, python, 2190 MiB
+2026-12-02T12:06:09,stats,recog-mock-recog-mock-1,26.19%,1.477GiB / 15.42GiB
+2026-12-02T12:06:12,29523, python, 2190 MiB
+2026-12-02T12:06:12,stats,recog-mock-recog-mock-1,3.25%,1.476GiB / 15.42GiB
+2026-12-02T12:06:15,29523, python, 2190 MiB
+2026-12-02T12:06:15,stats,recog-mock-recog-mock-1,3.46%,1.476GiB / 15.42GiB
+2026-12-02T12:06:18,29523, python, 2190 MiB
+2026-12-02T12:06:18,stats,recog-mock-recog-mock-1,3.32%,1.476GiB / 15.42GiB
+2026-12-02T12:06:21,29523, python, 2190 MiB
+2026-12-02T12:06:21,stats,recog-mock-recog-mock-1,3.33%,1.476GiB / 15.42GiB
+2026-12-02T12:06:24,29523, python, 2190 MiB
+2026-12-02T12:06:24,stats,recog-mock-recog-mock-1,3.18%,1.476GiB / 15.42GiB
+2026-12-02T12:06:27,29523, python, 2190 MiB
+2026-12-02T12:06:27,stats,recog-mock-recog-mock-1,2.45%,1.476GiB / 15.42GiB
+2026-12-02T12:06:30,29523, python, 2190 MiB
+2026-12-02T12:06:30,stats,recog-mock-recog-mock-1,4.43%,1.476GiB / 15.42GiB
+2026-12-02T12:06:33,29523, python, 2190 MiB
+2026-12-02T12:06:33,stats,recog-mock-recog-mock-1,4.46%,1.476GiB / 15.42GiB
+2026-12-02T12:06:36,29523, python, 2190 MiB
+2026-12-02T12:06:36,stats,recog-mock-recog-mock-1,4.30%,1.476GiB / 15.42GiB
+2026-12-02T12:06:39,29523, python, 2190 MiB
+2026-12-02T12:06:39,stats,recog-mock-recog-mock-1,5.21%,1.476GiB / 15.42GiB
+2026-12-02T12:06:42,29523, python, 2190 MiB
+2026-12-02T12:06:42,stats,recog-mock-recog-mock-1,4.56%,1.476GiB / 15.42GiB
+2026-12-02T12:06:45,29523, python, 2190 MiB
+2026-12-02T12:06:45,stats,recog-mock-recog-mock-1,4.29%,1.476GiB / 15.42GiB
+2026-12-02T12:06:49,29523, python, 2190 MiB
+2026-12-02T12:06:49,stats,recog-mock-recog-mock-1,10.36%,1.476GiB / 15.42GiB
+2026-12-02T12:06:52,29523, python, 2190 MiB
+2026-12-02T12:06:52,stats,recog-mock-recog-mock-1,4.35%,1.476GiB / 15.42GiB
+2026-12-02T12:06:55,29523, python, 2190 MiB
+2026-12-02T12:06:55,stats,recog-mock-recog-mock-1,4.39%,1.476GiB / 15.42GiB
+2026-12-02T12:06:58,29523, python, 2190 MiB
+2026-12-02T12:06:58,stats,recog-mock-recog-mock-1,4.54%,1.477GiB / 15.42GiB
+2026-12-02T12:07:01,29523, python, 2190 MiB
+2026-12-02T12:07:01,stats,recog-mock-recog-mock-1,4.51%,1.476GiB / 15.42GiB
+2026-12-02T12:07:04,29523, python, 2190 MiB
+2026-12-02T12:07:04,stats,recog-mock-recog-mock-1,4.70%,1.476GiB / 15.42GiB
+2026-12-02T12:07:07,29523, python, 2190 MiB
+2026-12-02T12:07:07,stats,recog-mock-recog-mock-1,4.38%,1.476GiB / 15.42GiB
+2026-12-02T12:07:10,29523, python, 2190 MiB
+2026-12-02T12:07:10,stats,recog-mock-recog-mock-1,4.30%,1.476GiB / 15.42GiB
+2026-12-02T12:07:13,29523, python, 2190 MiB
+2026-12-02T12:07:13,stats,recog-mock-recog-mock-1,4.37%,1.477GiB / 15.42GiB
+2026-12-02T12:07:16,29523, python, 2190 MiB
+2026-12-02T12:07:16,stats,recog-mock-recog-mock-1,4.47%,1.477GiB / 15.42GiB
+2026-12-02T12:07:19,29523, python, 2190 MiB
+2026-12-02T12:07:19,stats,recog-mock-recog-mock-1,10.34%,1.477GiB / 15.42GiB
+2026-12-02T12:07:22,29523, python, 2190 MiB
+2026-12-02T12:07:22,stats,recog-mock-recog-mock-1,4.44%,1.477GiB / 15.42GiB
+2026-12-02T12:07:25,29523, python, 2190 MiB
+2026-12-02T12:07:25,stats,recog-mock-recog-mock-1,4.48%,1.477GiB / 15.42GiB
+2026-12-02T12:07:28,29523, python, 2190 MiB
+2026-12-02T12:07:28,stats,recog-mock-recog-mock-1,4.52%,1.477GiB / 15.42GiB
+2026-12-02T12:07:31,29523, python, 2190 MiB
+2026-12-02T12:07:31,stats,recog-mock-recog-mock-1,4.50%,1.477GiB / 15.42GiB
+2026-12-02T12:07:34,29523, python, 2190 MiB
+2026-12-02T12:07:34,stats,recog-mock-recog-mock-1,4.56%,1.477GiB / 15.42GiB
+2026-12-02T12:07:38,29523, python, 2190 MiB
+2026-12-02T12:07:38,stats,recog-mock-recog-mock-1,4.43%,1.477GiB / 15.42GiB
+2026-12-02T12:07:41,29523, python, 2190 MiB
+2026-12-02T12:07:41,stats,recog-mock-recog-mock-1,4.45%,1.477GiB / 15.42GiB
+2026-12-02T12:07:44,29523, python, 2190 MiB
+2026-12-02T12:07:44,stats,recog-mock-recog-mock-1,4.42%,1.477GiB / 15.42GiB
+2026-12-02T12:07:47,29523, python, 2190 MiB
+2026-12-02T12:07:47,stats,recog-mock-recog-mock-1,50.07%,1.484GiB / 15.42GiB
+2026-12-02T12:07:50,29523, python, 2190 MiB
+2026-12-02T12:07:50,stats,recog-mock-recog-mock-1,138.60%,1.485GiB / 15.42GiB
+2026-12-02T12:07:53,29523, python, 2190 MiB
+2026-12-02T12:07:53,stats,recog-mock-recog-mock-1,137.09%,1.485GiB / 15.42GiB
+2026-12-02T12:07:56,29523, python, 2190 MiB
+2026-12-02T12:07:56,stats,recog-mock-recog-mock-1,140.26%,1.485GiB / 15.42GiB
+2026-12-02T12:07:59,29523, python, 2190 MiB
+2026-12-02T12:07:59,stats,recog-mock-recog-mock-1,141.78%,1.485GiB / 15.42GiB
+2026-12-02T12:08:02,29523, python, 2190 MiB
+2026-12-02T12:08:02,stats,recog-mock-recog-mock-1,143.83%,1.485GiB / 15.42GiB
+2026-12-02T12:08:05,29523, python, 2190 MiB
+2026-12-02T12:08:05,stats,recog-mock-recog-mock-1,141.85%,1.485GiB / 15.42GiB
+2026-12-02T12:08:08,29523, python, 2190 MiB
+2026-12-02T12:08:08,stats,recog-mock-recog-mock-1,139.25%,1.485GiB / 15.42GiB
+2026-12-02T12:08:11,29523, python, 2190 MiB
+2026-12-02T12:08:11,stats,recog-mock-recog-mock-1,139.05%,1.485GiB / 15.42GiB
+2026-12-02T12:08:14,29523, python, 2190 MiB
+2026-12-02T12:08:14,stats,recog-mock-recog-mock-1,140.34%,1.485GiB / 15.42GiB
+2026-12-02T12:08:17,29523, python, 2190 MiB
+2026-12-02T12:08:17,stats,recog-mock-recog-mock-1,137.46%,1.485GiB / 15.42GiB
+2026-12-02T12:08:20,29523, python, 2190 MiB
+2026-12-02T12:08:20,stats,recog-mock-recog-mock-1,140.80%,1.463GiB / 15.42GiB
+2026-12-02T12:08:24,29523, python, 2190 MiB
+2026-12-02T12:08:24,stats,recog-mock-recog-mock-1,140.83%,1.475GiB / 15.42GiB
+2026-12-02T12:08:27,29523, python, 2190 MiB
+2026-12-02T12:08:27,stats,recog-mock-recog-mock-1,139.43%,1.475GiB / 15.42GiB
+2026-12-02T12:08:30,29523, python, 2190 MiB
+2026-12-02T12:08:30,stats,recog-mock-recog-mock-1,140.06%,1.476GiB / 15.42GiB
+2026-12-02T12:08:33,29523, python, 2190 MiB
+2026-12-02T12:08:33,stats,recog-mock-recog-mock-1,139.15%,1.476GiB / 15.42GiB
+2026-12-02T12:08:36,29523, python, 2190 MiB
+2026-12-02T12:08:36,stats,recog-mock-recog-mock-1,138.61%,1.476GiB / 15.42GiB
+2026-12-02T12:08:39,29523, python, 2190 MiB
+2026-12-02T12:08:39,stats,recog-mock-recog-mock-1,139.46%,1.476GiB / 15.42GiB
+2026-12-02T12:08:42,29523, python, 2190 MiB
+2026-12-02T12:08:42,stats,recog-mock-recog-mock-1,140.98%,1.476GiB / 15.42GiB
+2026-12-02T12:08:45,29523, python, 2190 MiB
+2026-12-02T12:08:45,stats,recog-mock-recog-mock-1,140.60%,1.476GiB / 15.42GiB
+2026-12-02T12:08:48,29523, python, 2190 MiB
+2026-12-02T12:08:48,stats,recog-mock-recog-mock-1,148.05%,1.477GiB / 15.42GiB
+2026-12-02T12:08:51,29523, python, 2190 MiB
+2026-12-02T12:08:51,stats,recog-mock-recog-mock-1,177.23%,1.478GiB / 15.42GiB
+2026-12-02T12:08:54,29523, python, 2190 MiB
+2026-12-02T12:08:54,stats,recog-mock-recog-mock-1,174.39%,1.487GiB / 15.42GiB
+2026-12-02T12:08:57,29523, python, 2190 MiB
+2026-12-02T12:08:57,stats,recog-mock-recog-mock-1,138.97%,1.487GiB / 15.42GiB
+2026-12-02T12:09:00,29523, python, 2190 MiB
+2026-12-02T12:09:00,stats,recog-mock-recog-mock-1,138.48%,1.487GiB / 15.42GiB
+2026-12-02T12:09:03,29523, python, 2190 MiB
+2026-12-02T12:09:03,stats,recog-mock-recog-mock-1,138.86%,1.487GiB / 15.42GiB
+2026-12-02T12:09:06,29523, python, 2190 MiB
+2026-12-02T12:09:06,stats,recog-mock-recog-mock-1,370.94%,1.488GiB / 15.42GiB
+2026-12-02T12:09:10,29523, python, 2190 MiB
+2026-12-02T12:09:10,stats,recog-mock-recog-mock-1,2.93%,1.489GiB / 15.42GiB
+2026-12-02T12:09:13,29523, python, 2190 MiB
+2026-12-02T12:09:13,stats,recog-mock-recog-mock-1,2.53%,1.489GiB / 15.42GiB
+2026-12-02T12:09:16,29523, python, 2190 MiB
+2026-12-02T12:09:16,stats,recog-mock-recog-mock-1,185.45%,1.526GiB / 15.42GiB
+2026-12-02T12:09:19,29523, python, 2190 MiB
+2026-12-02T12:09:19,stats,recog-mock-recog-mock-1,190.66%,1.527GiB / 15.42GiB
+2026-12-02T12:09:22,29523, python, 2190 MiB
+2026-12-02T12:09:22,stats,recog-mock-recog-mock-1,188.10%,1.527GiB / 15.42GiB
+2026-12-02T12:09:25,29523, python, 2190 MiB
+2026-12-02T12:09:25,stats,recog-mock-recog-mock-1,188.01%,1.528GiB / 15.42GiB
+2026-12-02T12:09:28,29523, python, 2190 MiB
+2026-12-02T12:09:28,stats,recog-mock-recog-mock-1,191.92%,1.528GiB / 15.42GiB
+2026-12-02T12:09:31,29523, python, 2190 MiB
+2026-12-02T12:09:31,stats,recog-mock-recog-mock-1,184.04%,1.528GiB / 15.42GiB
+2026-12-02T12:09:34,29523, python, 2190 MiB
+2026-12-02T12:09:34,stats,recog-mock-recog-mock-1,205.59%,1.531GiB / 15.42GiB
+2026-12-02T12:09:37,29523, python, 2190 MiB
+2026-12-02T12:09:37,stats,recog-mock-recog-mock-1,203.68%,1.532GiB / 15.42GiB
+2026-12-02T12:09:40,29523, python, 2190 MiB
+2026-12-02T12:09:40,stats,recog-mock-recog-mock-1,205.86%,1.533GiB / 15.42GiB
+2026-12-02T12:09:43,29523, python, 2190 MiB
+2026-12-02T12:09:43,stats,recog-mock-recog-mock-1,187.50%,1.533GiB / 15.42GiB
+2026-12-02T12:09:47,29523, python, 2190 MiB
+2026-12-02T12:09:47,stats,recog-mock-recog-mock-1,185.81%,1.534GiB / 15.42GiB
+2026-12-02T12:09:50,29523, python, 2190 MiB
+2026-12-02T12:09:50,stats,recog-mock-recog-mock-1,178.31%,1.57GiB / 15.42GiB
+2026-12-02T12:09:53,29523, python, 2190 MiB
+2026-12-02T12:09:53,stats,recog-mock-recog-mock-1,372.29%,2.182GiB / 15.42GiB
+2026-12-02T12:09:56,29523, python, 2190 MiB
+2026-12-02T12:09:56,stats,recog-mock-recog-mock-1,373.39%,2.185GiB / 15.42GiB
+2026-12-02T12:09:59,29523, python, 2190 MiB
+2026-12-02T12:09:59,stats,recog-mock-recog-mock-1,367.95%,2.185GiB / 15.42GiB
+2026-12-02T12:10:02,29523, python, 2190 MiB
+2026-12-02T12:10:02,stats,recog-mock-recog-mock-1,371.83%,2.187GiB / 15.42GiB
+2026-12-02T12:10:05,29523, python, 2190 MiB
+2026-12-02T12:10:05,stats,recog-mock-recog-mock-1,396.41%,2.191GiB / 15.42GiB
+2026-12-02T12:10:08,29523, python, 2190 MiB
+2026-12-02T12:10:08,stats,recog-mock-recog-mock-1,398.33%,2.192GiB / 15.42GiB
+2026-12-02T12:10:11,29523, python, 2190 MiB
+2026-12-02T12:10:11,stats,recog-mock-recog-mock-1,397.39%,2.192GiB / 15.42GiB
+2026-12-02T12:10:15,29523, python, 2190 MiB
+2026-12-02T12:10:15,stats,recog-mock-recog-mock-1,366.66%,2.192GiB / 15.42GiB
+2026-12-02T12:10:18,29523, python, 2190 MiB
+2026-12-02T12:10:18,stats,recog-mock-recog-mock-1,363.08%,2.192GiB / 15.42GiB
+2026-12-02T12:10:21,29523, python, 2190 MiB
+2026-12-02T12:10:21,stats,recog-mock-recog-mock-1,8.01%,1.538GiB / 15.42GiB
+2026-12-02T12:10:24,29523, python, 2190 MiB
+2026-12-02T12:10:24,stats,recog-mock-recog-mock-1,3.33%,1.537GiB / 15.42GiB
+2026-12-02T12:10:27,29523, python, 2190 MiB
+2026-12-02T12:10:27,stats,recog-mock-recog-mock-1,3.37%,1.537GiB / 15.42GiB
+2026-12-02T12:10:30,29523, python, 2190 MiB
+2026-12-02T12:10:30,stats,recog-mock-recog-mock-1,4.15%,1.536GiB / 15.42GiB
+2026-12-02T12:10:33,29523, python, 2190 MiB
+2026-12-02T12:10:33,stats,recog-mock-recog-mock-1,3.38%,1.536GiB / 15.42GiB
+2026-12-02T12:10:36,29523, python, 2190 MiB
+2026-12-02T12:10:36,stats,recog-mock-recog-mock-1,3.28%,1.538GiB / 15.42GiB
+2026-12-02T12:10:39,29523, python, 2190 MiB
+2026-12-02T12:10:39,stats,recog-mock-recog-mock-1,3.36%,1.537GiB / 15.42GiB
+2026-12-02T12:10:42,29523, python, 2190 MiB
+2026-12-02T12:10:42,stats,recog-mock-recog-mock-1,3.79%,1.537GiB / 15.42GiB
+2026-12-02T12:10:45,29523, python, 2190 MiB
+2026-12-02T12:10:45,stats,recog-mock-recog-mock-1,3.77%,1.536GiB / 15.42GiB
+2026-12-02T12:10:48,29523, python, 2190 MiB
+2026-12-02T12:10:48,stats,recog-mock-recog-mock-1,3.42%,1.536GiB / 15.42GiB
+2026-12-02T12:10:51,29523, python, 2190 MiB
+2026-12-02T12:10:51,stats,recog-mock-recog-mock-1,3.42%,1.537GiB / 15.42GiB
+2026-12-02T12:10:55,29523, python, 2190 MiB
+2026-12-02T12:10:55,stats,recog-mock-recog-mock-1,3.35%,1.537GiB / 15.42GiB
+2026-12-02T12:10:58,29523, python, 2190 MiB
+2026-12-02T12:10:58,stats,recog-mock-recog-mock-1,4.18%,1.537GiB / 15.42GiB
+2026-12-02T12:11:01,29523, python, 2190 MiB
+2026-12-02T12:11:01,stats,recog-mock-recog-mock-1,3.74%,1.537GiB / 15.42GiB
+2026-12-02T12:11:04,29523, python, 2190 MiB
+2026-12-02T12:11:04,stats,recog-mock-recog-mock-1,3.29%,1.536GiB / 15.42GiB
+2026-12-02T12:11:07,29523, python, 2190 MiB
+2026-12-02T12:11:07,stats,recog-mock-recog-mock-1,3.45%,1.537GiB / 15.42GiB
+2026-12-02T12:11:10,29523, python, 2190 MiB
+2026-12-02T12:11:10,stats,recog-mock-recog-mock-1,3.38%,1.537GiB / 15.42GiB
+2026-12-02T12:11:13,29523, python, 2190 MiB
+2026-12-02T12:11:13,stats,recog-mock-recog-mock-1,3.89%,1.538GiB / 15.42GiB
+2026-12-02T12:11:16,29523, python, 2190 MiB
+2026-12-02T12:11:16,stats,recog-mock-recog-mock-1,3.76%,1.537GiB / 15.42GiB
+2026-12-02T12:11:19,29523, python, 2190 MiB
+2026-12-02T12:11:19,stats,recog-mock-recog-mock-1,9.66%,1.534GiB / 15.42GiB
+2026-12-02T12:11:22,29523, python, 2190 MiB
+2026-12-02T12:11:22,stats,recog-mock-recog-mock-1,3.40%,1.533GiB / 15.42GiB
+2026-12-02T12:11:25,29523, python, 2190 MiB
+2026-12-02T12:11:25,stats,recog-mock-recog-mock-1,3.80%,1.534GiB / 15.42GiB
+2026-12-02T12:11:28,29523, python, 2190 MiB
+2026-12-02T12:11:28,stats,recog-mock-recog-mock-1,3.33%,1.533GiB / 15.42GiB
+2026-12-02T12:11:31,29523, python, 2190 MiB
+2026-12-02T12:11:31,stats,recog-mock-recog-mock-1,3.46%,1.531GiB / 15.42GiB
+2026-12-02T12:11:34,29523, python, 2190 MiB
+2026-12-02T12:11:34,stats,recog-mock-recog-mock-1,3.32%,1.531GiB / 15.42GiB
+2026-12-02T12:11:37,29523, python, 2190 MiB
+2026-12-02T12:11:37,stats,recog-mock-recog-mock-1,3.33%,1.531GiB / 15.42GiB
+2026-12-02T12:11:40,29523, python, 2190 MiB
+2026-12-02T12:11:40,stats,recog-mock-recog-mock-1,3.22%,1.531GiB / 15.42GiB
+2026-12-02T12:11:44,29523, python, 2190 MiB
+2026-12-02T12:11:44,stats,recog-mock-recog-mock-1,3.28%,1.531GiB / 15.42GiB
+2026-12-02T12:11:47,29523, python, 2190 MiB
+2026-12-02T12:11:47,stats,recog-mock-recog-mock-1,2.44%,1.531GiB / 15.42GiB
+2026-12-02T12:11:50,29523, python, 2190 MiB
+2026-12-02T12:11:50,stats,recog-mock-recog-mock-1,8.31%,1.531GiB / 15.42GiB
+2026-12-02T12:11:53,29523, python, 2190 MiB
+2026-12-02T12:11:53,stats,recog-mock-recog-mock-1,2.51%,1.531GiB / 15.42GiB
+2026-12-02T12:11:56,29523, python, 2190 MiB
+2026-12-02T12:11:56,stats,recog-mock-recog-mock-1,2.46%,1.531GiB / 15.42GiB
+2026-12-02T12:11:59,29523, python, 2190 MiB
+2026-12-02T12:11:59,stats,recog-mock-recog-mock-1,2.46%,1.531GiB / 15.42GiB
+2026-12-02T12:12:02,29523, python, 2190 MiB
+2026-12-02T12:12:02,stats,recog-mock-recog-mock-1,2.62%,1.531GiB / 15.42GiB

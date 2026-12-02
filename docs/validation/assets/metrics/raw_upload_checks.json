@@ -1,0 +1,9 @@
+{
+  "description": "Raw upload throughput of the client PC, independent of AWS: 3 MB of random bytes POSTed to speed.cloudflare.com/__up with curl. Used to isolate the WSL2 upload problem.",
+  "measurements": [
+    {"when": "2026-12-02 (first AWS session)", "client": "WSL2 (NAT, offloads on)", "bytes_per_s": 1638, "note": "timed out after 40 s"},
+    {"when": "2026-12-02 (first AWS session)", "client": "Windows (curl.exe)", "bytes_per_s": 614766, "note": "3 MB in 4.9 s"},
+    {"when": "2026-12-02 (this session, before)", "client": "WSL2 (NAT, offloads on)", "bytes_per_s": 3276, "note": "timed out after 60 s"},
+    {"when": "2026-12-02 (this session, after `ethtool -K eth0 tx off`)", "client": "WSL2 (NAT, tx offload off)", "bytes_per_s": 11181346, "note": "3 MB in 0.27 s"}
+  ]
+}
