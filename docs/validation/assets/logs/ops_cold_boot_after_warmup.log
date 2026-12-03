@@ -1,0 +1,18 @@
+# Cold start #3: connect from stopped at 09:16 JST, commit 65ec3df (with the start-up warm-up). Times UTC (+9 h = JST).
+
+boot: 2026-12-03 00:16:58 UTC
+recog-app.service ExecMainStartTimestamp=Thu 2026-12-03 00:17:09 UTC
+recog-app.service ExecMainExitTimestamp=Thu 2026-12-03 00:18:22 UTC
+stop_at: 2026-12-03 22:00 JST
+2026-12-03 00:17:23,025 INFO    main: app 0.1.0 git=65ec3df930ccae2f54f0fe1151d5322615580011 (source=image, dirty=None)
+2026-12-03 00:17:23,025 INFO    main: loading PekingU/rtdetr_v2_r50vd@282494075698cab9faa1096ae26856890030c817 on device=cuda ...
+2026-12-03 00:17:28,722 INFO    app.detector: loading PekingU/rtdetr_v2_r50vd (revision=282494075698cab9faa1096ae26856890030c817)
+2026-12-03 00:18:08,173 INFO    app.detector: model ready on cuda (float32); target class 'person' -> id 0
+2026-12-03 00:18:11,314 INFO    main: warm-up inference (1 frame + batch of 8) on cuda: 3.14s
+2026-12-03 00:18:14,658 INFO    main: serving on http://0.0.0.0:7860 (share disabled, telemetry disabled)
+2026-12-03 00:18:31,482 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.09s total, model 0.08s (81.3 ms/frame)
+2026-12-03 00:19:19,803 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.06s total, model 0.05s (54.9 ms/frame)
+2026-12-03 00:19:25,605 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.06s total, model 0.05s (53.4 ms/frame)
+
+
+

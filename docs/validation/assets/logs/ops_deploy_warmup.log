@@ -1,0 +1,17 @@
+# scripts/aws/recog-aws.sh deploy (commit 65ec3df) after the power-off test: setup.sh re-installs recog-autostop
+# from deploy/aws.env (defaults), replacing the test settings, and re-arms it for the running boot.
+deploy 65ec3df930ccae2f54f0fe1151d5322615580011 from https://github.com/frtkng/recog-mock.git
+== host
+Tesla T4, 595.112.07, 15360 MiB
+5.7.1
+/dev/root        97G   69G   29G  71% /
+== source
+checked out 65ec3df930ccae2f54f0fe1151d5322615580011
+== build
+built in 10s (built recog-mock:65ec3df930ccae2f54f0fe1151d5322615580011 (also tagged latest))
+== boot-time units
+auto-stop: 2026-12-03 11:03 JST (in 120 min; now 2026-12-03 09:03 JST; rule: late or early boot: 2 h after boot)
+auto-stop: 2026-12-03 22:00 JST (in 775 min; now 2026-12-03 09:05 JST; rule: same day 22:00)
+auto-stop: 2026-12-03 22:00 JST (in 772 min; now 2026-12-03 09:08 JST; rule: same day 22:00)
+== start
+healthy: http://127.0.0.1:7860 (commit 65ec3df930ccae2f54f0fe1151d5322615580011)

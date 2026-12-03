@@ -1,0 +1,24 @@
+# 2026-12-03 08:14 JST  scripts/aws/recog-aws.sh up --yes  (first boot; the app is not deployed yet)
+# Checked on the instance after cloud-init finished (scripts/aws/recog-aws.sh run -c ...).
+$ cloud-init status
+status: done
+$ uptime -s
+2026-12-02 23:14:26 UTC
+$ systemctl is-enabled recog-autostop.service; systemctl is-active recog-autostop.service
+enabled
+active
+$ cat /run/recog-autostop/stop_at
+2026-12-03 22:00 JST
+$ journalctl -u recog-autostop.service -b -o cat | grep auto-stop
+auto-stop: 2026-12-03 22:00 JST (in 825 min; now 2026-12-03 08:15 JST; rule: same day 22:00)
+$ grep -E '^(USEC|MODE)' /run/systemd/shutdown/scheduled      # logind's pending power-off
+USEC=1796302844908400
+MODE=poweroff
+$ TZ=Asia/Tokyo date -d @1796302844
+Thu Dec  3 22:00:44 JST 2026
+$ grep -v '^#' /etc/default/recog-autostop
+AUTO_STOP_AT=22:00
+AUTO_STOP_TZ=Asia/Tokyo
+AUTO_STOP_LATE_HOURS=2
+AUTO_STOP_DAY_START=06:00
+AUTO_STOP_MIN_MINUTES=30

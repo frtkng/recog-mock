@@ -1,0 +1,16 @@
+# Scheduled power-off test (times JST). Settings changed for the test only, restored by the next deploy:
+#   sudo sed -i ... /etc/default/recog-autostop
+AUTO_STOP_AT=08:54
+AUTO_STOP_MIN_MINUTES=0
+# The boot at 08:36 (connect from stopped) therefore scheduled the power-off for 08:54 the same day;
+# the page header showed '2026-12-03 08:54 JST' (browser E2E check).
+# EC2 state, polled every 5 s from the PC (describe-instances):
+  2026-12-03 08:36:47 JST running
+  2026-12-03 08:55:16 JST stopping
+  2026-12-03 09:01:32 JST stopped
+# Finding: the connect started at 08:36 did NOT return after the power-off: the SSM session
+# was still 'Connected' at 09:02 and the Windows plugin kept listening. Fixed in fea8902
+# (connect closes the tunnel after CONNECT_LOST_SEC without an answer); re-verified in ops_connect_cold3.log.
+# Stopping that connect with SIGTERM closed its session (describe-sessions --state Active: 0) and
+# left no session-manager-plugin.exe process.
+# OS powered off at 2026-12-03 08:54:49 JST (from the journal of that boot, see ops_rearm_second_boot.log)

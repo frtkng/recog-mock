@@ -199,7 +199,9 @@ scripts/aws/recog-aws.sh connect        # 停止中なら起動 → アプリの
 # 「ready after NNNs: open http://localhost:7860/」と出たら Windows のブラウザで開く。終わったら Ctrl+C
 ```
 
-* 停止中からの所要時間は [検証レポート](validation/index.html) を参照（起動 → SSM 接続 → アプリ起動を含む）。
+* 停止中からの所要時間は実測で **49〜272 秒**（起動 → SSM 接続 → アプリ起動・ウォームアップを含む。
+  [検証レポート §20](validation/index.html#operations)）。準備ができてから表示される URL を開けば、最初の操作からすぐ結果が出ます。
+* 22:00 の直後など**停止処理中**に `connect` すると、停止完了（実測で約 6.5 分）を待ってから起動します。
 * 画面上部に「This server powers off automatically at 2026-12-03 22:00 JST」のように**停止予定時刻**が出ます。
   時刻を過ぎると画面上の結果は失われるので、必要な CSV・MP4 は先にダウンロードしてください。
 * 停止のルール（`deploy/aws.env` の `AUTO_STOP_AT` / `AUTO_STOP_TZ` / `AUTO_STOP_LATE_HOURS`、再 `deploy` で反映）:

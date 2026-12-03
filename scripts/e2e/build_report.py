@@ -299,6 +299,172 @@ DIAGRAM = """
 </svg>"""
 
 
+OPS_DATE = "2026-12-03"
+
+
+def _connect_log(name: str) -> dict:
+    """`recog-aws.sh connect` output: start time, seconds to running / ready, how it ended."""
+    text = (LOGS / name).read_text(encoding="utf-8")
+    start = re.search(r"connect started (\S+ \S+)", text)
+    running = re.search(r"instance running after (\d+)s", text)
+    ready = re.search(r"ready after (\d+)s", text)
+    return {"started": start.group(1) if start else None,
+            "was_stopped": "starting the instance" in text,
+            "running_after_s": int(running.group(1)) if running else None,
+            "ready_after_s": int(ready.group(1)) if ready else None,
+            "gave_up_after_lost_app": "has not answered for" in text,
+            "stop_requested": (m.group(1) if (m := re.search(r"# admin stop requested at (\S+)", text)) else None),
+            "connect_exited": (m.group(1) if (m := re.search(r"# connect exited at (\S+)", text)) else None)}
+
+
+def _app_times(name: str) -> dict:
+    """Seconds from container start to listening, warm-up, first request (cold-start app logs)."""
+    text = (LOGS / name).read_text(encoding="utf-8")
+    ts = lambda pat: datetime.strptime(re.search(r"^(\S+ \S+),\d+ .*" + pat, text, re.M).group(1), "%Y-%m-%d %H:%M:%S")
+    first = re.search(r"inference real '[^']+': 1 frame\(s\) on cuda in ([\d.]+)s total", text)
+    warm = re.search(r"warm-up inference .*: ([\d.]+)s", text)
+    return {"container_to_listening_s": (ts("serving on") - ts(r"main: app ")).total_seconds(),
+            "import_and_cuda_init_s": (ts("app.detector: loading") - ts(r"main: loading")).total_seconds(),
+            "warmup_s": float(warm.group(1)) if warm else None,
+            "first_still_request_s": float(first.group(1)) if first else None}
+
+
+def ops_section() -> tuple[dict, str]:
+    """Section 20: the operating rule (connect to start, power-off at a fixed time) on AWS."""
+    first_boot = (LOGS / "ops_first_boot_autostop.log").read_text(encoding="utf-8")
+    host = (LOGS / "ops_host_checks.log").read_text(encoding="utf-8")
+    stop_manual = (LOGS / "ops_stop_manual.log").read_text(encoding="utf-8")
+    poweroff = (LOGS / "ops_auto_poweroff.log").read_text(encoding="utf-8")
+    rearm = (LOGS / "ops_rearm_second_boot.log").read_text(encoding="utf-8")
+    deploy = (LOGS / "ops_deploy_warmup.log").read_text(encoding="utf-8")
+    smoke = (LOGS / "ops_smoke_gpu.log").read_text(encoding="utf-8")
+    iam = (M / "ops_iam_simulation.txt").read_text(encoding="utf-8")
+    e2e1 = load_json(M / "browser_e2e_ops.json")
+    e2e3 = load_json(M / "browser_e2e_ops_after_warmup.json")
+    c1, c2, c3 = (_connect_log(f"ops_connect_cold{i}.log") for i in (1, 2, 3))
+    before, after = _app_times("ops_cold_boot_before_warmup.log"), _app_times("ops_cold_boot_after_warmup.log")
+    second = _app_times("ops_cold_boot_second.log")
+
+    first_stop = re.search(r"cat /run/recog-autostop/stop_at\n(.+)", first_boot).group(1)
+    dry = re.findall(r"^(\S+ \S+) JST boot -> auto-stop: (\S+ \S+ \S+) \(in (\d+) min", host, re.M)
+    invalid_ok = "fallback: invalid settings" in host and "exit=1" in host
+    units_enabled = host.count("\nenabled") >= 2
+    manual_stop_s = int(re.search(r"after (\d+)s", stop_manual).group(1))
+    test_at = re.search(r"AUTO_STOP_AT=(\d\d:\d\d)", poweroff).group(1)
+    states = re.findall(r"^\s*(\S+ \S+) JST (running|stopping|stopped|shutting-down)$", poweroff, re.M)
+    t_stopping = next((t for t, s in states if s == "stopping"), None)
+    t_stopped = next((t for t, s in states if s == "stopped"), None)
+    os_off = (m.group(1) if (m := re.search(r"OS powered off at (\S+ \S+)", poweroff)) else None)
+    rearm_line = re.search(r"auto-stop: (\S+ \S+ \S+) \(in (\d+) min; now (\S+ \S+ \S+); rule: ([^)]*)\)", rearm)
+    iam_ok = re.search(r"(\d+)/(\d+) as expected", iam).groups()
+    smoke_pass = re.search(r"(\d+)/(\d+) checks passed", smoke).groups()
+    smoke_pytest = re.search(r"(\d+) passed, (\d+) skipped", smoke).groups()
+    smoke_commit = re.search(r"smoke: all passed for commit ([0-9a-f]{40})", smoke).group(1)
+    deploy_stop = re.findall(r"auto-stop: (\S+ \S+ \S+) \(in", deploy)[-1]
+    banner = next(c for s in e2e1["steps"] for c in s["checks"] if "scheduled power-off" in c["check"])
+    still1 = step(e2e1, "compare_image")["timings_s"]["process_click_to_result"]
+    single1 = step(e2e1, "single_image")["timings_s"]["process_click_to_result"]
+    single3 = step(e2e3, "single_image")["timings_s"]["process_click_to_result"]
+    still3 = step(e2e3, "compare_image")["timings_s"]["process_click_to_result"]
+
+    results = {
+        "date": OPS_DATE,
+        "rule": "connect starts the instance; power-off at 22:00 Asia/Tokyo, 2 h after a boot from 21:30 to 06:00",
+        "first_boot_user_data_stop_at": first_stop,
+        "boot_units_enabled": units_enabled,
+        "host_dry_runs": [{"boot_jst": b, "stop": s, "minutes": int(m)} for b, s, m in dry],
+        "invalid_setting_falls_back": invalid_ok,
+        "manual_stop_s": manual_stop_s,
+        "connect": {"cold1_before_warmup": c1, "cold2_rearm": c2, "cold3_after_warmup": c3},
+        "auto_poweroff": {"test_auto_stop_at_jst": test_at, "stopping_seen": t_stopping, "stopped_seen": t_stopped,
+                          "os_poweroff_journal": os_off,
+                          "connect_before_fix_returned": False,
+                          "connect_after_fix": {"stop_requested": c3["stop_requested"],
+                                                "exited": c3["connect_exited"],
+                                                "gave_up_after_lost_app": c3["gave_up_after_lost_app"]}},
+        "rearm_second_boot": {"stop_at": rearm_line.group(1), "minutes": int(rearm_line.group(2)),
+                              "boot": rearm_line.group(3), "rule": rearm_line.group(4)} if rearm_line else None,
+        "deploy_restored_stop_at": deploy_stop,
+        "iam_user_policy_simulation": {"as_expected": int(iam_ok[0]), "cases": int(iam_ok[1])},
+        "browser_e2e_via_connect": {"before_warmup": {"passed": e2e1["passed"], "total": e2e1["total"]},
+                                    "after_warmup": {"passed": e2e3["passed"], "total": e2e3["total"]}},
+        "banner_check": banner,
+        "cold_start_app": {"cold1_before_warmup": before, "cold2_before_warmup": second, "cold3_after_warmup": after},
+        "first_single_image_click_to_result_s": {"before_warmup": single1, "after_warmup": single3},
+        "still_pair_click_to_result_s": {"before_warmup": still1, "after_warmup": still3},
+        "smoke_gpu": {"commit": smoke_commit, "passed": int(smoke_pass[0]), "total": int(smoke_pass[1]),
+                      "image_pytest_passed": int(smoke_pytest[0]), "image_pytest_skipped": int(smoke_pytest[1])},
+    }
+
+    rows = [
+        ["初回起動時（user-data）に自動停止を予約", "当日 22:00 JST の電源オフが OS に予約される",
+         f"予約 {esc(first_stop)}（logind の予約を確認）", ok("22:00" in first_stop), ev("assets/logs/ops_first_boot_autostop.log")],
+        ["deploy で起動時サービスを登録", "recog-autostop / recog-app が enabled",
+         "2 つとも enabled" if units_enabled else "未登録", ok(units_enabled), ev("assets/logs/ops_host_checks.log")],
+        ["ホスト上の停止時刻の判定（時計は UTC）", "日本時間で判定。21:30 以降・6:00 前は 2 時間後",
+         "<br>".join(f"{esc(b)} 起動 → {esc(s)}" for b, s, _ in dry), ok(len(dry) == 6), ev("assets/logs/ops_host_checks.log")],
+        ["不正な設定", "停止が無効にならない（2 時間後に停止、終了コード 1）",
+         "フォールバックで 2 時間後" if invalid_ok else "—", ok(invalid_ok), ev("assets/logs/ops_host_checks.log")],
+        ["停止中から <code>connect</code> 1 回で利用可能に", "起動 → SSM → アプリ応答まで自動",
+         f"起動 {c1['running_after_s']} 秒、利用可能まで <b>{c1['ready_after_s']} 秒</b>",
+         ok(c1["was_stopped"] and c1["ready_after_s"] is not None), ev("assets/logs/ops_connect_cold1.log")],
+        ["停止予定時刻の表示", "画面上部に停止時刻",
+         esc(banner["detail"][:70]) + "…", ok(banner["pass"]), ev("assets/screenshots/ops_01_home_banner.png")],
+        ["ブラウザ E2E（<code>connect</code> のトンネル経由）", "全項目合格（1080p 性能測定を除く）",
+         f"{e2e1['passed']}/{e2e1['total']}（起動直後）・{e2e3['passed']}/{e2e3['total']}（ウォームアップ導入後）",
+         ok(e2e1["passed"] == e2e1["total"] and e2e3["passed"] == e2e3["total"]), ev("assets/metrics/browser_e2e_ops.json")],
+        ["予定時刻に自動停止", f"{test_at} JST（試験用に変更）に OS が電源オフ → EC2 が停止",
+         f"OS の電源オフ {esc(os_off or '—')}、EC2 の stopping を {esc(t_stopping or '—')}・"
+         f"stopped を {esc(t_stopped or '—')} に確認", ok(bool(t_stopped)), ev("assets/logs/ops_auto_poweroff.log")],
+        ["インスタンス停止時に <code>connect</code> が終わる", "トンネルを閉じて終了し、再接続を促す",
+         "修正前: 終わらなかった（SSM セッションが 6 分以上 Connected のまま）→ 修正後: "
+         + (f"停止要求 {esc(c3['stop_requested'])} → 終了 {esc(c3['connect_exited'])}（応答途絶を検知）"
+            if c3["gave_up_after_lost_app"] else "未確認"),
+         ok(c3["gave_up_after_lost_app"]), ev("assets/logs/ops_connect_cold3.log")],
+        ["次の起動で再予約", "起動のたびに予約（予定時刻を過ぎた起動は 2 時間後）",
+         (f"{esc(rearm_line.group(3))} 起動 → {esc(rearm_line.group(1))}（{rearm_line.group(2)} 分後）"
+          if rearm_line else "—"), ok(bool(rearm_line) and rearm_line.group(2) == "120"), ev("assets/logs/ops_rearm_second_boot.log")],
+        ["deploy で既定値（22:00）に戻る", "試験用の設定が上書きされる", esc(deploy_stop),
+         ok("22:00" in deploy_stop), ev("assets/logs/ops_deploy_warmup.log")],
+        ["利用者用 IAM ポリシー（docs/deploy_ec2.md §3.2）", "起動・ポートフォワード・自分のセッション終了だけ許可",
+         f"シミュレータで {iam_ok[0]}/{iam_ok[1]} が期待どおり（停止・削除・リモートコマンドは拒否）",
+         ok(iam_ok[0] == iam_ok[1]), ev("assets/metrics/ops_iam_simulation.txt")],
+        ["起動直後の最初の推論（静止画 1 枚）", "利用者の最初の操作が遅くならない",
+         f"1 回目の起動（導入前）<b>{single1:.1f} 秒</b> → 3 回目の起動（導入後）<b>{single3:.1f} 秒</b>",
+         ok(single3 < 5), ev("assets/logs/ops_cold_boot_after_warmup.log")],
+        ["GPU スモーク（最終コミット）", "全項目合格", f"{smoke_pass[0]}/{smoke_pass[1]}、イメージ内テスト "
+         f"{smoke_pytest[0]} passed / {smoke_pytest[1]} skipped（{smoke_commit[:7]}）",
+         ok(smoke_pass[0] == smoke_pass[1]), ev("assets/logs/ops_smoke_gpu.log")],
+    ]
+    cold = [
+        ["コンテナ開始 → 待ち受け開始", f"{before['container_to_listening_s']:.0f} 秒",
+         f"{second['container_to_listening_s']:.0f} 秒", f"{after['container_to_listening_s']:.0f} 秒"],
+        ["　うちライブラリ読み込み・CUDA 初期化", f"{before['import_and_cuda_init_s']:.0f} 秒",
+         f"{second['import_and_cuda_init_s']:.0f} 秒", f"{after['import_and_cuda_init_s']:.0f} 秒"],
+        ["　うちウォームアップ推論", "（なし）", "（なし）",
+         f"{after['warmup_s']:.1f} 秒" if after["warmup_s"] is not None else "—"],
+        ["<code>connect</code> 開始 → 利用可能", f"{c1['ready_after_s']} 秒", f"{c2['ready_after_s']} 秒", f"{c3['ready_after_s']} 秒"],
+        ["最初の静止画 1 枚（ブラウザで実行 → 結果）", f"{single1:.1f} 秒", "（未実施）", f"{single3:.1f} 秒"],
+        ["静止画ペアの比較（ブラウザで実行 → 結果）", f"{still1:.2f} 秒", "（未実施）", f"{still3:.2f} 秒"],
+    ]
+    html_ = (f'<h2 id="operations">20. 起動・自動停止の運用検証（{OPS_DATE} 追加）</h2>'
+             "<p>運用ルール「インスタンスは普段は停止。使う人が <code>scripts/aws/recog-aws.sh connect</code> で起動・接続し、"
+             "<b>毎日 22:00（日本時間）に自動停止</b>（21:30〜翌 6:00 の起動は 2 時間後）」を、同じ個人 AWS で確認した記録です。"
+             "自動停止の発動は、停止時刻を一時的に近い時刻へ変えて確認しました（確認後は deploy で既定値に戻しています）。</p>"
+             + table(["検証項目", "期待結果", "実測結果", "合否", "証跡"], rows)
+             + "<h3>停止中からの起動時間（ウォームアップ導入の前後）</h3>"
+             "<p>1 回目の起動で、最初の推論に約 1 分かかることが分かりました。そこで、起動時に空の画像で推論を 1 回済ませる処理"
+             "（<code>main.py</code>、<code>RECOG_WARMUP=0</code> で無効）を追加し、待ち時間が <code>connect</code> の待機中に"
+             "収まるようにしました。<b>ただし 2・3 回目の起動では、1 回目のような遅さ（ライブラリ読み込み・CUDA 初期化の長さ）は"
+             "再現せず、原因は特定できていません。</b>停止中からの <code>connect</code> は、実測で 49〜272 秒（約 1〜4.5 分）の幅がありました。</p>"
+             + table(["区間", "1 回目（導入前・2cbd7ce）", "2 回目（導入前・2cbd7ce）", "3 回目（導入後・65ec3df）"], cold)
+             + f'<p class="muted">手動の <code>stop</code> は要求から停止完了まで {manual_stop_s} 秒（OS の電源オフは約 12 秒後で、'
+               "残りは EC2 側の stopping → stopped）。22:00 直後に <code>connect</code> した場合は、停止完了を待ってから起動します。</p>"
+             + '<div class="grid2">' + fig("assets/screenshots/ops_01_home_banner.png",
+                                           "停止予定時刻の表示（試験用の時刻。通常は当日 22:00）") + "</div>")
+    return results, html_
+
+
 def build() -> dict:
     b3 = load_json(M / "browser_e2e_results.json")
     runs = [load_json(M / "browser_e2e_run1.json"), load_json(M / "browser_e2e_run2.json"), b3]
@@ -399,11 +565,13 @@ def build() -> dict:
                          "upload_ttl_probe": dict(ttl)},
         "no_gpu_exit_code": int(nogpu_exit),
     }
+    ops_results, ops_html = ops_section()
+    results["operations"] = ops_results
 
     # ---- page
     P = []
     P.append("<div class='wrap'>")
-    P.append(f"""<header><div class="muted">技術検証レポート · {DATE} · 個人 AWS アカウント（ap-northeast-1）</div>
+    P.append(f"""<header><div class="muted">技術検証レポート · {DATE}（§20 は {OPS_DATE} 追加） · 個人 AWS アカウント（ap-northeast-1）</div>
 <h1>recog-mock：AWS GPU 環境での動作検証</h1>
 <p>RT-DETRv2-L による認識一致性評価アプリを AWS の GPU インスタンスで動かし、<b>Windows PC のブラウザから</b>
 静止画・MP4 のアップロード、GPU 推論、結果表示、実映像相当と生成映像相当の一致性評価、エクスポートまでを確認した記録です。
@@ -414,6 +582,7 @@ def build() -> dict:
 <div class="kpi"><b>{vids['perf_real.mp4']['ms_per_frame']:.0f} ms</b><span>1080p 1 フレームの推論（T4）</span></div>
 <div class="kpi"><b>{s_pc['timings_s']['process_click_to_result']:.0f} s</b><span>20 秒 1080p 動画ペアの比較評価</span></div>
 <div class="kpi"><b>{sp['wsl_before']['upload_kbps']:.1f} → {sp['wsl_after']['upload_kbps']:.0f}</b><span>WSL 経由のアップロード KB/s（対策前→後）</span></div>
+<div class="kpi"><b>{ops_results['connect']['cold3_after_warmup']['ready_after_s']} s</b><span>停止中から connect 1 回で利用可能（§20）</span></div>
 </div>""")
     toc = [("purpose", "1. 検証目的"), ("architecture", "2. システム構成"), ("environment", "3. 検証環境"),
            ("commit", "4. 検証対象のコミット"), ("results", "5. 検証項目と結果"), ("tests", "6. テストの区分と結果"),
@@ -422,7 +591,8 @@ def build() -> dict:
            ("timeseries", "12. 時系列グラフ"), ("gpu", "13. GPU の使用状況"), ("performance", "14. 処理時間"),
            ("network", "15. 通信速度の問題と対策"), ("housekeeping", "16. 一時ファイル・出力の削除"),
            ("issues", "17. 発生した不具合と修正"), ("open", "18. 残課題・未確認事項"),
-           ("migration", "19. 別 AWS 環境への移行時の確認事項"), ("evidence", "20. 証跡ファイル一覧")]
+           ("migration", "19. 別 AWS 環境への移行時の確認事項"),
+           ("operations", "20. 起動・自動停止の運用検証"), ("evidence", "21. 証跡ファイル一覧")]
     P.append('<nav class="toc">' + "".join(f'<a href="#{a}">{esc(t)}</a>' for a, t in toc) + "</nav>")
 
     P.append("""<h2 id="purpose">1. 検証目的</h2>
@@ -723,11 +893,13 @@ SSM は受信データにも確認応答を返すため、送信の詰まりで�
 <li><b>人が画面を見ながら操作する確認</b>：Windows の Edge を自動操作（headless）で確認。手動の手順は docs/deploy_ec2.md §7.4。</li>
 <li>Windows に AWS CLI を正式導入する方式（方式 C）、WSL2 の通信対策の恒久化（wsl.conf / mirrored モード）。</li>
 <li>Linux 版 Session Manager plugin（.deb）の <b>GPG 署名検証</b>（公開鍵を入手できず）。社内導入時に確認が必要。</li>
-<li>最小権限の IAM ポリシーでの動作（検証は管理者権限のユーザー）、プライベートサブネット・VPC エンドポイント構成。</li>
+<li>管理者用の最小権限 IAM ポリシーでの動作（検証は管理者権限のユーザー）、プライベートサブネット・VPC エンドポイント構成。</li>
 <li>Run Command の AccessDenied の原因（本構成では使用しない）。</li>
 <li>複数人での利用（認証・TLS・接続元制限）。</li>
 <li>社内 AWS の認証・接続方式、ネットワーク・セキュリティ要件。</li>
-<li>自動停止タイマーの実際の発動（予約は確認。発動前に削除）。</li>
+<li>利用者用の最小権限ポリシー（§20）を付けた実ユーザーでの <code>connect</code>（シミュレータでの評価のみ）。</li>
+<li>社内 AWS で Session Manager が使えるか。</li>
+<li>停止中からの起動時間のばらつき（§20 の実測で 49〜272 秒）と、1 回目だけライブラリ読み込み・CUDA 初期化が遅かった原因。</li>
 <li>COCO 画像の作者名の表記（ライセンス CC BY 2.0 は COCO のアノテーションで確認。Flickr の作者名は未取得）。</li></ul>
 <h3>残課題（優先順）</h3><ol>
 <li>社内 AWS の認証・ネットワーク方針の確認と、それに合わせた <code>deploy/aws.env</code> の設定（docs/deploy_ec2.md §12）。</li>
@@ -744,8 +916,10 @@ SSM は受信データにも確認応答を返すため、送信の詰まりで�
 <li>実データの持ち込み可否と保持期間（アップロード TTL・出力の保持）。</li></ul>
 <p>詳細は <a href="../deploy_ec2.md">docs/deploy_ec2.md</a> §12、作業の再開手順は <a href="../../HANDOVER.md">HANDOVER.md</a>。</p>""")
 
+    P.append(ops_html)
+
     files = sorted(p.relative_to(VAL).as_posix() for p in A.rglob("*") if p.is_file())
-    P.append('<h2 id="evidence">20. 証跡ファイル一覧</h2><p class="muted">ログ類は公開前にアカウント ID・リソース ID・IP・'
+    P.append('<h2 id="evidence">21. 証跡ファイル一覧</h2><p class="muted">ログ類は公開前にアカウント ID・リソース ID・IP・'
              'ホスト名・ユーザー名・セッション ID を機械的に除去しています（scripts/e2e/sanitize_evidence.py）。</p><ul>' +
              "".join(f"<li>{ev(f, f)} <span class='muted'>({(VAL / f).stat().st_size / 1024:,.0f} KB)</span></li>" for f in files) + "</ul>")
     P.append('<h3>サンプルデータの出典</h3><p>COCO val2017 #785（Flickr photo id 6795644157）、'

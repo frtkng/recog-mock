@@ -1,0 +1,23 @@
+# Second boot after the scheduled power-off: connect at 09:03 JST, AUTO_STOP_AT still the test value 08:54 (MIN_MINUTES=0).
+# Expected: re-armed at boot; 08:54 has passed, so the late-boot rule applies (2 h after boot).
+
+boot: 2026-12-03 00:03:34 UTC
+$ cat /run/recog-autostop/stop_at
+2026-12-03 11:03 JST
+$ journalctl -u recog-autostop.service -b -o cat | grep auto-stop
+auto-stop: 2026-12-03 11:03 JST (in 120 min; now 2026-12-03 09:03 JST; rule: late or early boot: 2 h after boot)
+$ grep -v ^# /etc/default/recog-autostop
+AUTO_STOP_AT=08:54
+AUTO_STOP_TZ=Asia/Tokyo
+AUTO_STOP_LATE_HOURS=2
+AUTO_STOP_DAY_START=06:00
+AUTO_STOP_MIN_MINUTES=0
+--- previous boot (scheduled power-off):
+2026-12-02T23:54:49+0000 ip-<host> systemd-logind[475]: System is powering down (recog-mock auto-stop at 2026-12-03 08:54 JST).
+2026-12-02T23:54:49+0000 ip-<host> systemd[1]: Stopped recog-mock cost guard: schedule the power-off for this boot.
+2026-12-02T23:55:00+0000 ip-<host> systemd[1]: Shutting down.
+2026-12-02T23:55:00+0000 ip-<host> systemd-shutdown[1]: Syncing filesystems and block devices.
+
+
+
+# The previous boot's journal shows: OS powered off at 2026-12-03 08:54:49 JST (logind: 'System is powering down (recog-mock auto-stop at 2026-12-03 08:54 JST)').

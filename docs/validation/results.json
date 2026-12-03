@@ -674,5 +674,147 @@
       "250": "deleted"
     }
   },
-  "no_gpu_exit_code": 2
+  "no_gpu_exit_code": 2,
+  "operations": {
+    "date": "2026-12-03",
+    "rule": "connect starts the instance; power-off at 22:00 Asia/Tokyo, 2 h after a boot from 21:30 to 06:00",
+    "first_boot_user_data_stop_at": "2026-12-03 22:00 JST",
+    "boot_units_enabled": true,
+    "host_dry_runs": [
+      {
+        "boot_jst": "2026-12-03 10:00",
+        "stop": "2026-12-03 22:00 JST",
+        "minutes": 720
+      },
+      {
+        "boot_jst": "2026-12-03 21:29",
+        "stop": "2026-12-03 22:00 JST",
+        "minutes": 31
+      },
+      {
+        "boot_jst": "2026-12-03 21:31",
+        "stop": "2026-12-03 23:31 JST",
+        "minutes": 120
+      },
+      {
+        "boot_jst": "2026-12-03 23:30",
+        "stop": "2026-12-04 01:30 JST",
+        "minutes": 120
+      },
+      {
+        "boot_jst": "2026-12-04 05:59",
+        "stop": "2026-12-04 07:59 JST",
+        "minutes": 120
+      },
+      {
+        "boot_jst": "2026-12-04 06:00",
+        "stop": "2026-12-04 22:00 JST",
+        "minutes": 960
+      }
+    ],
+    "invalid_setting_falls_back": true,
+    "manual_stop_s": 396,
+    "connect": {
+      "cold1_before_warmup": {
+        "started": "2026-12-03 08:36:34",
+        "was_stopped": true,
+        "running_after_s": 18,
+        "ready_after_s": 272,
+        "gave_up_after_lost_app": false,
+        "stop_requested": null,
+        "connect_exited": null
+      },
+      "cold2_rearm": {
+        "started": "2026-12-03 09:03:25",
+        "was_stopped": true,
+        "running_after_s": 19,
+        "ready_after_s": 49,
+        "gave_up_after_lost_app": false,
+        "stop_requested": null,
+        "connect_exited": null
+      },
+      "cold3_after_warmup": {
+        "started": "2026-12-03 09:16:49",
+        "was_stopped": true,
+        "running_after_s": 18,
+        "ready_after_s": 90,
+        "gave_up_after_lost_app": true,
+        "stop_requested": "09:19:53",
+        "connect_exited": "09:21:17"
+      }
+    },
+    "auto_poweroff": {
+      "test_auto_stop_at_jst": "08:54",
+      "stopping_seen": "2026-12-03 08:55:16",
+      "stopped_seen": "2026-12-03 09:01:32",
+      "os_poweroff_journal": "2026-12-03 08:54:49",
+      "connect_before_fix_returned": false,
+      "connect_after_fix": {
+        "stop_requested": "09:19:53",
+        "exited": "09:21:17",
+        "gave_up_after_lost_app": true
+      }
+    },
+    "rearm_second_boot": {
+      "stop_at": "2026-12-03 11:03 JST",
+      "minutes": 120,
+      "boot": "2026-12-03 09:03 JST",
+      "rule": "late or early boot: 2 h after boot"
+    },
+    "deploy_restored_stop_at": "2026-12-03 22:00 JST",
+    "iam_user_policy_simulation": {
+      "as_expected": 13,
+      "cases": 13
+    },
+    "browser_e2e_via_connect": {
+      "before_warmup": {
+        "passed": 45,
+        "total": 45
+      },
+      "after_warmup": {
+        "passed": 45,
+        "total": 45
+      }
+    },
+    "banner_check": {
+      "check": "header shows the scheduled power-off (2026-12-03 08:54 JST)",
+      "pass": true,
+      "detail": "⏻ This server powers off automatically at 2026-12-03 08:54 JST. Download your exports before then; results that are only on screen are lost. The next user start"
+    },
+    "cold_start_app": {
+      "cold1_before_warmup": {
+        "container_to_listening_s": 211.0,
+        "import_and_cuda_init_s": 157.0,
+        "warmup_s": null,
+        "first_still_request_s": 53.06
+      },
+      "cold2_before_warmup": {
+        "container_to_listening_s": 12.0,
+        "import_and_cuda_init_s": 6.0,
+        "warmup_s": null,
+        "first_still_request_s": null
+      },
+      "cold3_after_warmup": {
+        "container_to_listening_s": 51.0,
+        "import_and_cuda_init_s": 5.0,
+        "warmup_s": 3.14,
+        "first_still_request_s": 0.09
+      }
+    },
+    "first_single_image_click_to_result_s": {
+      "before_warmup": 54.429,
+      "after_warmup": 0.324
+    },
+    "still_pair_click_to_result_s": {
+      "before_warmup": 0.496,
+      "after_warmup": 0.501
+    },
+    "smoke_gpu": {
+      "commit": "65ec3df930ccae2f54f0fe1151d5322615580011",
+      "passed": 22,
+      "total": 22,
+      "image_pytest_passed": 237,
+      "image_pytest_skipped": 2
+    }
+  }
 }

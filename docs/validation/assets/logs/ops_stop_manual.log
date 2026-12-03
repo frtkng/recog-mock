@@ -1,0 +1,6 @@
+# scripts/aws/recog-aws.sh stop  (manual stop before the cold-start test; times JST)
+stop requested 08:29:48
+stopped i-<id> (EBS is still billed while stopped)
+stopped 08:36:24 after 396s
+# the previous boot's journal shows the OS powered off at 2026-12-02T23:30:00Z (08:30:00 JST), 12 s after the request;
+# the rest of the 396 s is EC2 taking the instance from stopping to stopped.

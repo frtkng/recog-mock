@@ -1,0 +1,17 @@
+# Cold start #1: `connect` from stopped, commit 2cbd7ce (before the start-up warm-up). Times UTC (+9 h = JST).
+# Host: uptime -s / systemctl show recog-app.service; app: docker compose logs (filtered).
+boot: 2026-12-02 23:36:43 UTC
+recog-app.service ExecMainStartTimestamp=Wed 2026-12-02 23:37:20 UTC
+recog-app.service ExecMainExitTimestamp=Wed 2026-12-02 23:41:32 UTC
+2026-12-02 23:37:32,196 INFO    main: app 0.1.0 git=2cbd7ce086afcbe77b98eeda2b02f944d896332d (source=image, dirty=None)
+2026-12-02 23:37:32,196 INFO    main: loading PekingU/rtdetr_v2_r50vd@282494075698cab9faa1096ae26856890030c817 on device=cuda ...
+2026-12-02 23:40:09,681 INFO    app.detector: loading PekingU/rtdetr_v2_r50vd (revision=282494075698cab9faa1096ae26856890030c817)
+2026-12-02 23:40:41,663 INFO    app.detector: model ready on cuda (float32); target class 'person' -> id 0
+2026-12-02 23:40:41,663 INFO    main: model ready: device=cuda (Tesla T4), target=person id=0
+2026-12-02 23:41:03,486 INFO    main: serving on http://0.0.0.0:7860 (share disabled, telemetry disabled)
+# first browser request after the cold start (browser E2E, single image):
+2026-12-02 23:42:17,405 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 53.06s total, model 52.63s (52626.9 ms/frame)
+2026-12-02 23:42:31,329 INFO    app.pipeline: inference real 'clip_real.mp4': 60 frame(s) on cuda in 3.47s total, model 3.35s (55.8 ms/frame)
+2026-12-02 23:42:49,215 INFO    app.pipeline: inference real 'clip_real.mp4': 60 frame(s) on cuda in 3.37s total, model 3.16s (52.7 ms/frame)
+2026-12-02 23:43:14,675 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.07s total, model 0.06s (63.3 ms/frame)
+2026-12-02 23:43:20,134 INFO    app.pipeline: inference real 'still_real.jpg': 1 frame(s) on cuda in 0.06s total, model 0.05s (54.4 ms/frame)

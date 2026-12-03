@@ -1,0 +1,22 @@
+
+$ systemctl is-enabled recog-autostop.service recog-app.service
+enabled
+enabled
+$ timedatectl show -p Timezone --value   # host clock is UTC; the rule uses Asia/Tokyo
+Etc/UTC
+$ ls /usr/share/zoneinfo/Asia/Tokyo
+/usr/share/zoneinfo/Asia/Tokyo
+# dry runs of the installed script on the host (--now = given JST time)
+2026-12-03 10:00 JST boot -> auto-stop: 2026-12-03 22:00 JST (in 720 min; now 2026-12-03 10:00 JST; rule: same day 22:00)
+2026-12-03 21:29 JST boot -> auto-stop: 2026-12-03 22:00 JST (in 31 min; now 2026-12-03 21:29 JST; rule: same day 22:00)
+2026-12-03 21:31 JST boot -> auto-stop: 2026-12-03 23:31 JST (in 120 min; now 2026-12-03 21:31 JST; rule: late or early boot: 2 h after boot)
+2026-12-03 23:30 JST boot -> auto-stop: 2026-12-04 01:30 JST (in 120 min; now 2026-12-03 23:30 JST; rule: late or early boot: 2 h after boot)
+2026-12-04 05:59 JST boot -> auto-stop: 2026-12-04 07:59 JST (in 120 min; now 2026-12-04 05:59 JST; rule: late or early boot: 2 h after boot)
+2026-12-04 06:00 JST boot -> auto-stop: 2026-12-04 22:00 JST (in 960 min; now 2026-12-04 06:00 JST; rule: same day 22:00)
+$ AUTO_STOP_TZ=Mars/Base recog-autostop --dry-run   # invalid setting
+error: AUTO_STOP_TZ='Mars/Base' not found under /usr/share/zoneinfo
+auto-stop: 2026-12-03 03:00 UTC (in 120 min; now 2026-12-03 01:00 UTC; rule: fallback: invalid settings, 2 h after boot)
+exit=1
+
+
+

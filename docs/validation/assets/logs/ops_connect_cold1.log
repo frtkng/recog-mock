@@ -1,0 +1,7 @@
+connect started 2026-12-03 08:36:34 JST
+starting the instance (billing starts now; it powers off by itself at the scheduled time)
+  instance running after 18s
+waiting for the session and the app (up to 15 min) ...
+ready after 272s: open http://localhost:7861/  (Ctrl+C to disconnect)
+the page header shows when the instance powers itself off
+disconnected

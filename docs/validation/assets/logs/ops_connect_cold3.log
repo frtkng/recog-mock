@@ -1,0 +1,10 @@
+connect started 2026-12-03 09:16:49 JST
+starting the instance (billing starts now; it powers off by itself at the scheduled time)
+  instance running after 18s
+waiting for the session and the app (up to 15 min) ...
+ready after 90s: open http://localhost:7861/  (Ctrl+C to disconnect)
+the page header shows when the instance powers itself off
+# admin stop requested at 09:19:53
+the app has not answered for 60s (powered off at the scheduled time?); closing the tunnel. Run connect again to start it.
+# connect exited at 09:21:17
+# after exit: describe-sessions --state Active = 0, no session-manager-plugin.exe, no aws start-session process

@@ -1,0 +1,10 @@
+# Cold start #2: connect from stopped at 09:03 JST, commit 2cbd7ce (before the warm-up), 2 min after the previous stop.
+# Times UTC (+9 h = JST). No request was made on this boot before the next deploy.
+boot: 2026-12-03 00:03:34 UTC
+ExecMainStartTimestamp=Thu 2026-12-03 00:03:47 UTC
+ExecMainExitTimestamp=Thu 2026-12-03 00:04:13 UTC
+2026-12-03 00:03:59,192 INFO    main: app 0.1.0 git=2cbd7ce086afcbe77b98eeda2b02f944d896332d (source=image, dirty=None)
+2026-12-03 00:03:59,193 INFO    main: loading PekingU/rtdetr_v2_r50vd@282494075698cab9faa1096ae26856890030c817 on device=cuda ...
+2026-12-03 00:04:05,757 INFO    app.detector: loading PekingU/rtdetr_v2_r50vd (revision=282494075698cab9faa1096ae26856890030c817)
+2026-12-03 00:04:07,376 INFO    app.detector: model ready on cuda (float32); target class 'person' -> id 0
+2026-12-03 00:04:11,421 INFO    main: serving on http://0.0.0.0:7860 (share disabled, telemetry disabled)
