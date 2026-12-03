@@ -55,6 +55,8 @@ def _run_main_until_ui(monkeypatch, tmp_path, env_value):
     from app import ui
 
     order: list[str] = []
+    # The Docker image sets RECOG_REQUIRE_GPU=1, which would stop main() before the warm-up.
+    monkeypatch.delenv("RECOG_REQUIRE_GPU", raising=False)
     monkeypatch.setattr(main, "OUTPUT_ROOT", tmp_path)
     monkeypatch.setattr(main, "load_detector", lambda cfg: _FakeDetector(order))
 
