@@ -68,6 +68,7 @@ if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 : "${WIN_SSM_PLUGIN:=}"
 : "${WIN_CURL:=/mnt/c/Windows/System32/curl.exe}"
 : "${CONNECT_TIMEOUT_SEC:=900}"
+: "${CONNECT_LOST_SEC:=60}"
 export AWS_REGION AWS_PAGER=""
 [ -z "${AUTO_STOP_MINUTES:-}" ] || echo "warning: AUTO_STOP_MINUTES is obsolete; see AUTO_STOP_AT in docs/aws.env.example" >&2
 
@@ -423,8 +424,19 @@ cmd_connect() {
   done
   log "ready after $(( $(date +%s) - t0 ))s: open http://localhost:$LOCAL_PORT/  (Ctrl+C to disconnect)"
   log "the page header shows when the instance powers itself off"
-  wait "$C_PID" || true
-  log "tunnel closed (the instance may have been stopped by the auto-stop)"
+  # Stay while the app answers. A powered-off instance does not end the session
+  # promptly (verification: still "Connected" 6 min after the auto-stop), so give
+  # up after CONNECT_LOST_SEC without an answer; the EXIT trap closes the session.
+  local fails=0
+  while kill -0 "$C_PID" 2>/dev/null; do
+    sleep 20 & wait $!
+    if [ "$(probe_local)" = 200 ]; then fails=0; else fails=$((fails + 1)); fi
+    if [ $(( fails * 20 )) -ge "$CONNECT_LOST_SEC" ]; then
+      log "the app has not answered for ${CONNECT_LOST_SEC}s (powered off at the scheduled time?); closing the tunnel. Run connect again to start it."
+      return 0
+    fi
+  done
+  log "tunnel closed (the instance may have been stopped by the auto-stop); run connect again"
 }
 
 cmd_status() {

@@ -379,7 +379,7 @@ scripts/aws/recog-aws.sh smoke          # = インスタンス上で scripts/ec2
 | CUDA out of memory | `RECOG_BATCH_SIZE` を下げる / 評価 fps を下げる |
 | `connect` が `already answers` | 手元の `localhost:$LOCAL_PORT` を別のトンネル・アプリが使っている。`LOCAL_PORT` を変える |
 | `connect` が `did not answer within` | 管理者が `status` / `app logs` で確認。起動直後は SSM エージェント・アプリの起動に数分かかる |
-| `connect` が `tunnel closed` | 自動停止（22:00 など）でインスタンスが止まった、またはネットワーク断。もう一度 `connect` |
+| `connect` が `has not answered for 60s` / `tunnel closed` | 自動停止（22:00 など）でインスタンスが止まった、またはネットワーク断。もう一度 `connect`。インスタンスが止まっても SSM のセッションはしばらく切れないため、`connect` はアプリの応答が 60 秒（`CONNECT_LOST_SEC`）途絶えた時点でトンネルを閉じる |
 | 画面に停止予定時刻が出ない | ホストに `recog-autostop.service` がない（`deploy` していない）。`status` の `auto-stop:` 行を確認 |
 | 自動停止の予定を確認・取り消したい | ホストで `cat /run/recog-autostop/stop_at`。取り消しは `sudo shutdown -c`（次の起動でまた予約される） |
 

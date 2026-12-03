@@ -186,6 +186,15 @@ def test_connect_needs_only_the_documented_user_permissions():
     assert "ssm_exec" not in body and "cmd_app" not in body  # no remote commands
 
 
+def test_connect_gives_up_when_the_app_stops_answering():
+    """Verification: the SSM session stayed "Connected" 6 min after the auto power-off."""
+    aws = AWS_SCRIPT.read_text(encoding="utf-8")
+    connect = _function(aws, "cmd_connect")
+    assert 'fails * 20 )) -ge "$CONNECT_LOST_SEC"' in connect
+    assert "has not answered for" in connect
+    assert ': "${CONNECT_LOST_SEC:=60}"' in aws
+
+
 def test_connect_refuses_a_busy_local_port_and_never_uses_a_proxy():
     aws = AWS_SCRIPT.read_text(encoding="utf-8")
     connect = _function(aws, "cmd_connect")
