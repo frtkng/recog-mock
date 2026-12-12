@@ -37,6 +37,14 @@
 #   stop | start        stop / start the instance (start waits for the app)
 #   down --yes          terminate the instance, delete what `up` created, verify
 #   userdata            print the first-boot user-data that `up` would send
+#   ngc-key             (MVP2) read the NGC API key without echo and store it as the
+#                       SecureString parameter $NGC_KEY_PARAM; run it yourself in
+#                       an interactive terminal -- the key never appears on screen,
+#                       in arguments or in logs. `down` deletes the parameter
+#
+# Other deployments (MVP2: Cosmos 3 Nano Reasoner, see docs/mvp2/) reuse this
+# script through their own env file (RECOG_AWS_ENV=deploy/aws-mvp2.env) and the
+# HOST_*_SCRIPT / NGC_KEY_PARAM settings; the defaults are the MVP1 behaviour.
 #
 # The script never reads or prints credentials. 12-digit numbers in AWS output
 # are masked.
@@ -61,6 +69,13 @@ if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 : "${AUTO_STOP_AT:=22:00}"
 : "${AUTO_STOP_TZ:=Asia/Tokyo}"
 : "${AUTO_STOP_LATE_HOURS:=2}"
+# Host-side scripts (repository-relative) for deploy / app / smoke. Defaults: MVP1.
+: "${HOST_SETUP_SCRIPT:=scripts/ec2/setup.sh}"
+: "${HOST_APP_SCRIPT:=scripts/ec2/app.sh}"
+: "${HOST_SMOKE_SCRIPT:=scripts/ec2/smoke.sh}"
+# SSM SecureString parameter with the NGC API key (MVP2 only; empty = not used).
+# `up` lets the instance role read exactly this parameter.
+: "${NGC_KEY_PARAM:=}"
 : "${APP_USER:=ubuntu}"
 : "${REPO_URL:=https://github.com/frtkng/recog-mock.git}"
 : "${LOCAL_PORT:=7860}"
@@ -204,6 +219,11 @@ cmd_check() {
   log "subnet   : $(resolve_subnet)"
   log "SG       : ${EXISTING_SECURITY_GROUP_ID:-<create $SG_NAME, no inbound>}"
   log "profile  : ${EXISTING_INSTANCE_PROFILE:-<create $ROLE_NAME, AmazonSSMManagedInstanceCore only>}"
+  if [ -n "$NGC_KEY_PARAM" ]; then
+    log "NGC key  : $NGC_KEY_PARAM ($(aws_ ssm describe-parameters --parameter-filters "Key=Name,Values=$NGC_KEY_PARAM" \
+                    --query 'length(Parameters)' --output text | sed 's/^0$/not stored yet: run ngc-key/; s/^1$/stored/'))"
+  fi
+  log "host     : setup=$HOST_SETUP_SCRIPT app=$HOST_APP_SCRIPT smoke=$HOST_SMOKE_SCRIPT"
   log "plugin   : $(command -v session-manager-plugin || echo 'not on PATH (needed for tunnel)')"
   [ -z "$WIN_SSM_PLUGIN" ] || log "win plugin: $WIN_SSM_PLUGIN $([ -f "$WIN_SSM_PLUGIN" ] && echo present || echo MISSING)"
   log "auto-stop: $AUTO_STOP_AT $AUTO_STOP_TZ (late boot: +$AUTO_STOP_LATE_HOURS h) -> if booted now, $(autostop_preview | sed 's/^auto-stop: //')"
@@ -220,6 +240,7 @@ cmd_up() {
 
   if [ -n "$EXISTING_INSTANCE_PROFILE" ]; then
     profile="$EXISTING_INSTANCE_PROFILE"
+    [ -z "$NGC_KEY_PARAM" ] || log "note: $profile must allow ssm:GetParameter on $NGC_KEY_PARAM"
   else
     profile="$ROLE_NAME"
     log "creating IAM role + instance profile $profile (AmazonSSMManagedInstanceCore)"
@@ -231,6 +252,11 @@ cmd_up() {
     aws_ iam create-instance-profile --instance-profile-name "$profile" --tags "Key=Project,Value=$STACK" > /dev/null
     state_set PROFILE_CREATED "$profile"
     aws_ iam add-role-to-instance-profile --instance-profile-name "$profile" --role-name "$ROLE_NAME"
+    if [ -n "$NGC_KEY_PARAM" ]; then
+      log "allowing the role to read $NGC_KEY_PARAM (ssm:GetParameter on that parameter only)"
+      aws_ iam put-role-policy --role-name "$ROLE_NAME" --policy-name ngc-key-read --policy-document \
+        "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"ssm:GetParameter\",\"Resource\":\"arn:aws:ssm:$AWS_REGION:*:parameter$NGC_KEY_PARAM\"}]}"
+    fi
     sleep 10   # instance profiles take a few seconds to become usable by EC2
   fi
 
@@ -289,13 +315,38 @@ cmd_deploy() {
     die "local HEAD $ref is not on any remote branch; push it first (the instance clones $REPO_URL)"
   fi
   log "deploy $ref from $REPO_URL"
+  [ -f "$ROOT/$HOST_SETUP_SCRIPT" ] || die "no host setup script $HOST_SETUP_SCRIPT"
   ssm_exec "export REPO_URL='$REPO_URL' GIT_REF='$ref'
 export AUTO_STOP_AT='$AUTO_STOP_AT' AUTO_STOP_TZ='$AUTO_STOP_TZ' AUTO_STOP_LATE_HOURS='$AUTO_STOP_LATE_HOURS'
-$(cat "$ROOT/scripts/ec2/setup.sh")" 3600
+export AWS_REGION='$AWS_REGION' NGC_KEY_PARAM='$NGC_KEY_PARAM'
+$(cat "$ROOT/$HOST_SETUP_SCRIPT")" 3600
 }
 
-cmd_smoke() { ssm_exec "cd ~/recog-mock && scripts/ec2/smoke.sh" 3600; }
-cmd_app()   { ssm_exec "cd ~/recog-mock && scripts/ec2/app.sh $*" 900; }
+cmd_smoke() { ssm_exec "cd ~/recog-mock && $HOST_SMOKE_SCRIPT" 3600; }
+cmd_app()   { ssm_exec "cd ~/recog-mock && $HOST_APP_SCRIPT $*" 900; }
+
+# Store the NGC API key without it ever being echoed, passed as an argument
+# (visible in the process list) or written anywhere but a 0600 temp file that is
+# removed right away. CloudTrail records PutParameter without SecureString values.
+cmd_ngc_key() {
+  [ -n "$NGC_KEY_PARAM" ] || die "set NGC_KEY_PARAM in $ENV_FILE"
+  [ -t 0 ] || die "run ngc-key yourself in an interactive terminal (the key is read without echo)"
+  local key f
+  read -rsp "NGC API key for $NGC_KEY_PARAM (input hidden): " key; echo >&2
+  [ -n "$key" ] || die "empty key; nothing stored"
+  f="$(mktemp)"; chmod 600 "$f"
+  printf '%s' "$key" > "$f"; key=""
+  if ! aws_ ssm put-parameter --name "$NGC_KEY_PARAM" --type SecureString --overwrite \
+        --description "$STACK: NGC API key (nvcr.io pull and NIM model download)" \
+        --value "file://$f" > /dev/null; then
+    rm -f "$f"; die "could not store the key"
+  fi
+  rm -f "$f"
+  aws_ ssm add-tags-to-resource --resource-type Parameter --resource-id "$NGC_KEY_PARAM" \
+    --tags "Key=Project,Value=$STACK" > /dev/null || true
+  state_set NGC_PARAM_CREATED "$NGC_KEY_PARAM"
+  log "stored $NGC_KEY_PARAM (SecureString). The value is never printed; down --yes deletes it."
+}
 
 cmd_run() {
   if [ "${1:-}" = "-c" ]; then ssm_exec "$2" "${3:-3600}"
@@ -489,8 +540,15 @@ cmd_down() {
   fi
   if [ -n "$role" ]; then
     log "deleting IAM role $role"
+    aws iam delete-role-policy --role-name "$role" --policy-name ngc-key-read 2>/dev/null || true
     aws iam detach-role-policy --role-name "$role" --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore 2>/dev/null || true
     aws_ iam delete-role --role-name "$role" && state_set ROLE_CREATED ""
+  fi
+
+  local param; param="$(state_get NGC_PARAM_CREATED)"
+  if [ -n "$param" ]; then
+    log "deleting parameter $param"
+    aws_ ssm delete-parameter --name "$param" && state_set NGC_PARAM_CREATED ""
   fi
 
   log "verifying nothing tagged Project=$STACK is left"
@@ -504,6 +562,10 @@ cmd_down() {
   log "  SGs       : $n"; left=$((left + n))
   if aws iam get-role --role-name "$ROLE_NAME" > /dev/null 2>&1 && [ -z "$EXISTING_INSTANCE_PROFILE" ]; then
     log "  IAM role  : still present"; left=$((left + 1)); else log "  IAM role  : none"; fi
+  if [ -n "$NGC_KEY_PARAM" ]; then
+    n="$(aws ssm describe-parameters --parameter-filters "Key=Name,Values=$NGC_KEY_PARAM" --query 'length(Parameters)' --output text)"
+    log "  NGC param : $n"; left=$((left + n))
+  fi
   if [ "$left" -eq 0 ]; then rm -f "$STATE"; log "down: nothing left"; else die "down: $left resource(s) remain"; fi
 }
 
@@ -522,5 +584,6 @@ case "$cmd" in
   start)  cmd_start ;;
   down)   cmd_down "$@" ;;
   userdata) userdata ;;
+  ngc-key) cmd_ngc_key ;;
   *) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 2 ;;
 esac

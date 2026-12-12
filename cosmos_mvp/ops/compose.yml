@@ -1,0 +1,64 @@
+# MVP2 stack on the GPU host: Cosmos 3 Nano Reasoner NIM + the evaluation app.
+#
+# Run it through cosmos_mvp/ops/ec2/stack.sh, which sources cosmos_mvp/ops/nim.conf
+# and the host settings, reads NGC_API_KEY from SSM Parameter Store for the NIM
+# only, and supplies GIT_COMMIT / APP_UID / APP_GID. Both ports are published on
+# the host's loopback only (the security group has no inbound rules anyway); the
+# browser reaches the app over an SSM port forward, the app reaches the NIM on the
+# compose network.
+name: recog-mvp2
+
+services:
+  nim:
+    image: "${NIM_IMAGE:?set NIM_IMAGE (cosmos_mvp/ops/nim.conf)}"
+    environment:
+      # Pass-through entries (no "="): set only when exported by stack.sh.
+      - NGC_API_KEY
+      - NIM_PRECISION
+      - NIM_MODEL_PROFILE
+      - NIM_MODEL_TYPE=${NIM_MODEL_TYPE:?}
+      - NIM_MODEL_VARIANT=${NIM_MODEL_VARIANT:?}
+      # The Reasoner needs the video capability (NVDEC); do not narrow this.
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+    volumes:
+      # Model cache survives container replacement and instance stop/start.
+      - "${NIM_CACHE_DIR:?}:/opt/nim/.cache"
+    ports:
+      - "127.0.0.1:8000:8000"
+    shm_size: "16gb"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+      nofile:
+        soft: 65536
+        hard: 65536
+    restart: on-failure:2
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu, compute, utility, video]
+
+  app:
+    build:
+      context: ../..
+      dockerfile: cosmos_mvp/ops/Dockerfile
+      args:
+        GIT_COMMIT: "${GIT_COMMIT:?}"
+        APP_UID: "${APP_UID:-10001}"
+        APP_GID: "${APP_GID:-10001}"
+    image: "recog-mvp2-app:${GIT_COMMIT:?}"
+    ports:
+      - "127.0.0.1:7860:7860"
+    environment:
+      COSMOS_NIM_URL: "http://nim:8000"
+      COSMOS_NIM_IMAGE: "${NIM_IMAGE}"
+      COSMOS_NIM_IMAGE_DIGEST: "${NIM_IMAGE_DIGEST:-}"
+      COSMOS_HOST_GPU: "${HOST_GPU_INFO:-}"
+      RECOG_SCHEDULED_STOP: "${RECOG_SCHEDULED_STOP:-}"
+      GRADIO_ANALYTICS_ENABLED: "False"
+    volumes:
+      - "${MVP2_OUTPUT_DIR:?}:/app/outputs"
+    restart: on-failure:3
