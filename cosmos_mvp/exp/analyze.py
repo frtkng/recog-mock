@@ -66,6 +66,22 @@ def match_iou(a: list[list[float]], b: list[list[float]]) -> float | None:
     return round(total / max(len(a), len(b)), 4)
 
 
+def pr_counts(gt_boxes: list[list[float]], pred: list[list[float]], thr: float = 0.5) -> tuple[int, int, int]:
+    """(TP, FP, FN) with a greedy one-to-one matching at IoU >= thr."""
+    pairs = sorted(((iou(tuple(g), tuple(p)), i, j) for i, g in enumerate(gt_boxes) for j, p in enumerate(pred)),
+                   reverse=True)
+    used_g, used_p, tp = set(), set(), 0
+    for v, i, j in pairs:
+        if v < thr:
+            break
+        if i in used_g or j in used_p:
+            continue
+        used_g.add(i)
+        used_p.add(j)
+        tp += 1
+    return tp, len(pred) - tp, len(gt_boxes) - tp
+
+
 def _boxes(r: dict) -> list[list[float]]:
     return [b["bbox_orig"] for b in (r.get("grounding") or {}).get("boxes", []) if b.get("valid") and b.get("bbox_orig")]
 
@@ -110,6 +126,10 @@ def summarize_group(rs: list[dict], gt: dict, gt_key: str | None) -> dict:
         gt_boxes = scorable_gt(gt, rs[0]["image"], gt_key) if gt_key else None
         if gt_boxes is not None:
             out["gt_box_iou"] = [match_iou(gt_boxes, b) for b in out["boxes"]]
+            counts_pr = [pr_counts(gt_boxes, b) for b, s in zip(out["boxes"], st) if s in ("detected", "none_detected")]
+            out["gt_count"] = len(gt_boxes)
+            out["tp"], out["fp"], out["fn"] = (sum(c[i] for c in counts_pr) for i in range(3))
+            out["scored_repeats"] = len(counts_pr)
         return out
     norm = [(r.get("normalized") or {"value": None, "kind": "api_error"}) for r in rs]
     values = [x.get("value") for x in norm]
@@ -169,6 +189,12 @@ def by_condition(gsum: list[dict]) -> list[dict]:
             row["repeat_iou_vs_first_mean"] = round(statistics.mean(ious), 4) if ious else None
             row["repeat_iou_among_later_mean"] = round(statistics.mean(later), 4) if later else None
             row["count_varies"] = sum(g["count_min"] != g["count_max"] for g in gs)
+            scored = [g for g in gs if "tp" in g]
+            if scored:
+                tp, fp, fn = (sum(g[k] for g in scored) for k in ("tp", "fp", "fn"))
+                row.update(scored_groups=len(scored), tp=tp, fp=fp, fn=fn,
+                           precision=round(tp / (tp + fp), 4) if tp + fp else None,
+                           recall=round(tp / (tp + fn), 4) if tp + fn else None)
             row["parse_error_rate"] = round(sum(g["parse_error"] for g in gs) / row["requests"], 4)
         out.append(row)
     return out
