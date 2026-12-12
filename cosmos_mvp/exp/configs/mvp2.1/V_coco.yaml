@@ -1,0 +1,62 @@
+id: V_coco
+hypothesis: H2, H6 (validation)
+description: Independent validation on 16 COCO 2017 val street images with public annotations (not used to choose settings).
+  Object presence (VQA) and grounding of person / car / traffic light / vehicle with the MVP2 template (g1) and the revised
+  one (g3), temperature 0.0.
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: coco_170545
+  prompts: &id001
+  - person_present.b4
+  - tl_present.b4
+  - g.person.g1
+  - g.person.g3
+  - g.car.g1
+  - g.car.g3
+  - g.traffic_light.g1
+  - g.traffic_light.g3
+  - g.vehicle.g3
+- image: coco_326627
+  prompts: *id001
+- image: coco_542625
+  prompts: *id001
+- image: coco_558558
+  prompts: *id001
+- image: coco_514376
+  prompts: *id001
+- image: coco_274272
+  prompts: *id001
+- image: coco_393226
+  prompts: *id001
+- image: coco_176037
+  prompts: *id001
+- image: coco_246963
+  prompts: *id001
+- image: coco_423617
+  prompts: *id001
+- image: coco_577932
+  prompts: *id001
+- image: coco_542423
+  prompts: *id001
+- image: coco_206487
+  prompts: *id001
+- image: coco_28993
+  prompts: *id001
+- image: coco_442456
+  prompts: *id001
+- image: coco_280710
+  prompts: *id001
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

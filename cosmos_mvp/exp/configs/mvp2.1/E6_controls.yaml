@@ -1,0 +1,81 @@
+id: E6_controls
+hypothesis: H5
+description: 'Controls: re-encode (JPEG 95; also EXIF normalisation for the sideways-stored night photo), a background-only
+  tint (sky), and the unchanged original repeated.'
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4
+  - center_line_type.b4
+  - crosswalk_present.b4
+  - stop_line_present.b4
+  - g.crosswalk.g3
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - g.speed_limit_sign.g3
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+  - speed_limit_value.b4
+  - g.traffic_light.g3
+variants:
+  orig: []
+  reencode95:
+  - op: reencode
+    quality: 95
+image_variants:
+  niigata_road:
+    bg_tint:
+    - op: tint
+      box:
+      - 0.6
+      - 0.0
+      - 0.95
+      - 0.12
+      rgb:
+      - 255
+      - 200
+      - 200
+      alpha: 0.3
+  speed35:
+    bg_tint:
+    - op: tint
+      box:
+      - 0.0
+      - 0.0
+      - 0.2
+      - 0.15
+      rgb:
+      - 255
+      - 200
+      - 200
+      alpha: 0.3
+  intersection_night:
+    bg_tint:
+    - op: tint
+      box:
+      - 0.3
+      - 0.0
+      - 0.7
+      - 0.1
+      rgb:
+      - 80
+      - 40
+      - 40
+      alpha: 0.3
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

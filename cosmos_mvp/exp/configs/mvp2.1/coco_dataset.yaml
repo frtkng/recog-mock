@@ -1,0 +1,195 @@
+# COCO 2017 val images (independent validation set). Generated; do not edit by hand.
+# Fetched by `python -m cosmos_mvp.exp fetch` from http://images.cocodataset.org/val2017/<coco_id, 12 digits>.jpg
+images:
+  coco_170545:
+    file: coco/170545.jpg
+    sha256: 2ebd83983d8d2c97bbb5d4c08f998384b810c81680e99cb410201218eecb7493
+    source: http://farm4.staticflickr.com/3637/3422389948_6dd9bf9f4e_z.jpg
+    license: Attribution-ShareAlike License
+    license_url: http://creativecommons.org/licenses/by-sa/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 170545
+  coco_326627:
+    file: coco/326627.jpg
+    sha256: 1f0f26e8cae3167d096d454942cdcad12e40ce796d9d8850833313feeae0149f
+    source: http://farm2.staticflickr.com/1083/953175515_58292b60db_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 326627
+  coco_542625:
+    file: coco/542625.jpg
+    sha256: 96bcf0e82d56c029bbb5f440727dbd0daf156a14327a5a83d6fd68ba67f62712
+    source: http://farm8.staticflickr.com/7415/9089660689_e77a462f81_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 542625
+  coco_558558:
+    file: coco/558558.jpg
+    sha256: 086f62cd7533880d3feb8548e8744081e08ae5a4d27e86150528e4e78ba5b2ec
+    source: http://farm1.staticflickr.com/16/20478846_42ecd3e3ed_z.jpg
+    license: Attribution-ShareAlike License
+    license_url: http://creativecommons.org/licenses/by-sa/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 558558
+  coco_514376:
+    file: coco/514376.jpg
+    sha256: 951d0f6e435a5cafbdc7fa40f8e5f42467c0ecb2259576c7ffc2eb784e3193a7
+    source: http://farm3.staticflickr.com/2842/8750726399_6f14b42d73_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 514376
+  coco_274272:
+    file: coco/274272.jpg
+    sha256: e87ab7fa2006444ffb6f71b65a5743d33365313b30c96c8b559de7dc7891a404
+    source: http://farm9.staticflickr.com/8484/8234130537_419b91e4d8_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 274272
+  coco_393226:
+    file: coco/393226.jpg
+    sha256: 7cfb2fecb604d1f7e5429ab118ecda7fe84c296067ce8038a89e7ea8af836a0f
+    source: http://farm9.staticflickr.com/8003/7321339838_42fe225709_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 393226
+  coco_176037:
+    file: coco/176037.jpg
+    sha256: 64001499037f4314e4deb5cf0f85e9f0b06331370f1e8901bd1057b47c5ddf42
+    source: http://farm9.staticflickr.com/8046/8140155314_abf7a6c841_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 431
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 176037
+  coco_246963:
+    file: coco/246963.jpg
+    sha256: 3474d845a59fc538e5847ebc975c0a03585df38aeb3592f704163ec2e3f1256d
+    source: http://farm7.staticflickr.com/6038/5878125821_37e6cc59e9_z.jpg
+    license: Attribution-ShareAlike License
+    license_url: http://creativecommons.org/licenses/by-sa/2.0/
+    size:
+    - 640
+    - 420
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 246963
+  coco_423617:
+    file: coco/423617.jpg
+    sha256: ce5546bb400da57646e0de544763fc44c925fc5495e764083f2bcfebba5c76f0
+    source: http://farm9.staticflickr.com/8479/8195678412_8d8d906379_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 423617
+  coco_577932:
+    file: coco/577932.jpg
+    sha256: 593d4d8a69f21f4821e0bdd1d9f90e77084b31fb951090b549915a986b0633fe
+    source: http://farm5.staticflickr.com/4019/5159956078_f820c56d6f_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 543
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 577932
+  coco_542423:
+    file: coco/542423.jpg
+    sha256: d741aa1df43eb6907db785a7a3ac80fd63ec7595183d3c4a4a94795fad7bd6e5
+    source: http://farm9.staticflickr.com/8066/8238250269_f755e1f885_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 425
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 542423
+  coco_206487:
+    file: coco/206487.jpg
+    sha256: 3df6eaf2b80be894a9909549b5177958ab932776d4e8a5843c51464710284b5f
+    source: http://farm9.staticflickr.com/8010/7686978996_27b7fdfdbf_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 206487
+  coco_28993:
+    file: coco/28993.jpg
+    sha256: 9d582d15dc1a53b419f8c32253d4eb1bbe0fa20ada973e4d24e72af55b880a83
+    source: http://farm6.staticflickr.com/5006/5355925412_5e33918131_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 612
+    - 612
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 28993
+  coco_442456:
+    file: coco/442456.jpg
+    sha256: edc04913d2e51d0146a5a2a3dd6a30945ad51df77d2cd16d70a91ece69ea4f6d
+    source: http://farm9.staticflickr.com/8264/8602459939_be3c670999_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 356
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 442456
+  coco_280710:
+    file: coco/280710.jpg
+    sha256: 1a76947fe2c8d39ae21d346118c413bfe06817dda5424e3451ef870db487fe49
+    source: http://farm8.staticflickr.com/7320/9655397508_cf2472680c_z.jpg
+    license: Attribution License
+    license_url: http://creativecommons.org/licenses/by/2.0/
+    size:
+    - 640
+    - 480
+    split: validation
+    note: COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)
+    coco_id: 280710

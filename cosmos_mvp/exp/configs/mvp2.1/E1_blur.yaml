@@ -1,0 +1,59 @@
+id: E1_blur
+hypothesis: H5
+description: Gaussian blur, sigma in pixels of the original image (Pillow GaussianBlur radius = standard deviation; MVP2 blur4
+  = sigma 4).
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4
+  - center_line_type.b4
+  - crosswalk_present.b4
+  - stop_line_present.b4
+  - g.crosswalk.g3
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - g.speed_limit_sign.g3
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+  - speed_limit_value.b4
+  - g.traffic_light.g3
+variants:
+  orig: []
+  blur1:
+  - op: blur
+    sigma: 1
+  blur2:
+  - op: blur
+    sigma: 2
+  blur4:
+  - op: blur
+    sigma: 4
+  blur6:
+  - op: blur
+    sigma: 6
+  blur8:
+  - op: blur
+    sigma: 8
+  blur10:
+  - op: blur
+    sigma: 10
+  blur16:
+  - op: blur
+    sigma: 16
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

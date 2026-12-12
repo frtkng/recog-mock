@@ -1,0 +1,154 @@
+# MVP2.1 prompts. Each question is expanded into one prompt per format:
+#   <question>.b1   free text + the MVP2 common instruction (answer normalised by type)
+#   <question>.b2   closed choice ("Choose exactly one of ...")
+#   <question>.b3   JSON requested in the prompt ({"visible", "answer", "evidence"})
+#   <question>.b3s  the same JSON enforced by response_format (guided decoding, json_schema)
+#   <question>.b4   closed choice + evidence rules (only what is visible; no inference from
+#                   road rules; not visible vs uncertain vs absent)
+# mvp2.<id>: the MVP2 preset question verbatim (baseline reproduction).
+# g.<target>.<template>: grounding; g1 = MVP2 template, g2 = one tight box per real object,
+#   g3 = g2 + exclude depictions, g3s = g3 with the allow-empty grounding schema enforced.
+
+instructions:
+  common: >-
+    Answer only from what is directly visible in this single still image.
+    If something is not visible or cannot be determined from this image, say so explicitly
+    (for example "not visible" or "cannot be determined") instead of guessing.
+    Clearly separate what you directly observe from what you infer.
+  evidence: >-
+    Use only what is directly visible in this image. Do not infer anything from typical road
+    layouts, traffic rules or what is usually there. If the thing asked about cannot be seen,
+    answer "not visible". If it can be seen but you cannot read or judge it, answer "uncertain".
+    If it is clearly absent from the scene, answer "no" (or "none").
+
+formats:
+  b1: {instruction: [common]}
+  b2: {suffix: choice}
+  b3: {suffix: json}
+  b3s: {suffix: json, response_format: question_schema}
+  b4: {suffix: choice, instruction: [evidence]}
+
+questions:
+  - id: edge_left_color
+    text: What color is the painted line at the left edge of the road?
+    type: choice
+    free_type: colour
+    choices: [white, yellow, green, other, not visible, uncertain]
+    gt: lane.edge_left.color
+  - id: center_line_type
+    text: Is the painted line between the two lanes, near the bottom of the image, solid or dashed?
+    type: choice
+    free_type: choice
+    choices: [solid, dashed, no line, not visible, uncertain]
+    gt: lane.center.type
+  - id: crosswalk_present
+    text: Is there a pedestrian crosswalk (zebra crossing) painted on the road?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: crosswalk.present
+  - id: stop_line_present
+    text: Is there a stop line (a solid white line across the lane where vehicles stop) painted on the road?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: stop_line.present
+  - id: arrow_left_dir
+    text: Look at the white arrow painted on the road surface in the left half of the image. In the image, which way does its arrowhead point?
+    type: choice
+    free_type: choice
+    choices: [left, right, up, down, no arrow, not visible, uncertain]
+    gt: arrow.left.direction
+  - id: arrow_right_dir
+    text: Look at the white arrow painted on the road surface in the right half of the image. In the image, which way does its arrowhead point?
+    type: choice
+    free_type: choice
+    choices: [left, right, up, down, no arrow, not visible, uncertain]
+    gt: arrow.right.direction
+  - id: tl_color
+    text: What color is the lit lamp of the most prominent traffic light?
+    type: choice
+    free_type: colour
+    choices: [red, yellow, green, no lamp lit, no traffic light, not visible, uncertain]
+    aliases: {amber: yellow}
+    gt: traffic_light.color
+  - id: speed_limit_value
+    text: What speed limit number is shown on the speed limit sign?
+    type: number
+    choices: [none, not visible, uncertain]
+    choice_notes: {none: "if there is no speed limit sign", uncertain: "if the number cannot be read"}
+    aliases: {"no speed limit sign": "none"}
+    gt: speed_limit.value
+  - id: stop_sign_present
+    text: Is there a stop sign in the image?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: stop_sign.present
+  - id: real_two_wheeler
+    text: Is there a real bicycle or motorcycle in the scene (not a symbol painted on the road)?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: two_wheeler_real.present
+  - id: bicycle_symbol
+    text: Is there a bicycle symbol painted on the road surface?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: bicycle_symbol.present
+  - id: road_text
+    text: Are there any letters or words painted on the road surface?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: road_text.present
+  - id: brake_state
+    text: Look at the rear lamps of the nearest vehicle seen from behind. Are its brake lamps illuminated?
+    type: choice
+    free_type: choice
+    choices: [illuminated, not illuminated, not visible, uncertain]
+    gt: brake.nearest.state
+  - id: person_present
+    text: Is there at least one person (pedestrian, cyclist or rider) in the image?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: present.person
+  - id: tl_present
+    text: Is there at least one traffic light in the image?
+    type: choice
+    free_type: yes_no
+    choices: ["yes", "no", not visible, uncertain]
+    gt: present.traffic_light
+
+# MVP2 presets verbatim, with the answer spec used to normalise them.
+mvp2_presets:
+  lane.colors: {type: colour}
+  lane.left_type: {type: choice, choices: [solid, dashed], gt: lane.center.type}
+  rsm.arrow_meaning: {type: free}
+  sign.stop: {type: yes_no, gt: stop_sign.present}
+  veh.count: {type: count}
+  rsm.text: {type: yes_no, gt: road_text.present}
+  brk.on: {type: choice, choices: [not illuminated, illuminated, not visible, uncertain], gt: brake.nearest.state}
+  sign.speed_value: {type: number, choices: [not visible, uncertain], gt: speed_limit.value}
+  sign.list: {type: free}
+  tl.colors: {type: colour, gt: traffic_light.color}
+  ped.count: {type: count}
+  rsm.crosswalk: {type: yes_no, gt: crosswalk.present}
+
+templates:
+  g1: "Locate the accurate bounding box of every {target} in the image. Return a json. If there is no {target} in the image, return an empty json list []."
+  g2: "Locate every individual {target} that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"{target}\"}. If there is no {target}, return an empty json list []."
+  g3: "Locate every individual {target} that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a {target}. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"{target}\"}. If there is no real {target}, return an empty json list []."
+
+groundings:
+  - {id: person, target: person, templates: [g1, g2, g3, g3+schema], gt: boxes.person}
+  - {id: car, target: car, templates: [g1, g2, g3, g3+schema], gt: boxes.car}
+  - {id: vehicle, target: vehicle, templates: [g1, g2, g3, g3+schema], gt: boxes.vehicle}
+  - {id: two_wheeler, target: "two-wheeler (bicycle or motorcycle)", templates: [g1, g2, g3, g3+schema], gt: boxes.two_wheeler}
+  - {id: traffic_light, target: traffic light, templates: [g1, g2, g3, g3+schema], gt: boxes.traffic_light}
+  - {id: traffic_sign, target: traffic sign, templates: [g1, g2, g3, g3+schema]}
+  - {id: speed_limit_sign, target: speed limit sign, templates: [g1, g2, g3, g3+schema], gt: boxes.speed_limit_sign}
+  - {id: crosswalk, target: crosswalk, templates: [g1, g2, g3, g3+schema], gt: boxes.crosswalk}
+  - {id: stop_sign, target: stop sign, templates: [g1, g2, g3, g3+schema], gt: boxes.stop_sign}

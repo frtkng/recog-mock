@@ -16,6 +16,11 @@ services:
       - NGC_API_KEY
       - NIM_PRECISION
       - NIM_MODEL_PROFILE
+      # MVP2.1 experiment switches (stack.sh nim-env); unset = NIM default
+      - NIM_ENABLE_KV_CACHE_REUSE
+      - NIM_SPECULATIVE_METHOD
+      - NIM_ENABLE_WARMUP
+      - NIM_DISABLE_MM_PREPROCESSOR_CACHE
       - NIM_MODEL_TYPE=${NIM_MODEL_TYPE:?}
       - NIM_MODEL_VARIANT=${NIM_MODEL_VARIANT:?}
       # The Reasoner needs the video capability (NVDEC); do not narrow this.
@@ -58,6 +63,7 @@ services:
       COSMOS_NIM_IMAGE_DIGEST: "${NIM_IMAGE_DIGEST:-}"
       COSMOS_HOST_GPU: "${HOST_GPU_INFO:-}"
       RECOG_SCHEDULED_STOP: "${RECOG_SCHEDULED_STOP:-}"
+      COSMOS_NIM_CONFIG: "${COSMOS_NIM_CONFIG:-default}"
       GRADIO_ANALYTICS_ENABLED: "False"
     volumes:
       - "${MVP2_OUTPUT_DIR:?}:/app/outputs"

@@ -11,6 +11,9 @@
 #   stack.sh nim-info       NIM provenance: /v1/metadata, /v1/manifest, /v1/models, /v1/version
 #   stack.sh run CMD...     run CMD in a throw-away app container on the stack network
 #                           (CLI, tests; the NIM is http://nim:8000 there)
+#   stack.sh nim-env [K=V ...|--reset]  MVP2.1: NIM setting overrides (e.g.
+#                           NIM_ENABLE_KV_CACHE_REUSE=false); applied by the next `up`
+#   stack.sh restart-nim    recreate the NIM container (a cold start; model from the cache)
 #
 # Runs ON the host as the app user (from any directory). The NGC API key is read from
 # SSM Parameter Store (instance role) for `up` only and handed to the NIM container
@@ -25,6 +28,19 @@ set -a
 # shellcheck disable=SC1091
 . "$HOST_DIR/host.env"
 set +a
+OVERRIDES="$HOST_DIR/nim-overrides.env"
+if [ -s "$OVERRIDES" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$OVERRIDES"
+  set +a
+  COSMOS_NIM_CONFIG="$(grep -v '^#' "$OVERRIDES" | tr '\n' ' ' | sed 's/ *$//')"
+  # a precision override needs the profile pin lifted
+  if grep -q '^NIM_PRECISION=' "$OVERRIDES"; then NIM_MODEL_PROFILE=""; fi
+else
+  COSMOS_NIM_CONFIG=default
+fi
+export COSMOS_NIM_CONFIG
 for v in NIM_PRECISION NIM_MODEL_PROFILE NIM_IMAGE_DIGEST; do [ -n "${!v:-}" ] || unset "$v"; done
 GIT_COMMIT="$(git rev-parse HEAD)"
 APP_UID="$(id -u)"
@@ -99,6 +115,28 @@ case "${1:-status}" in
       echo "== GET $p"; curl -s --max-time 10 "http://127.0.0.1:8000$p"; echo
     done
     echo "== image"; docker image inspect -f '{{index .RepoDigests 0}} {{.Created}}' "$NIM_IMAGE"
+    ;;
+  nim-env)
+    shift
+    if [ "${1:-}" = "--reset" ]; then rm -f "$OVERRIDES"; echo "nim overrides cleared"; exit 0; fi
+    : > "$OVERRIDES.tmp"
+    for kv in "$@"; do
+      case "$kv" in
+        NIM_ENABLE_KV_CACHE_REUSE=*|NIM_SPECULATIVE_METHOD=*|NIM_ENABLE_WARMUP=*|NIM_DISABLE_MM_PREPROCESSOR_CACHE=*|NIM_PRECISION=*)
+          echo "$kv" >> "$OVERRIDES.tmp" ;;
+        *) echo "error: $kv is not an allowed override" >&2; rm -f "$OVERRIDES.tmp"; exit 2 ;;
+      esac
+    done
+    mv "$OVERRIDES.tmp" "$OVERRIDES"; echo "nim overrides: $(tr '\n' ' ' < "$OVERRIDES")(run: stack.sh up)"
+    ;;
+  restart-nim)
+    NGC_API_KEY="$(aws ssm get-parameter --region "$AWS_REGION" --name "$NGC_KEY_PARAM" --with-decryption \
+                   --query Parameter.Value --output text 2>/dev/null)" \
+      || { echo "error: cannot read $NGC_KEY_PARAM" >&2; exit 1; }
+    export NGC_API_KEY
+    dc up -d --force-recreate nim
+    unset NGC_API_KEY
+    echo "nim: recreated (config: $COSMOS_NIM_CONFIG); stack.sh wait-nim"
     ;;
   run)
     shift

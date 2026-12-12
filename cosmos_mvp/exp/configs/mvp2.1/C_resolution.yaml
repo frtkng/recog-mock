@@ -1,0 +1,59 @@
+id: C_resolution
+hypothesis: H3
+description: Input resized on the client to a long side of 1920 / 1280 / 640 px (LANCZOS, aspect kept). The NIM tokenises
+  32x32 px per token up to ~12.8 MP, so the originals here are not downscaled by the NIM.
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4
+  - center_line_type.b4
+  - crosswalk_present.b4
+  - stop_line_present.b4
+  - arrow_left_dir.b4
+  - arrow_right_dir.b4
+- image: seattle_street
+  prompts:
+  - bicycle_symbol.b4
+  - brake_state.b4
+  - stop_sign_present.b4
+  - g.car.g3
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - tl_color.b4
+  - brake_state.b4
+  - g.speed_limit_sign.g3
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+  - speed_limit_value.b4
+  - g.traffic_light.g3
+- image: shibuya_crossing
+  prompts:
+  - g.person.g3
+variants:
+  orig: []
+  r1920:
+  - op: resize
+    long_side: 1920
+  r1280:
+  - op: resize
+    long_side: 1280
+  r640:
+  - op: resize
+    long_side: 640
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

@@ -1,0 +1,86 @@
+id: E5_color
+hypothesis: H5
+description: 'Colour edits: lit red lamps re-coloured green; white edge line painted yellow; saturation 0. Physically crude;
+  not NuRec behaviour.'
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4
+image_variants:
+  intersection_night:
+    lamps_green:
+    - op: recolor
+      box:
+      - 0.17
+      - 0.28
+      - 0.235
+      - 0.305
+      rgb:
+      - 40
+      - 230
+      - 110
+    - op: recolor
+      box:
+      - 0.6
+      - 0.305
+      - 0.66
+      - 0.35
+      rgb:
+      - 40
+      - 230
+      - 110
+    sat0:
+    - op: saturation
+      factor: 0.0
+  niigata_road:
+    edge_yellow:
+    - op: paint
+      polygons:
+      - - - 0.165
+          - 0.838
+        - - 0.165
+          - 0.872
+        - - 0.285
+          - 0.83
+        - - 0.352
+          - 0.797
+        - - 0.352
+          - 0.776
+        - - 0.392
+          - 0.746
+        - - 0.392
+          - 0.688
+        - - 0.352
+          - 0.688
+        - - 0.352
+          - 0.738
+        - - 0.328
+          - 0.77
+        - - 0.268
+          - 0.8
+      rgb:
+      - 240
+      - 200
+      - 20
+      strength: 0.7
+    sat0:
+    - op: saturation
+      factor: 0.0
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

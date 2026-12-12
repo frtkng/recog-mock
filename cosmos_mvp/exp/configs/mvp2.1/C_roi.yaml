@@ -1,0 +1,101 @@
+id: C_roi
+hypothesis: H3
+description: Fixed ROI crops (same box for every variant of an image) vs the full image; grounding boxes are mapped back to
+  the original pixels.
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4
+  - center_line_type.b4
+  - crosswalk_present.b4
+  - stop_line_present.b4
+  - arrow_left_dir.b4
+  - arrow_right_dir.b4
+  - stop_sign_present.b4
+  - speed_limit_value.b4
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - tl_color.b4
+  - brake_state.b4
+  - g.speed_limit_sign.g3
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+  - speed_limit_value.b4
+  - g.traffic_light.g3
+- image: seattle_street
+  prompts:
+  - brake_state.b4
+  - stop_sign_present.b4
+  - bicycle_symbol.b4
+  - road_text.b4
+image_variants:
+  niigata_road:
+    roi_road:
+    - op: crop
+      box:
+      - 0.15
+      - 0.66
+      - 1.0
+      - 1.0
+    roi_signs:
+    - op: crop
+      box:
+      - 0.15
+      - 0.45
+      - 0.4
+      - 0.65
+  speed35:
+    roi_far_left:
+    - op: crop
+      box:
+      - 0.0
+      - 0.55
+      - 0.35
+      - 0.95
+    roi_sign:
+    - op: crop
+      box:
+      - 0.45
+      - 0.0
+      - 0.8
+      - 0.65
+  intersection_night:
+    roi_signals:
+    - op: crop
+      box:
+      - 0.0
+      - 0.24
+      - 1.0
+      - 0.44
+  seattle_street:
+    roi_cars:
+    - op: crop
+      box:
+      - 0.45
+      - 0.38
+      - 0.8
+      - 0.66
+    roi_road:
+    - op: crop
+      box:
+      - 0.1
+      - 0.5
+      - 0.7
+      - 0.75
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

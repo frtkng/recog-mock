@@ -1,0 +1,17 @@
+id: A1_temperature
+description: Repeatability vs temperature on the MVP2 prompts (same request 5 times back to back).
+hypothesis: H1
+params: {max_tokens: 4096, temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 0.0, repetition_penalty: 1.0, seed: 0, enable_thinking: false}
+cases:
+  - {image: niigata_road, prompts: [mvp2.lane.colors, mvp2.lane.left_type, mvp2.rsm.arrow_meaning, mvp2.sign.stop, g.traffic_sign.g1, g.crosswalk.g1]}
+  - {image: seattle_street, prompts: [mvp2.veh.count, mvp2.rsm.text, mvp2.brk.on, g.car.g1, g.two_wheeler.g1]}
+  - {image: speed35, prompts: [mvp2.sign.speed_value, mvp2.sign.list, mvp2.tl.colors, g.traffic_sign.g1]}
+  - {image: shibuya_crossing, prompts: [mvp2.ped.count, mvp2.tl.colors, g.person.g1]}
+  - {image: intersection_night, prompts: [mvp2.tl.colors, mvp2.rsm.crosswalk, g.traffic_light.g1]}
+conditions:
+  t0.0: {params: {temperature: 0.0}}
+  t0.1: {params: {temperature: 0.1}}
+  t0.3: {params: {temperature: 0.3}}
+  t0.7: {params: {temperature: 0.7}}
+repeats: 5
+order: blocked

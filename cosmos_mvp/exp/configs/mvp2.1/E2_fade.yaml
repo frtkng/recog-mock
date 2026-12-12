@@ -1,0 +1,129 @@
+id: E2_fade
+hypothesis: H5
+description: 'Lane / stop-line marking fading on niigata_road: inside a search region per marking, only the paint pixels (bright,
+  low saturation) are blended towards the local road colour; other pixels unchanged. broken = periodic bands removed (continuity
+  lost).'
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - center_line_type.b4
+  - edge_left_color.b4
+  - stop_line_present.b4
+  - mvp2.lane.left_type
+image_variants:
+  niigata_road:
+    center_fade50:
+    - op: fade
+      polygons:
+      - - - 0.468
+          - 0.845
+        - - 0.497
+          - 0.845
+        - - 0.542
+          - 0.752
+        - - 0.508
+          - 0.752
+      strength: 0.5
+      select: paint
+    center_fade80:
+    - op: fade
+      polygons:
+      - - - 0.468
+          - 0.845
+        - - 0.497
+          - 0.845
+        - - 0.542
+          - 0.752
+        - - 0.508
+          - 0.752
+      strength: 0.8
+      select: paint
+    center_removed:
+    - op: fade
+      polygons:
+      - - - 0.468
+          - 0.845
+        - - 0.497
+          - 0.845
+        - - 0.542
+          - 0.752
+        - - 0.508
+          - 0.752
+      strength: 1.0
+      select: paint
+    center_broken:
+    - op: fade
+      polygons:
+      - - - 0.468
+          - 0.845
+        - - 0.497
+          - 0.845
+        - - 0.542
+          - 0.752
+        - - 0.508
+          - 0.752
+      strength: 1.0
+      dash:
+        period_px: 90
+        duty: 0.5
+      select: paint
+    edge_fade50:
+    - op: fade
+      polygons: &id001
+      - - - 0.165
+          - 0.838
+        - - 0.165
+          - 0.872
+        - - 0.285
+          - 0.83
+        - - 0.352
+          - 0.797
+        - - 0.352
+          - 0.776
+        - - 0.392
+          - 0.746
+        - - 0.392
+          - 0.688
+        - - 0.352
+          - 0.688
+        - - 0.352
+          - 0.738
+        - - 0.328
+          - 0.77
+        - - 0.268
+          - 0.8
+      strength: 0.5
+      select: paint
+    edge_removed:
+    - op: fade
+      polygons: *id001
+      strength: 1.0
+      select: paint
+    stopline_removed:
+    - op: fade
+      polygons:
+      - - - 0.34
+          - 0.835
+        - - 0.88
+          - 0.842
+        - - 0.88
+          - 0.878
+        - - 0.34
+          - 0.872
+      strength: 1.0
+      select: paint
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

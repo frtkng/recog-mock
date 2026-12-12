@@ -4,4 +4,7 @@
 gradio==6.32.0
 pillow==13.0.0
 PyYAML==6.0.4
+# MVP2.1 experiments: background completion (inpaint) for object removal
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
 pytest==9.2.0

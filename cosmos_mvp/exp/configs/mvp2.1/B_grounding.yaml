@@ -1,0 +1,79 @@
+id: B_grounding
+hypothesis: H2
+description: Grounding prompt variants (g1 MVP2, g2 one box per real object, g3 + exclude depictions, g3s + allow-empty schema).
+  Includes targets that are absent (removed sign / crosswalk, stop sign, real two-wheeler).
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: seattle_street
+  prompts:
+  - g.two_wheeler.g1
+  - g.two_wheeler.g2
+  - g.two_wheeler.g3
+  - g.two_wheeler.g3s
+  - g.car.g1
+  - g.car.g2
+  - g.car.g3
+  - g.car.g3s
+- image: shibuya_crossing
+  prompts:
+  - g.person.g1
+  - g.person.g2
+  - g.person.g3
+  - g.person.g3s
+- image: speed35
+  prompts:
+  - g.speed_limit_sign.g1
+  - g.speed_limit_sign.g2
+  - g.speed_limit_sign.g3
+  - g.speed_limit_sign.g3s
+- image: niigata_road
+  prompts:
+  - g.crosswalk.g1
+  - g.crosswalk.g2
+  - g.crosswalk.g3
+  - g.crosswalk.g3s
+  - g.stop_sign.g1
+  - g.stop_sign.g2
+  - g.stop_sign.g3
+  - g.stop_sign.g3s
+- image: intersection_night
+  prompts:
+  - g.traffic_light.g1
+  - g.traffic_light.g2
+  - g.traffic_light.g3
+  - g.traffic_light.g3s
+image_variants:
+  speed35:
+    sign_removed:
+    - op: occlude
+      box:
+      - 0.535
+      - 0.075
+      - 0.737
+      - 0.44
+      frac: 1.0
+      mode: inpaint
+  niigata_road:
+    crosswalk_removed:
+    - op: occlude
+      box:
+      - 0.0
+      - 0.875
+      - 1.0
+      - 1.0
+      frac: 1.0
+      mode: inpaint
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

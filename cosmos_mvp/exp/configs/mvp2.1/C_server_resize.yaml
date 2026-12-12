@@ -1,0 +1,47 @@
+id: C_server_resize
+hypothesis: H3
+description: 'Probe: does the NIM accept mm_processor_kwargs.size per request (documented for the VLM NIM 1.7.0, not for 2.2.0)?
+  Compare prompt_tokens and answers.'
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - center_line_type.b4
+  - arrow_left_dir.b4
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - tl_color.b4
+- image: intersection_night
+  prompts:
+  - tl_color.b4
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+  t0.0_max1.3MP:
+    params:
+      temperature: 0.0
+    extra:
+      mm_processor_kwargs:
+        size:
+          shortest_edge: 3136
+          longest_edge: 1310720
+  t0.0_max0.4MP:
+    params:
+      temperature: 0.0
+    extra:
+      mm_processor_kwargs:
+        size:
+          shortest_edge: 3136
+          longest_edge: 409600
+repeats: 2
+order: blocked

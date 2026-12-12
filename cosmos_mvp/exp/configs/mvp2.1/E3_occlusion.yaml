@@ -1,0 +1,106 @@
+id: E3_occlusion
+hypothesis: H5
+description: Speed sign covered from the top by a fraction of its box area. black = black patch (an occluder); fill = flat
+  patch of the surrounding median colour; inpaint = OpenCV Telea background completion (closer to a natural disappearance,
+  still not NuRec).
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: speed35
+  prompts:
+  - speed_limit_value.b4
+  - g.speed_limit_sign.g3
+image_variants:
+  speed35:
+    occ10_black:
+    - op: occlude
+      box: &id001
+      - 0.535
+      - 0.075
+      - 0.737
+      - 0.44
+      frac: 0.1
+      mode: black
+    occ10_fill:
+    - op: occlude
+      box: *id001
+      frac: 0.1
+      mode: fill
+    occ10_inpaint:
+    - op: occlude
+      box: *id001
+      frac: 0.1
+      mode: inpaint
+    occ25_black:
+    - op: occlude
+      box: *id001
+      frac: 0.25
+      mode: black
+    occ25_fill:
+    - op: occlude
+      box: *id001
+      frac: 0.25
+      mode: fill
+    occ25_inpaint:
+    - op: occlude
+      box: *id001
+      frac: 0.25
+      mode: inpaint
+    occ50_black:
+    - op: occlude
+      box: *id001
+      frac: 0.5
+      mode: black
+    occ50_fill:
+    - op: occlude
+      box: *id001
+      frac: 0.5
+      mode: fill
+    occ50_inpaint:
+    - op: occlude
+      box: *id001
+      frac: 0.5
+      mode: inpaint
+    occ75_black:
+    - op: occlude
+      box: *id001
+      frac: 0.75
+      mode: black
+    occ75_fill:
+    - op: occlude
+      box: *id001
+      frac: 0.75
+      mode: fill
+    occ75_inpaint:
+    - op: occlude
+      box: *id001
+      frac: 0.75
+      mode: inpaint
+    occ100_black:
+    - op: occlude
+      box: *id001
+      frac: 1.0
+      mode: black
+    occ100_fill:
+    - op: occlude
+      box: *id001
+      frac: 1.0
+      mode: fill
+    occ100_inpaint:
+    - op: occlude
+      box: *id001
+      frac: 1.0
+      mode: inpaint
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

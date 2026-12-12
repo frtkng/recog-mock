@@ -161,9 +161,14 @@ class NimClient:
 
     # ------------------------------------------------------------- inference
     def chat(self, image: ImageInput, prompt: str, params: InferenceParams,
-             response_format: dict | None = None) -> ChatResponse:
-        """One independent request: [image, text] in a single user message."""
+             response_format: dict | None = None, extra: dict | None = None) -> ChatResponse:
+        """One independent request: [image, text] in a single user message.
+
+        ``extra``: additional top-level request fields (OpenAI ``extra_body``), e.g.
+        ``mm_processor_kwargs`` in the MVP2.1 resolution experiments."""
         fields = params.request_fields()
+        if extra:
+            fields = {**fields, **extra}
         model = self.model() or ""
         body = {
             "model": model,

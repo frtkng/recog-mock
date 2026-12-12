@@ -1,0 +1,53 @@
+# Ground truth for the MVP2 images. EVERY item here is a CANDIDATE: Claude's reading of
+# the full-resolution photo (2026-12-12). Candidates are never scored. A person sets
+# status: confirmed (and corrects value if needed) to make an item scorable.
+# Review sheet: docs/mvp2.1/gt_review.md. Boxes are pixels [x1, y1, x2, y2] of the
+# displayed (upright) image.
+images:
+  niigata_road:
+    lane.edge_left.color: {value: white, status: candidate, note: "solid white edge line; the strip left of it is painted green"}
+    lane.center.type: {value: solid, status: candidate, note: "line between the two lanes just before the stop line"}
+    crosswalk.present: {value: "yes", status: candidate}
+    stop_line.present: {value: "yes", status: candidate, note: "transverse white line at y~0.85 before the crosswalk"}
+    arrow.left.direction: {value: left, status: candidate, note: "arrow at x 0.33-0.39, y 0.78-0.80; direction as drawn in the image"}
+    arrow.right.direction: {value: right, status: candidate, note: "arrow at x 0.62-0.66, y 0.77-0.79"}
+    traffic_light.color: {value: no traffic light, status: candidate, note: "no clearly visible signal head"}
+    speed_limit.value: {value: none, status: candidate}
+    stop_sign.present: {value: "no", status: candidate, note: "a round red no-entry sign is present, not a stop sign"}
+    two_wheeler_real.present: {value: "no", status: candidate, note: "a distant small object cannot be excluded"}
+    bicycle_symbol.present: {value: "no", status: candidate}
+    road_text.present: {value: "no", status: candidate}
+    boxes.crosswalk: {value: [[0, 2408, 3648, 2736]], status: candidate}
+    boxes.stop_sign: {value: [], status: candidate}
+  seattle_street:
+    crosswalk.present: {value: "no", status: candidate}
+    stop_line.present: {value: "no", status: candidate}
+    stop_sign.present: {value: "yes", status: candidate, note: "small red octagon in the distance at x~0.52, y~0.48"}
+    two_wheeler_real.present: {value: "no", status: candidate}
+    bicycle_symbol.present: {value: "yes", status: candidate, note: "two shared-lane markings (sharrows)"}
+    road_text.present: {value: "no", status: candidate}
+    brake.nearest.state: {value: not illuminated, status: candidate, note: "parked silver sedan, lamps unlit"}
+    speed_limit.value: {value: none, status: candidate}
+    boxes.two_wheeler: {value: [], status: candidate, note: "no real bicycle/motorcycle; the painted symbol must not count"}
+  speed35:
+    speed_limit.value: {value: 35, status: candidate}
+    stop_sign.present: {value: "no", status: candidate}
+    crosswalk.present: {value: "no", status: candidate}
+    traffic_light.color: {value: green, status: candidate, note: "distant signal at x~0.016, y~0.66 shows green"}
+    brake.nearest.state: {value: uncertain, status: candidate, note: "black car's rear lamps glow red; brake vs tail lamp cannot be told"}
+    two_wheeler_real.present: {value: "no", status: candidate}
+    bicycle_symbol.present: {value: "no", status: candidate}
+    road_text.present: {value: "no", status: candidate}
+    boxes.speed_limit_sign: {value: [[1289, 130, 1764, 696]], status: candidate}
+  intersection_night:
+    traffic_light.color: {value: red, status: candidate, note: "both vehicle signals show red"}
+    crosswalk.present: {value: "yes", status: candidate}
+    speed_limit.value: {value: 50, status: candidate, note: "small round sign on the left pole"}
+    bicycle_symbol.present: {value: "yes", status: candidate}
+    two_wheeler_real.present: {value: "no", status: candidate}
+    stop_sign.present: {value: "no", status: candidate}
+    road_text.present: {value: "no", status: candidate}
+    boxes.traffic_light: {value: [[367, 1087, 497, 1160], [1318, 1190, 1404, 1325]], status: candidate}
+  shibuya_crossing:
+    crosswalk.present: {value: "yes", status: candidate}
+    two_wheeler_real.present: {value: uncertain, status: candidate}
