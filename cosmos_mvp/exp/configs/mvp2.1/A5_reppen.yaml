@@ -1,0 +1,46 @@
+id: A5_reppen
+hypothesis: H1
+description: 'Temperature 0.0 made grounding lists repeat until max_tokens (A1). Does a mild repetition_penalty or presence_penalty
+  stop it without changing VQA answers? Cases: the grounding prompts that looped or listed many boxes, plus MVP2 VQA questions.'
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - g.traffic_sign.g1
+  - mvp2.lane.colors
+  - mvp2.sign.stop
+- image: seattle_street
+  prompts:
+  - g.car.g1
+  - mvp2.brk.on
+  - mvp2.veh.count
+- image: shibuya_crossing
+  prompts:
+  - g.person.g1
+  - mvp2.ped.count
+conditions:
+  t0.0_rp1.0:
+    params:
+      temperature: 0.0
+  t0.0_rp1.05:
+    params:
+      temperature: 0.0
+      repetition_penalty: 1.05
+  t0.0_rp1.1:
+    params:
+      temperature: 0.0
+      repetition_penalty: 1.1
+  t0.0_pp0.5:
+    params:
+      temperature: 0.0
+      presence_penalty: 0.5
+repeats: 3
+order: blocked
