@@ -1,0 +1,140 @@
+"""Presets, CLI, and the static checks of the MVP2 deployment files."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from cosmos_mvp import cli
+from cosmos_mvp.config import DEFAULT_PRESETS_DIR
+from cosmos_mvp.vqa import PresetError, load_presets
+
+ROOT = Path(__file__).resolve().parents[2]
+OPS = ROOT / "cosmos_mvp" / "ops"
+
+
+# ------------------------------------------------------------------ presets
+
+def test_default_presets_cover_the_specified_categories():
+    cat = load_presets(DEFAULT_PRESETS_DIR)
+    ids = [c.id for c in cat.categories]
+    assert ids == ["pedestrians", "vehicles", "turn_signals", "brake_lights", "lane_markings",
+                   "road_markings", "traffic_signs", "traffic_lights"]
+    counts = {c.id: len(c.questions) for c in cat.categories}
+    assert counts == {"pedestrians": 9, "vehicles": 8, "turn_signals": 4, "brake_lights": 4,
+                      "lane_markings": 11, "road_markings": 10, "traffic_signs": 10, "traffic_lights": 8}
+    for c in cat.categories:
+        for q in c.questions:
+            assert cat.common_instruction in q.prompt()          # never guess, observed vs inferred
+    lamp = cat.question("sig.left_on").prompt()
+    for state in ("illuminated", "not illuminated", "not visible", "uncertain"):
+        assert state in lamp
+    assert "must not be reported as" in cat.question("brk.on").prompt()
+
+
+def test_a_new_file_adds_a_category_without_code(tmp_path):
+    (tmp_path / "a.yaml").write_text((DEFAULT_PRESETS_DIR / "vqa_presets.yaml").read_text())
+    (tmp_path / "b.yaml").write_text("categories:\n  - id: weather\n    title: Weather\n"
+                                     "    questions:\n      - {id: wx.rain, text: \"Is it raining?\"}\n")
+    cat = load_presets(tmp_path)
+    assert cat.categories[-1].id == "weather"
+    assert cat.question("wx.rain").instruction.startswith("Answer only from")
+
+
+def test_duplicate_ids_are_rejected(tmp_path):
+    (tmp_path / "a.yaml").write_text("categories:\n  - id: x\n    questions:\n      - {id: q1, text: A?}\n"
+                                     "  - id: y\n    questions:\n      - {id: q1, text: B?}\n")
+    with pytest.raises(PresetError):
+        load_presets(tmp_path)
+
+
+def test_edited_preset_becomes_free_form_but_keeps_the_common_instruction():
+    cat = load_presets(DEFAULT_PRESETS_DIR)
+    assert cat.resolve("How many pedestrians are visible?").id == "ped.count"
+    q = cat.resolve("How many pedestrians are on the left?")
+    assert q.id is None and cat.common_instruction in q.prompt()
+
+
+# ------------------------------------------------------------------ CLI
+
+def test_cli_pair_and_exit_codes(fake_url, images, tmp_path, capsys):
+    rc = cli.main(["--nim-url", fake_url, "--out", str(tmp_path / "o"), "pair", str(images["real"]),
+                   str(images["generated"]), "--targets", "person,nothing", "--preset", "ped.count",
+                   "-q", "Is it raining?", "--meta", "real.scene_id=s1"])
+    out = json.loads(capsys.readouterr().out)
+    assert rc == 0 and out["fake"] is True and out["comparison"]["both"] == 1
+    assert Path(out["zip"]).exists()
+    rc = cli.main(["--nim-url", fake_url, "--out", str(tmp_path / "o"), "single", str(images["real"]),
+                   "--targets", "error500"])
+    assert rc == 1                                           # API error reported by the exit code
+    capsys.readouterr()
+    bad = tmp_path / "x.png"
+    bad.write_text("not an image")
+    assert cli.main(["--nim-url", fake_url, "single", str(bad), "--targets", "car"]) == 2
+
+
+# ------------------------------------------------------------------ deployment files
+
+def test_nim_is_pinned_to_a_version_and_runs_the_nano_reasoner():
+    conf = dict(re.findall(r"^([A-Z_]+)=(\S*)", (OPS / "nim.conf").read_text(), re.M))
+    assert re.fullmatch(r"nvcr\.io/nim/nvidia/cosmos3:\d+\.\d+\.\d+", conf["NIM_IMAGE"])
+    assert conf["NIM_MODEL_TYPE"] == "reasoner" and conf["NIM_MODEL_VARIANT"] == "nano"
+    assert conf["NIM_IMAGE_DIGEST"] == "" or re.fullmatch(r"sha256:[0-9a-f]{64}", conf["NIM_IMAGE_DIGEST"])
+
+
+def test_compose_publishes_on_loopback_only_and_keeps_the_cache():
+    compose = (OPS / "compose.yml").read_text()
+    ports = re.findall(r'^\s+- "([^"]+:\d+:\d+)"', compose, re.M)
+    assert ports and all(p.startswith("127.0.0.1:") for p in ports)
+    assert "/opt/nim/.cache" in compose
+    assert "compute,utility,video" in compose          # the Reasoner needs NVDEC
+    assert re.search(r"^\s+- NGC_API_KEY$", compose, re.M)   # pass-through, no value in the file
+
+
+def test_ngc_key_never_lands_on_disk_or_in_arguments():
+    setup = (OPS / "ec2" / "setup.sh").read_text()
+    stack = (OPS / "ec2" / "stack.sh").read_text()
+    assert "--password-stdin" in setup and "docker logout nvcr.io" in setup
+    for text in (setup, stack):
+        assert "--with-decryption" in text
+        assert not re.search(r"echo \"?\$\{?(key|NGC_API_KEY)", text)
+    aws = (ROOT / "scripts" / "aws" / "recog-aws.sh").read_text()
+    body = re.search(r"^cmd_ngc_key\(\) \{\n(.*?)^\}", aws, re.S | re.M).group(1)
+    assert "read -rsp" in body and '--value "file://$f"' in body and 'rm -f "$f"' in body
+    assert "SecureString" in body
+
+
+def test_aws_script_keeps_mvp1_defaults_and_cleans_up_mvp2_resources():
+    aws = (ROOT / "scripts" / "aws" / "recog-aws.sh").read_text()
+    for line in (': "${HOST_SETUP_SCRIPT:=scripts/ec2/setup.sh}"', ': "${HOST_APP_SCRIPT:=scripts/ec2/app.sh}"',
+                 ': "${HOST_SMOKE_SCRIPT:=scripts/ec2/smoke.sh}"', ': "${NGC_KEY_PARAM:=}"'):
+        assert line in aws
+    down = re.search(r"^cmd_down\(\) \{\n(.*?)^\}", aws, re.S | re.M).group(1)
+    assert "delete-role-policy" in down and "delete-parameter" in down and "NGC param" in down
+    up = re.search(r"^cmd_up\(\) \{\n(.*?)^\}", aws, re.S | re.M).group(1)
+    assert '"Action\\":\\"ssm:GetParameter\\"' in up and "parameter$NGC_KEY_PARAM" in up
+
+
+def test_app_image_matches_mvp1_base_and_pins():
+    docker = (OPS / "Dockerfile").read_text()
+    mvp1 = (ROOT / "Dockerfile").read_text()
+    base = re.search(r"^FROM (\S+)$", docker, re.M).group(1)
+    assert base == re.search(r"^FROM (\S+)$", mvp1, re.M).group(1) and "@sha256:" in base
+    assert "-c constraints.txt" in docker and "RECOG_GIT_COMMIT" in docker
+    pins = {}
+    for line in (ROOT / "constraints.txt").read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "==" in line:
+            n, v = line.split("==", 1)
+            pins[re.sub(r"[-_.]+", "-", n).lower()] = v
+    for line in (ROOT / "cosmos_mvp" / "requirements.txt").read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            n, v = line.split("==", 1)
+            assert pins[re.sub(r"[-_.]+", "-", n).lower()] == v, line
+
+
+def test_mvp1_image_does_not_include_mvp2():
+    mvp1 = (ROOT / "Dockerfile").read_text()
+    assert "cosmos_mvp" not in mvp1

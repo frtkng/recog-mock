@@ -1,0 +1,7 @@
+# MVP2 app (CPU only; the model runs in the NIM container). Versions are those of
+# constraints.txt (the MVP1 image) so both stay on one verified set; the image build
+# installs with `-c constraints.txt`.
+gradio==6.32.0
+pillow==13.0.0
+PyYAML==6.0.4
+pytest==9.2.0

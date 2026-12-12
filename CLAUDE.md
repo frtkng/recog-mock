@@ -8,11 +8,23 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 
 * **目的**: 実カメラ映像と NuRec 生成映像に対する物体認識（`person`）の出力が、どれだけ一致するかを評価する。
   検出器は **RT-DETRv2-L**（`PekingU/rtdetr_v2_r50vd`、コミット SHA で固定）。用途は**オフライン評価**で、リアルタイム性は求めない。
+* **ロードマップ**（評価の段階。各段階は技術探索で、採用は検証結果を見て判断する）
+  * **MVP1（構築済み・`main`）**: RT-DETRv2-L による物体認識の一致性評価（Detection-level）。`app/`、`main.py`。
+  * **MVP2（開発中・`feature/mvp2-cosmos3-nano`）**: NVIDIA Cosmos 3 Nano Reasoner（NIM）による環境理解の一致性評価
+    （Semantic-level: 2D Grounding・VQA。静止画）。`cosmos_mvp/`、文書は `docs/mvp2/`。Cosmos の正式採用を意味しない。
+  * **MVP3（将来・未着手）**: NVIDIA Alpamayo 2 Super による走行判断の一致性評価（Behavior-level）。
 * **方針**
   * PoC。不要な機能追加・過剰なインフラ（IaC など）は入れない。AWS は AWS CLI のスクリプトのみ（[scripts/aws/](scripts/aws/)）。
   * 既存の設計・テスト・検証結果を活かす。指標の意味を変える変更は、README §3 とテストを同時に更新する。
   * 結果は**実測のみ**を記録する。想定値・仮データを実測結果として書かない。未確認事項は未確認と明記する。
   * ドキュメントは日本語。UI・コード・CSV 列名は英語。
+
+## 1.1 ブランチ・タグ運用
+
+* `main` は **MVP1 の動作確認済みベースライン**。タグ `mvp1-baseline` が AWS 検証済みの MVP1 を指す。
+* MVP2 の開発は `feature/mvp2-cosmos3-nano`（`main` から分岐）で行う。`main` への直接コミット、既存機能の削除、
+  `main` へのマージはしない。MVP2 の統合方法は技術検証の結果（docs/mvp2/ の採用判断）を見て、承認後に決める。
+* MVP1 の作業は従来どおり `dev` → 承認後 `main`。
 
 ## 2. アーキテクチャ
 
@@ -28,6 +40,9 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 * **推論は 1 回だけ**。raw スコア下限 0.05 で推論した結果をキャッシュし、UI の Confidence 閾値はそのキャッシュへのフィルタ（再推論しない）。
 * `ui.py` は Gradio の組み立てだけを行い、計算をしない。`pipeline.py` までは Gradio なしで呼べる（`scripts/smoke_test.py` が実例）。
 * モデルは起動時に 1 回ロード。ロードしたスナップショットの SHA が固定値と違えば起動しない。
+* **MVP2**（`cosmos_mvp/`）は MVP1 と独立: ブラウザ →(SSM)→ Gradio アプリ（CPU のみ・`cosmos_mvp/ops/Dockerfile`）
+  →(HTTP, `COSMOS_NIM_URL`)→ Cosmos3 NIM コンテナ（GPU）。torch に依存せず、MVP1 からは `app/metrics.py`
+  （純粋 Python）だけを変更せずに再利用する。GPU なしでの開発は `python -m cosmos_mvp.fake_nim`（出力は FAKE と明示）。
 
 ## 3. ディレクトリ構成
 
@@ -47,6 +62,9 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 | `docs/validation/` | 検証レポート（`index.html`）と証跡（`results.json`, `assets/`） |
 | `docs/aws.env.example` | 環境固有値のテンプレート。実値は git 管理外の `deploy/aws.env` |
 | `constraints.txt` | イメージ内の全 Python パッケージの固定版（Dockerfile が `-c` で使用） |
+| `cosmos_mvp/` | MVP2: NIM クライアント・Grounding 解析・VQA プリセット（`presets/*.yaml`）・比較・保存・UI・CLI・Fake NIM・テスト |
+| `cosmos_mvp/ops/` | MVP2 の運用: NIM 固定値（`nim.conf`）・compose・アプリの Dockerfile・ホスト用スクリプト・`aws-mvp2.env.example` |
+| `docs/mvp2/` | MVP2 の設計・選定理由・AWS 手順・検証結果 |
 
 ## 4. 評価指標（定義の正本は README §3）
 
@@ -59,6 +77,16 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 * **解像度が 1 画素でも違うペアでは幾何指標（IoU・中心座標差・マッチング）を算出しない。** 正規化で比較可能に見せない。
 * 符号はすべて **生成 − 実**。
 * 時刻対応は CFR・同期済みを前提とし（検証しない）、前提を UI と manifest に必ず表示する。
+
+### 4.1 MVP2 の約束事
+
+* **Fake NIM の出力を Cosmos の推論結果として扱わない。** 画面（赤帯）・保存画像（赤帯）・manifest（`"fake": true`）で必ず区別する。
+* 実画像と生成画像は**独立に**推論する（1 リクエスト = 画像 1 枚 + プロンプト 1 つ、会話履歴なし）。同じモデル・プロンプト・パラメータ。
+* Grounding の座標は 0〜1000 正規化 → 元画像の画素に変換。範囲外は変換せず無効として残す。**Confidence を作らない。**
+* 未検出（`none_detected`）・不存在の回答（`absent_answer`）・回答不能（`unable`）・解析エラー・API エラーを区別する。
+* 幾何比較は MVP1 と同じ規則（解像度が同じときだけ、1 対 1 のときだけ IoU、符号は生成 − 実）。VQA は自動採点しない。
+* NIM はタグ固定（`latest` 禁止、`cosmos_mvp/ops/nim.conf`）。NGC API キーは利用者が `recog-aws.sh ngc-key` で
+  SSM Parameter Store に保存し、チャット・Git・ログ・コマンド引数に出さない。
 
 ## 5. 守るべき設計上の制約
 
@@ -78,7 +106,7 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt -c constraints.txt \
   --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple   # CPU 環境
-python -m pytest -q -o addopts=""            # 全テスト（GPU 不要）
+python -m pytest -q -o addopts=""            # 全テスト（GPU 不要。testpaths = tests と cosmos_mvp/tests）
 python scripts/prepare_smoke_samples.py && python scripts/smoke_test.py --device cpu   # CPU スモーク
 ```
 

@@ -1,0 +1,134 @@
+# VQA question presets for MVP2 (docs/mvp2/design.md section "Presets").
+#
+# Add categories / questions here, or drop another *.yaml file with the same layout
+# into this directory (or into COSMOS_PRESETS_DIR): files are loaded in name order,
+# no code change needed. Question ids must be unique across all files.
+#
+#   common_instruction  appended to every question
+#   categories[].instruction   appended after the common one for that category
+#
+# Questions stay in English (UI / code language of the project).
+version: 1
+
+common_instruction: >-
+  Answer only from what is directly visible in this single still image.
+  If something is not visible or cannot be determined from this image, say so explicitly
+  (for example "not visible" or "cannot be determined") instead of guessing.
+  Clearly separate what you directly observe from what you infer.
+
+categories:
+  - id: pedestrians
+    title: "A. Pedestrians"
+    questions:
+      - {id: ped.visible, text: "Are there any pedestrians visible in the image?"}
+      - {id: ped.count, text: "How many pedestrians are visible?"}
+      - {id: ped.lane_position, text: "Where is each pedestrian located relative to the ego lane?"}
+      - {id: ped.distance, text: "Estimate the distance to the nearest pedestrian in meters."}
+      - {id: ped.in_path, text: "Are any pedestrians in or near the ego vehicle's path?"}
+      - {id: ped.occluded, text: "Are any pedestrians partially occluded?"}
+      - {id: ped.posture, text: "Describe the visible posture and apparent activity of each pedestrian."}
+      - {id: ped.pose_class, text: "Are any pedestrians standing, walking, sitting, or lying down?"}
+      - {id: ped.artifacts, text: "Are any pedestrians blurred, distorted, or partially missing?"}
+
+  - id: vehicles
+    title: "B. Vehicles"
+    questions:
+      - {id: veh.count, text: "How many vehicles are visible?"}
+      - {id: veh.types, text: "What types of vehicles are visible?"}
+      - {id: veh.ego_lane_ahead, text: "Is there a vehicle in the ego lane ahead?"}
+      - {id: veh.distance, text: "Estimate the distance to the nearest vehicle ahead in meters."}
+      - {id: veh.lane_position, text: "Where is each nearby vehicle located relative to the ego lane?"}
+      - {id: veh.occluded, text: "Are any vehicles partially occluded?"}
+      - {id: veh.contours, text: "Are the shapes and contours of the vehicles clearly visible?"}
+      - {id: veh.artifacts, text: "Are any vehicles blurred, distorted, or partially missing?"}
+
+  - id: turn_signals
+    title: "B-1. Turn signals"
+    instruction: >-
+      Describe only the lamp state visible in this single image; blinking cannot be observed
+      in a still image. For each lamp use one of: illuminated, not illuminated, not visible,
+      uncertain. "not visible" or "uncertain" must not be reported as "not illuminated".
+    questions:
+      - {id: sig.visible, text: "Are the turn signal lamps of the nearest vehicle clearly visible?"}
+      - {id: sig.left_on, text: "Is the left turn signal lamp of the nearest vehicle illuminated in this image?"}
+      - {id: sig.right_on, text: "Is the right turn signal lamp of the nearest vehicle illuminated in this image?"}
+      - {id: sig.each_vehicle, text: "For each nearby vehicle, describe the visible illumination state of its left and right turn signal lamps."}
+
+  - id: brake_lights
+    title: "B-2. Brake lights"
+    instruction: >-
+      Describe only the lamp state visible in this single image; actual braking cannot be
+      confirmed from a still image. For each lamp use one of: illuminated, not illuminated,
+      not visible, uncertain. "not visible" or "uncertain" must not be reported as
+      "not illuminated".
+    questions:
+      - {id: brk.visible, text: "Are the brake lights of the vehicle ahead clearly visible?"}
+      - {id: brk.on, text: "Do the brake lights of the vehicle ahead appear to be illuminated in this image?"}
+      - {id: brk.chmsl, text: "Is the center high-mounted stop lamp visible and illuminated?"}
+      - {id: brk.vs_tail, text: "Can the brake lights be distinguished from the tail lights?"}
+
+  - id: lane_markings
+    title: "C. Lane markings"
+    instruction: >-
+      Distances and positions are rough visual estimates, not measurements; say so and give
+      a range when unsure.
+    questions:
+      - {id: lane.visible, text: "Are the left and right ego-lane boundaries visible?"}
+      - {id: lane.left_type, text: "Is the left ego-lane boundary solid or dashed?"}
+      - {id: lane.right_type, text: "Is the right ego-lane boundary solid or dashed?"}
+      - {id: lane.colors, text: "What colors are the left and right ego-lane boundaries?"}
+      - {id: lane.degraded, text: "Are there any faded, blurred, or missing lane markings?"}
+      - {id: lane.gaps, text: "Are there any unexpected gaps or discontinuities in the lane markings?"}
+      - {id: lane.left_range, text: "How far ahead is the left ego-lane boundary visibly identifiable?"}
+      - {id: lane.left_offset, text: "Estimate the lateral distance in meters from the ego vehicle center to the left ego-lane boundary."}
+      - {id: lane.right_offset, text: "Estimate the lateral distance in meters from the ego vehicle center to the right ego-lane boundary."}
+      - {id: lane.left_profile, text: "Estimate the lateral position of the left ego-lane boundary at 10, 20, and 30 meters ahead."}
+      - {id: lane.width, text: "Estimate the width of the ego lane in meters."}
+
+  - id: road_markings
+    title: "D. Road surface markings"
+    instruction: >-
+      Distances are rough visual estimates, not measurements.
+    questions:
+      - {id: rsm.list, text: "What road surface markings are visible in this image?"}
+      - {id: rsm.crosswalk, text: "Is there a pedestrian crosswalk ahead?"}
+      - {id: rsm.stop_line, text: "Is there a stop line ahead?"}
+      - {id: rsm.arrows, text: "Are there any directional arrows painted on the road surface?"}
+      - {id: rsm.arrow_meaning, text: "What do the visible directional arrows indicate?"}
+      - {id: rsm.text, text: "Are there any numbers, letters, or symbols painted on the road surface?"}
+      - {id: rsm.degraded, text: "Are any road surface markings faded, blurred, distorted, or partially missing?"}
+      - {id: rsm.stripes, text: "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?"}
+      - {id: rsm.crosswalk_distance, text: "Estimate the distance to the nearest pedestrian crosswalk in meters."}
+      - {id: rsm.stop_line_distance, text: "Estimate the distance to the nearest stop line in meters."}
+
+  - id: traffic_signs
+    title: "E. Traffic signs"
+    instruction: >-
+      Report text and numbers only as far as they are legible; write "unreadable" otherwise.
+      Distances are rough visual estimates, not measurements.
+    questions:
+      - {id: sign.list, text: "What traffic signs are visible in this image?"}
+      - {id: sign.count, text: "How many traffic signs are visible?"}
+      - {id: sign.speed_present, text: "Is there a speed limit sign?"}
+      - {id: sign.speed_value, text: "What speed limit is indicated by the visible sign?"}
+      - {id: sign.stop, text: "Is there a stop sign?"}
+      - {id: sign.prohibited, text: "Are there any signs indicating prohibited turns or directions?"}
+      - {id: sign.content, text: "What symbols, numbers, or text are visible on each traffic sign?"}
+      - {id: sign.clarity, text: "Are the traffic signs clearly visible and identifiable?"}
+      - {id: sign.artifacts, text: "Are any traffic signs blurred, distorted, partially missing, or unreadable?"}
+      - {id: sign.distance, text: "Estimate the distance to the nearest visible traffic sign in meters."}
+
+  - id: traffic_lights
+    title: "F. Traffic lights"
+    instruction: >-
+      Report only colors that are visibly lit in this image; use "not visible" or "uncertain"
+      when the lit color cannot be seen. Distances are rough visual estimates.
+    questions:
+      - {id: tl.visible, text: "Are there any traffic lights visible in this image?"}
+      - {id: tl.count, text: "How many traffic lights are visible?"}
+      - {id: tl.colors, text: "What is the visible color of each traffic light?"}
+      - {id: tl.arrows, text: "Are there any illuminated directional arrows?"}
+      - {id: tl.ego, text: "Which traffic light appears to control the ego lane?"}
+      - {id: tl.distinguishable, text: "Are the illuminated colors of the traffic lights clearly distinguishable?"}
+      - {id: tl.artifacts, text: "Are any traffic lights blurred, distorted, or partially missing?"}
+      - {id: tl.distance, text: "Estimate the distance to the nearest visible traffic light in meters."}
