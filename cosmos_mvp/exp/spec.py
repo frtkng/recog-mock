@@ -86,7 +86,11 @@ def _expand_questions(data: dict, instr: dict) -> list[Prompt]:
             keys = [keys] if isinstance(keys, str) else keys
             parts = [q["text"].strip()]
             if f.get("suffix") == "choice":
-                parts.append(_choice_text(q))
+                ct = _choice_text(q)
+                if "think" in keys:   # do not contradict the <think>/<answer> format
+                    ct = ct.replace("Answer with that option only.", "Put only that option inside <answer>.")
+                    ct = ct.replace("Answer with the number only.", "Put only the number inside <answer>.")
+                parts.append(ct)
             elif f.get("suffix") == "json":
                 parts.append(_json_text(q))
             text = " ".join(parts)

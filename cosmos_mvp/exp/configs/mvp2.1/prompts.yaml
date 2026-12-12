@@ -23,7 +23,7 @@ instructions:
     answer "not visible". If it can be seen but you cannot read or judge it, answer "uncertain".
     If it is clearly absent from the scene, answer "no" (or "none").
 
-  think: >-
+  think: |-
     Answer the question in the following format: <think>
     your reasoning
     </think>
