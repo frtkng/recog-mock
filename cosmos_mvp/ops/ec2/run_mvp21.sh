@@ -30,7 +30,7 @@ for step in $STEPS; do
     a4specoff) nim NIM_SPECULATIVE_METHOD=none; run A4_restart --label specoff ;;
     default)   nim default ;;
     bcd)       for e in C_server_resize B_vqa_formats B_grounding C_resolution C_roi D_thinking; do run "$e" --label default; done ;;
-    e)         for e in E1_blur E2_fade E3_occlusion E5_color E6_controls; do run "$e" --label default; done ;;
+    e)         for e in E1_blur E1b_blur_g1 E2_fade E3_occlusion E5_color E6_controls; do run "$e" --label default; done ;;
     v)         run V_coco --label default ;;
     *) echo "unknown step $step" >&2; exit 2 ;;
   esac

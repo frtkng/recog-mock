@@ -1,7 +1,8 @@
 id: E6_controls
 hypothesis: H5
 description: 'Controls: re-encode (JPEG 95; also EXIF normalisation for the sideways-stored night photo), a background-only
-  tint (sky), and the unchanged original repeated.'
+  tint (sky), and the unchanged original repeated. Grounding uses the MVP2 template g1 (g3 returned [] for objects that are
+  present; see E1_blur / B_grounding).'
 params:
   max_tokens: 4096
   temperature: 0.7
@@ -18,16 +19,16 @@ cases:
   - center_line_type.b4
   - crosswalk_present.b4
   - stop_line_present.b4
-  - g.crosswalk.g3
+  - g.crosswalk.g1
 - image: speed35
   prompts:
   - speed_limit_value.b4
-  - g.speed_limit_sign.g3
+  - g.speed_limit_sign.g1
 - image: intersection_night
   prompts:
   - tl_color.b4
   - speed_limit_value.b4
-  - g.traffic_light.g3
+  - g.traffic_light.g1
 variants:
   orig: []
   reencode95:

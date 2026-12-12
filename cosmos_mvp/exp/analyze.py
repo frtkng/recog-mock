@@ -157,6 +157,8 @@ def summarize(results: list[dict], gt: dict, prompts_meta: dict | None = None) -
     for key, rs in sorted(groups.items()):
         exp, label, image, variant, prompt, cond = key
         gt_key = (prompts_meta or {}).get(prompt, {}).get("gt")
+        if gt_key is None and prompt.startswith("rtdetr."):
+            gt_key = "boxes." + prompt.split(".", 1)[1]     # experiment F: RT-DETR class groups
         s = summarize_group(rs, gt, gt_key)
         gsum.append({"experiment": exp, "label": label, "image": image, "variant": variant, "prompt": prompt,
                      "condition": cond, "kind": rs[0]["kind"], "prompt_format": rs[0].get("prompt_format", ""), **s})

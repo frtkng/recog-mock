@@ -1,6 +1,7 @@
 id: D_thinking
 hypothesis: H4
-description: Native thinking off vs on (chat_template_kwargs.enable_thinking, budget 512) at temperature 0.0.
+description: Native thinking off vs on (chat_template_kwargs.enable_thinking, budget 512) at temperature 0.0. Grounding uses
+  the MVP2 template g1 (g3 returned [] for objects that are present; see E1_blur / B_grounding).
 params:
   max_tokens: 4096
   temperature: 0.7
@@ -24,21 +25,21 @@ cases:
   - bicycle_symbol.b4
   - brake_state.b4
   - stop_sign_present.b4
-  - g.car.g3
+  - g.car.g1
 - image: speed35
   prompts:
   - speed_limit_value.b4
   - tl_color.b4
   - brake_state.b4
-  - g.speed_limit_sign.g3
+  - g.speed_limit_sign.g1
 - image: intersection_night
   prompts:
   - tl_color.b4
   - speed_limit_value.b4
-  - g.traffic_light.g3
+  - g.traffic_light.g1
 - image: shibuya_crossing
   prompts:
-  - g.person.g3
+  - g.person.g1
 conditions:
   t0.0_off:
     params:

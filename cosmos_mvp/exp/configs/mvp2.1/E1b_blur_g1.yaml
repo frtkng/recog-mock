@@ -1,0 +1,51 @@
+id: E1b_blur_g1
+hypothesis: H5
+description: E1 grounding repeated with the MVP2 template g1 (E1 used g3, which returned [] even for the unblurred original).
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - g.crosswalk.g1
+- image: speed35
+  prompts:
+  - g.speed_limit_sign.g1
+- image: intersection_night
+  prompts:
+  - g.traffic_light.g1
+variants:
+  orig: []
+  blur1:
+  - op: blur
+    sigma: 1
+  blur2:
+  - op: blur
+    sigma: 2
+  blur4:
+  - op: blur
+    sigma: 4
+  blur6:
+  - op: blur
+    sigma: 6
+  blur8:
+  - op: blur
+    sigma: 8
+  blur10:
+  - op: blur
+    sigma: 10
+  blur16:
+  - op: blur
+    sigma: 16
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked

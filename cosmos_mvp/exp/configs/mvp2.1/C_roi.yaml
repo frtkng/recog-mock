@@ -1,7 +1,7 @@
 id: C_roi
 hypothesis: H3
 description: Fixed ROI crops (same box for every variant of an image) vs the full image; grounding boxes are mapped back to
-  the original pixels.
+  the original pixels. Grounding uses the MVP2 template g1 (g3 returned [] for objects that are present; see E1_blur / B_grounding).
 params:
   max_tokens: 4096
   temperature: 0.7
@@ -27,12 +27,12 @@ cases:
   - speed_limit_value.b4
   - tl_color.b4
   - brake_state.b4
-  - g.speed_limit_sign.g3
+  - g.speed_limit_sign.g1
 - image: intersection_night
   prompts:
   - tl_color.b4
   - speed_limit_value.b4
-  - g.traffic_light.g3
+  - g.traffic_light.g1
 - image: seattle_street
   prompts:
   - brake_state.b4
