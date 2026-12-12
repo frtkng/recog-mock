@@ -115,7 +115,8 @@ def status_markdown(run: dict) -> str:
 
 
 def _image(run_dir: Path, run: dict, role: str) -> str | None:
-    rel = (run.get("artifacts") or {}).get(f"{role}_annotated")
+    arts = run.get("artifacts") or {}
+    rel = arts.get(f"{role}_preview") or arts.get(f"{role}_annotated")
     return str(run_dir / rel) if rel else None
 
 

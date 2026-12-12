@@ -146,7 +146,8 @@ def test_saved_run_has_manifest_csv_images_zip_and_reloads_as_saved(settings, im
     assert m["request"]["params"]["temperature"] == 0.7
     assert m["images"]["real"]["sha256"] == imgs["real"].sha256
     assert m["results"]["real"]["grounding"][0]["response"]["body"]["model"]   # raw response kept
-    for name in ("boxes.csv", "vqa.csv", "comparison.csv", "raw_responses.jsonl", "images/real_annotated.png"):
+    for name in ("boxes.csv", "vqa.csv", "comparison.csv", "raw_responses.jsonl", "images/real_annotated.png",
+                 "images/real_preview.jpg"):
         assert (d / name).exists(), name
     with zipfile.ZipFile(d / f"{run['run_id']}.zip") as z:
         assert f"{run['run_id']}/manifest.json" in z.namelist()
@@ -193,3 +194,27 @@ def test_exif_rotated_jpeg_uses_the_displayed_size_and_orientation():
         assert out.size == (200, 400)
         r, g, b = out.convert("RGB").getpixel((100, 10))
         assert r > 200 and g < 60                      # the strip is now at the top
+
+
+def test_backend_records_the_selected_profile_not_the_whole_manifest(fake_url, monkeypatch):
+    import yaml
+    client = NimClient(fake_url, timeout_s=10)
+    doc = {"release": "2.2.0", "profiles": [{"id": "p1", "tags": {"precision": "fp8"}},
+                                            {"id": "p2", "tags": {"precision": "bf16"}}]}
+    raw = json.dumps({"manifest_file": yaml.safe_dump(doc)}).encode()
+    calls = []
+    real_request = client._request
+
+    def fake_request(method, path, payload, timeout):
+        if path == "/v1/manifest":
+            calls.append(path)
+            return 200, raw, 0.0, None
+        return real_request(method, path, payload, timeout)
+
+    monkeypatch.setattr(client, "_request", fake_request)
+    info = client.profile({"selectedModelProfileId": "p1"}, {"release": "2.2.0"})
+    assert info["selected_profile_tags"] == {"precision": "fp8"} and info["release"] == "2.2.0"
+    assert info["manifest_bytes"] == len(raw) and len(info["manifest_sha256"]) == 64
+    client.profile({"selectedModelProfileId": "p1"}, {"release": "2.2.0"})
+    assert calls == ["/v1/manifest"]                     # fetched once per NIM start
+    assert "manifest" not in client.describe().to_dict()  # never the whole document

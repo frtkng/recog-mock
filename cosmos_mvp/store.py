@@ -13,9 +13,12 @@ import re
 import zipfile
 from pathlib import Path
 
+from PIL import Image
+
 from .images import PALETTE, ImageInput, draw_boxes
 
 FAKE_BANNER = "FAKE NIM - test output, no model"
+PREVIEW_MAX = 1600
 _RUN_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}$")
 
 
@@ -82,9 +85,17 @@ def save_run(run: dict, images: dict[str, ImageInput], out_dir: str | Path) -> P
     artifacts = {}
     for role, img in images.items():
         name = f"images/{role}_annotated.png"
-        (d / name).write_bytes(annotate(img, run["results"][role]["grounding"], run["request"]["targets"],
-                                        0, run["fake"]))
+        png = annotate(img, run["results"][role]["grounding"], run["request"]["targets"], 0, run["fake"])
+        (d / name).write_bytes(png)
         artifacts[f"{role}_annotated"] = name
+        # The page shows a small JPEG (full-size PNGs are several MB each over the SSM tunnel);
+        # the lossless PNG stays in the run directory and the zip.
+        preview = f"images/{role}_preview.jpg"
+        with Image.open(io.BytesIO(png)) as im:
+            im = im.convert("RGB")
+            im.thumbnail((PREVIEW_MAX, PREVIEW_MAX))
+            im.save(d / preview, format="JPEG", quality=85)
+        artifacts[f"{role}_preview"] = preview
     with (d / "raw_responses.jsonl").open("w", encoding="utf-8") as f:
         for role, res in run["results"].items():
             for item in res["grounding"] + res["vqa"]:

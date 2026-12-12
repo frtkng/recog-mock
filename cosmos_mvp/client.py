@@ -8,6 +8,7 @@ host for the app and a GPU host for the NIM possible.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 import urllib.error
@@ -49,7 +50,7 @@ class BackendInfo:
     fake: bool
     model: str | None
     metadata: dict | None
-    manifest: dict | None
+    profile: dict | None      # selected profile id + tags, and the size / SHA-256 of /v1/manifest
     version: dict | None
     models: dict | None
     error: str | None = None
@@ -73,6 +74,7 @@ class NimClient:
         # must not leave it.
         self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         self._model: str | None = None
+        self._profile_cache: tuple[tuple, dict] | None = None
 
     # ------------------------------------------------------------- plumbing
     def _request(self, method: str, path: str, payload: dict | None, timeout: float):
@@ -115,8 +117,8 @@ class NimClient:
         if err and status is None:
             return BackendInfo(self.base_url, False, False, False, None, None, None, None, None, error=err)
         _, metadata, _ = self.get_json("/v1/metadata")
-        _, manifest, _ = self.get_json("/v1/manifest")
         _, version, _ = self.get_json("/v1/version")
+        profile = self.profile(metadata, version)
         model = None
         try:
             model = models["data"][0]["id"]  # type: ignore[index]
@@ -124,7 +126,33 @@ class NimClient:
             pass
         fake = bool(isinstance(metadata, dict) and metadata.get("fake") is True) or "FAKE" in (model or "")
         self._model = model
-        return BackendInfo(self.base_url, True, self.ready(), fake, model, metadata, manifest, version, models)
+        return BackendInfo(self.base_url, True, self.ready(), fake, model, metadata, profile, version, models)
+
+    def profile(self, metadata: dict | None, version: dict | None) -> dict:
+        """The selected profile from /v1/manifest, fetched once per NIM start.
+
+        /v1/manifest lists every profile of the image (9.2 MB for cosmos3:2.2.0), so only
+        the selected profile's tags plus the size and SHA-256 of the full document are kept
+        (recording it whole made every manifest.json 9 MB and the UI slow; 2026-12-12)."""
+        selected = (metadata or {}).get("selectedModelProfileId")
+        key = (selected, json.dumps(version, sort_keys=True))
+        if self._profile_cache and self._profile_cache[0] == key:
+            return self._profile_cache[1]
+        status, raw, _, err = self._request("GET", "/v1/manifest", None, 60)
+        info: dict = {"selected_profile_id": selected}
+        if err or status != 200:
+            info["error"] = f"/v1/manifest: {err[1] if err else f'HTTP {status}'}"
+        else:
+            info.update(manifest_bytes=len(raw), manifest_sha256=hashlib.sha256(raw).hexdigest())
+            try:
+                import yaml   # PyYAML: an app dependency (presets)
+                doc = yaml.safe_load(json.loads(raw)["manifest_file"])
+                info["release"] = doc.get("release")
+                info["selected_profile_tags"] = next(p["tags"] for p in doc["profiles"] if p["id"] == selected)
+            except Exception as exc:  # noqa: BLE001 - recorded, not fatal
+                info["error"] = f"selected profile not found in /v1/manifest: {type(exc).__name__}"
+        self._profile_cache = (key, info)
+        return info
 
     def model(self) -> str | None:
         if self._model is None:
