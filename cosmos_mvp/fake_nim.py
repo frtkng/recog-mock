@@ -16,6 +16,7 @@ tests reach every parse status without a GPU:
   "error500" / "error422"    -> HTTP 500 / 422          (api_error)
   "slow"                     -> sleeps 2 s
   "two"                      -> two boxes
+  "truncate"                 -> an unfinished box list, finish_reason "length" (truncated)
   otherwise                  -> one box derived from the image hash (stable per image)
 
   python -m cosmos_mvp.fake_nim --port 8000
@@ -75,6 +76,11 @@ def answer(body: dict) -> tuple[int, dict | str]:
             content = f"{MARK} Here are some boxes, roughly in the middle."
         elif "pixels" in low:
             content = json.dumps([{"bbox_2d": [100, 200, 1500, 900], "label": target}])
+        elif "truncate" in low:
+            content = "[" + ", ".join([json.dumps({"bbox_2d": [a, b, a + 10, b + 10], "label": target})] * 50)
+            return 200, {"id": "chatcmpl-fake", "object": "chat.completion", "created": int(time.time()), "model": MODEL_ID,
+                         "choices": [{"index": 0, "message": {"role": "assistant", "content": content},
+                                      "finish_reason": "length"}], "usage": {"completion_tokens": 4096}}
         elif "two" in low:
             content = json.dumps([{"bbox_2d": [a, b, a + 200, b + 300], "label": target},
                                   {"bbox_2d": [a + 250, b, a + 400, b + 250], "label": target}])

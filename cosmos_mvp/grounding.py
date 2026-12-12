@@ -50,6 +50,7 @@ STATUSES = {
     "absent_answer": "no JSON; the text says the object is not there (keyword heuristic)",
     "unable": "no JSON; the text says it cannot tell (keyword heuristic)",
     "parse_error": "no usable JSON / no valid box in the answer",
+    "truncated": "the output hit max_tokens, so the JSON is incomplete (boxes kept for inspection, not counted)",
     "api_error": "the request failed (connection, timeout, HTTP error)",
 }
 BOX_KEYS = ("bbox_2d", "bbox", "box", "bounding_box")

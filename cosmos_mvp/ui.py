@@ -271,7 +271,8 @@ def build_ui(settings: Settings, client: NimClient | None = None, catalog: Prese
                 p_cmp = gr.Dataframe(headers=CMP_HEADERS, label="Grounding comparison (generated − real)",
                                      interactive=False, wrap=True, elem_id="pair-comparison")
                 p_vqa = gr.Dataframe(headers=VQA2_HEADERS, label="VQA answers side by side", interactive=False,
-                                     wrap=True, elem_id="pair-vqa")
+                                     wrap=True, elem_id="pair-vqa",
+                                     column_widths=["4%", "9%", "17%", "28%", "28%", "5%", "5%", "4%"])
                 with gr.Accordion("Boxes (pixels of each original image)", open=False):
                     p_boxes = gr.Dataframe(headers=BOX_HEADERS, interactive=False, wrap=True, elem_id="pair-boxes")
                 with gr.Accordion("Raw requests / responses", open=False):

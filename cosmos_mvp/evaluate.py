@@ -92,8 +92,10 @@ def ground(client: NimClient, image: ImageInput, target: str, req: EvalRequest) 
         item.update(status=parsed.status, detail=parsed.detail, answer=answer,
                     reasoning=resp.reasoning_content or reasoning or None,
                     boxes=[b.__dict__ for b in parsed.boxes])
-        if resp.finish_reason == "length" and parsed.status != "detected":
-            item["detail"] += " (output truncated at max_tokens)"
+        if resp.finish_reason == "length":
+            # Observed on AWS: a repetitive box list ran into max_tokens and the first complete
+            # object was parsed as "1 box". An incomplete answer is never counted.
+            item.update(status="truncated", detail=f"output hit max_tokens; parsed so far: {parsed.status}, {parsed.detail}")
     item["response"] = resp.to_dict()
     return item
 

@@ -1,0 +1,283 @@
+{
+  "started": "2026-12-12T13:22:59+0900",
+  "steps": [
+    {
+      "name": "home",
+      "title": "page loads; backend banner says what answers",
+      "checks": [
+        {
+          "check": "banner shows FAKE NIM",
+          "ok": true,
+          "detail": "🟥 FAKE NIM — test responses, no model is running (FAKE-cosmos3-nano-reasoner)\n\nResults are marked fake in the page, the images and the manifest. Never report them as Cosmos results."
+        },
+        {
+          "check": "auto-stop time is shown",
+          "ok": true,
+          "detail": "⏻ This instance powers itself off at 2026-12-12 22:00 JST. Save your results before then."
+        }
+      ],
+      "timings": {},
+      "notes": {},
+      "screenshots": [
+        "01_home.png"
+      ]
+    },
+    {
+      "name": "presets",
+      "title": "choose a category, add questions, edit one",
+      "checks": [
+        {
+          "check": "category lists its questions",
+          "ok": true,
+          "detail": "10 questions"
+        },
+        {
+          "check": "selected presets were added",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "free-form question appended",
+          "ok": true,
+          "detail": "Is there a speed limit sign?\nWhat speed limit is indicated by the visible sign?\nIs the sign partially hidden by another object?"
+        }
+      ],
+      "timings": {},
+      "notes": {},
+      "screenshots": [
+        "02_presets.png"
+      ]
+    },
+    {
+      "name": "pair_same_size",
+      "title": "real vs gen.jpg",
+      "checks": [
+        {
+          "check": "new inference run",
+          "ok": true,
+          "detail": "New inference run.\n\n🟥 FAKE NIM output — not a model result.\n\nRun 20261212-042302-65c01a · 2026-12-12T04:23:02Z · backend: FAKE NIM (no model, test responses): FAKE-cosmos3-nano-reasoner · total 0.104 s · app 675e17afb8ce\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen.jpg 2400×1600 s"
+        },
+        {
+          "check": "fake marking matches the backend",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "no resolution warning for same-size images",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "pair-real-image rendered",
+          "ok": true,
+          "detail": "{'width': 2400, 'height': 1600}"
+        },
+        {
+          "check": "pair-gen-image rendered",
+          "ok": true,
+          "detail": "{'width': 2400, 'height': 1600}"
+        },
+        {
+          "check": "comparison table lists both targets",
+          "ok": true,
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (1)\ndetected (1)\nboth\ncomputed\n0.1291\n484.8\n192\n521.44\n1\n1\nvehicle\ndetected (1)\ndetected (1)\nboth\ncomputed\n0.1291\n484.8\n192\n521.4"
+        },
+        {
+          "check": "geometry column filled",
+          "ok": true,
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (1)\ndetected (1)\nboth\ncomputed\n0.1291\n484.8\n192\n521.44\n1\n1\nvehicle\ndetected (1)\ndetected (1)\nboth\ncomputed\n0.1291\n484.8\n192\n521.4"
+        },
+        {
+          "check": "VQA side by side for the 3 questions",
+          "ok": true,
+          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\n[FAKE NIM] No model was run. This placeholder answers: Is there a speed limit sign?\n[FAKE NIM] No model was run. This placeholder answers: Is there a speed limit sign?\nanswered\nanswered\n0.003 / 0.002\n1\nsign.speed_value\nWhat spe"
+        },
+        {
+          "check": "zip downloaded with manifest.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "manifest: fake flag, pair, scene id, params recorded",
+          "ok": true,
+          "detail": "{\"run_id\": \"20261212-042302-65c01a\", \"fake\": true, \"mode\": \"pair\"}"
+        }
+      ],
+      "timings": {
+        "run_s": 2.0
+      },
+      "notes": {
+        "pair_same_size_zip": {
+          "name": "20261212-042302-65c01a.zip",
+          "bytes": 6468796,
+          "files": 7
+        },
+        "run_id": "20261212-042302-65c01a"
+      },
+      "screenshots": [
+        "03_pair_same_size.png"
+      ]
+    },
+    {
+      "name": "pair_resolution_guard",
+      "title": "real vs gen_small.jpg",
+      "checks": [
+        {
+          "check": "new inference run",
+          "ok": true,
+          "detail": "New inference run.\n\n🟥 FAKE NIM output — not a model result.\n\nRun 20261212-042305-7fffd5 · 2026-12-12T04:23:05Z · backend: FAKE NIM (no model, test responses): FAKE-cosmos3-nano-reasoner · total 0.088 s · app 675e17afb8ce\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×"
+        },
+        {
+          "check": "fake marking matches the backend",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "resolution guard shown",
+          "ok": true,
+          "detail": "New inference run.\n\n🟥 FAKE NIM output — not a model result.\n\nRun 20261212-042305-7fffd5 · 2026-12-12T04:23:05Z · backend: FAKE NIM (no model, test responses): FAKE-cosmos3-nano-reasoner · total 0.088 s · app 675e17afb8ce\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×"
+        },
+        {
+          "check": "pair-real-image rendered",
+          "ok": true,
+          "detail": "{'width': 2400, 'height': 1600}"
+        },
+        {
+          "check": "pair-gen-image rendered",
+          "ok": true,
+          "detail": "{'width': 1200, 'height': 800}"
+        },
+        {
+          "check": "comparison table lists both targets",
+          "ok": true,
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (1)\ndetected (1)\nboth\nresolution_mismatch\n1\nvehicle\ndetected (1)\ndetected (1)\nboth\nresolution_mismatch"
+        },
+        {
+          "check": "no IoU across resolutions",
+          "ok": true,
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (1)\ndetected (1)\nboth\nresolution_mismatch\n1\nvehicle\ndetected (1)\ndetected (1)\nboth\nresolution_mismatch"
+        },
+        {
+          "check": "VQA side by side for the 3 questions",
+          "ok": true,
+          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\n[FAKE NIM] No model was run. This placeholder answers: Is there a speed limit sign?\n[FAKE NIM] No model was run. This placeholder answers: Is there a speed limit sign?\nanswered\nanswered\n0.003 / 0.001\n1\nsign.speed_value\nWhat spe"
+        },
+        {
+          "check": "zip downloaded with manifest.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "manifest: fake flag, pair, scene id, params recorded",
+          "ok": true,
+          "detail": "{\"run_id\": \"20261212-042305-7fffd5\", \"fake\": true, \"mode\": \"pair\"}"
+        }
+      ],
+      "timings": {
+        "run_s": 1.55
+      },
+      "notes": {
+        "pair_resolution_guard_zip": {
+          "name": "20261212-042305-7fffd5.zip",
+          "bytes": 5496199,
+          "files": 7
+        },
+        "run_id": "20261212-042305-7fffd5"
+      },
+      "screenshots": [
+        "03_pair_resolution_guard.png"
+      ]
+    },
+    {
+      "name": "single",
+      "title": "single image: boxes and answers",
+      "checks": [
+        {
+          "check": "new inference run",
+          "ok": true,
+          "detail": "New inference run.\n\n🟥 FAKE NIM output — not a model result.\n\nRun 20261212-042308-fca414 · 2026-12-12T04:23:08Z · backend: FAKE NIM (no model, test responses): FAKE-cosmos3-nano-reasoner · total 0.069 s · app 675e17afb8ce\n\nsingle: real.jpg 2400×1600 sha256 24a00cbf88e5…\n\nStatuses: answered 3, detecte"
+        },
+        {
+          "check": "boxes image rendered",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "boxes table filled",
+          "ok": true,
+          "detail": "Boxes (pixels of the original image)\n\nrole\n\t\nrepeat\n\t\ntarget\n\t\nstatus\n\t\n#\n\t\nvalid\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\nnorm [0-1000]\n\t\nissue\n\t\nsec\n\n\nsingle\n1\ntraffic sign\ndetected\n1\ntrue\n206.4\n19.2\n926.4\n659.2\n[86.0, 12.0, 386.0, 412.0]\n0.007\nsingle\n1\nvehicle\ndetected\n1\ntrue\n206.4\n19.2\n926.4\n659.2\n[86.0, 12.0, 386"
+        },
+        {
+          "check": "VQA answers listed",
+          "ok": true,
+          "detail": "VQA answers\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nstatus\n\t\nanswer\n\t\nsec\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nanswered\n[FAKE NIM] No model was run. This placeholder answers: Is there a speed limit sign?\n0.003\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\nanswered\n[FAKE NIM]"
+        },
+        {
+          "check": "zip offered",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "timings": {
+        "run_s": 1.32
+      },
+      "notes": {
+        "single_zip": {
+          "name": "20261212-042308-fca414.zip",
+          "bytes": 4435616,
+          "files": 5
+        }
+      },
+      "screenshots": [
+        "05_single.png"
+      ]
+    },
+    {
+      "name": "saved",
+      "title": "re-display a saved run without inference",
+      "checks": [
+        {
+          "check": "the earlier run is listed",
+          "ok": true,
+          "detail": "20261212-042302-65c01a"
+        },
+        {
+          "check": "marked as loaded, no inference",
+          "ok": true,
+          "detail": "Loaded from a saved run — no inference was run now.\n\n🟥 FAKE NIM output — not a model result.\n\nRun 20261212-042302-65c01a · 2026-12-12T04:23:02Z · backend: FAKE NIM (no model, test responses): FAKE-cos"
+        }
+      ],
+      "timings": {
+        "show_s": 0.12
+      },
+      "notes": {},
+      "screenshots": [
+        "06_saved.png"
+      ]
+    },
+    {
+      "name": "bad_input",
+      "title": "a non-image is refused with a message",
+      "checks": [
+        {
+          "check": "error toast shown",
+          "ok": true,
+          "detail": "Error\n×\nnot a readable image: cannot identify image file <_io.BytesIO object at 0x7dd53299dad0>"
+        }
+      ],
+      "timings": {},
+      "notes": {},
+      "screenshots": [
+        "07_bad_input.png"
+      ]
+    }
+  ],
+  "console_errors": [],
+  "browser_version": "158.0.4370.61",
+  "url": "http://localhost:17860/",
+  "expect": "fake",
+  "client_os": "Windows 11",
+  "total": 33,
+  "passed": 33,
+  "finished": "2026-12-12T13:23:15+0900"
+}

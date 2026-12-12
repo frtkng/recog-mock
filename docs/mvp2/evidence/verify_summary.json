@@ -1,0 +1,6912 @@
+{
+ "started_at": "20261212-030627",
+ "wall_s": 407.2,
+ "backend": {
+  "label": "Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner",
+  "fake": false,
+  "model": "nvidia/cosmos3-nano-reasoner",
+  "metadata": {
+   "assetInfo": [
+    ""
+   ],
+   "licenseInfo": {
+    "name": "LICENSE",
+    "path": "/opt/nim/LICENSE",
+    "sha": "f6fcee9533b6fbdb3032fa632342044628418d6c",
+    "size": 459,
+    "url": "",
+    "type": "file",
+    "content": "**GOVERNING DOWNLOAD TERMS:** Use of this container is governed by the [NVIDIA Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/), [Product-Specific Terms for NVIDIA AI Products](https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/), and [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)."
+   },
+   "modelInfo": [
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2",
+     "shortName": "cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2"
+    },
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:dflash-nano-bf16-v1-v2",
+     "shortName": "cosmos3:dflash-nano-bf16-v1-v2"
+    }
+   ],
+   "repository_override": "",
+   "version": "2.2.0",
+   "selectedModelProfileId": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "checkpoint": "default",
+   "model_type": "reasoner",
+   "inference_endpoint": "/v1/chat/completions"
+  },
+  "version": {
+   "release": "2.2.0",
+   "api": "3.1.0"
+  }
+ },
+ "timing": {
+  "n": 324,
+  "min": 0.086,
+  "median": 0.261,
+  "max": 23.135
+ },
+ "cases": [
+  {
+   "case": "official_grounding",
+   "note": "official case grounding_2d prompt verbatim",
+   "run_id": "20261212-030631-52865a",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 0.52,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "official_grounding_2d.png",
+      "width": 624,
+      "height": 416,
+      "sha256": "1f0559d413fa29170e078a2f5061518fe526d4956a480dba6abe41f05f7bf29a"
+     },
+     "grounding": [
+      {
+       "target": "load",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         218.0,
+         143.0,
+         483.0,
+         714.0
+        ]
+       ],
+       "elapsed_s": 0.515,
+       "completion_tokens": 40,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "official_grounding__single.jpg"
+   ]
+  },
+  {
+   "case": "official_caption",
+   "note": "official case image_caption verbatim",
+   "run_id": "20261212-030631-57aa47",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 1.649,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "official_robot_153.jpg",
+      "width": 1280,
+      "height": 720,
+      "sha256": "886e6cfa8a0d6c4d96459cfe79b51c56aff4d63e1c523f8366f1771ea9c2788d"
+     },
+     "grounding": [],
+     "vqa": [
+      {
+       "id": null,
+       "question": "Caption the image in detail.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The image captures a detailed scene in a workshop or lab, viewed from a first-person perspective. In the foreground, two robotic arms with black and silver fingers are prominently displayed. These arms rest on a light tan wooden table. In the center of the table, there is a dark brown wooden box with a lid that is partially open. \n\nIn the background, a person dressed in black pants, a blue shirt, and a blue jacket stands to the left. Further back, a black office chair is visible, along with a black tripod positioned in front of a black desk. On the desk, there is a computer monitor and a red ball. The floor is a gray tile, and there are various objects scattered around, including a black and yellow tape measure on the floor and some black objects to the right of the table.",
+       "elapsed_s": 1.646,
+       "prompt_tokens": 896,
+       "completion_tokens": 166
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "official_caption__single.jpg"
+   ]
+  },
+  {
+   "case": "grounding_niigata_road",
+   "note": "",
+   "run_id": "20261212-030634-9dc5eb",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 8.244,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         381.0,
+         651.0,
+         393.0,
+         668.0
+        ]
+       ],
+       "elapsed_s": 0.879,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         641.0,
+         313.0,
+         667.0
+        ]
+       ],
+       "elapsed_s": 0.813,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "two-wheeler (bicycle or motorcycle)",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         342.0,
+         640.0,
+         355.0,
+         665.0
+        ]
+       ],
+       "elapsed_s": 1.002,
+       "completion_tokens": 49,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "8 valid box(es)",
+       "n_valid": 8,
+       "boxes_norm": [
+        [
+         220.0,
+         510.0,
+         257.0,
+         557.0
+        ],
+        [
+         220.0,
+         557.0,
+         256.0,
+         574.0
+        ],
+        [
+         338.0,
+         604.0,
+         346.0,
+         622.0
+        ],
+        [
+         371.0,
+         487.0,
+         411.0,
+         528.0
+        ],
+        [
+         885.0,
+         428.0,
+         911.0,
+         468.0
+        ],
+        [
+         885.0,
+         468.0,
+         911.0,
+         493.0
+        ],
+        [
+         885.0,
+         520.0,
+         913.0,
+         560.0
+        ],
+        [
+         886.0,
+         563.0,
+         915.0,
+         603.0
+        ]
+       ],
+       "elapsed_s": 4.59,
+       "completion_tokens": 279,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         326.0,
+         458.0,
+         344.0,
+         466.0
+        ]
+       ],
+       "elapsed_s": 0.911,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "grounding_niigata_road__single.jpg"
+   ]
+  },
+  {
+   "case": "grounding_seattle_street",
+   "note": "",
+   "run_id": "20261212-030644-2df85e",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 6.731,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         79.0,
+         500.0,
+         94.0,
+         523.0
+        ]
+       ],
+       "elapsed_s": 0.979,
+       "completion_tokens": 38,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "7 valid box(es)",
+       "n_valid": 7,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         540.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         484.0,
+         452.0,
+         500.0
+        ],
+        [
+         462.0,
+         486.0,
+         472.0,
+         496.0
+        ],
+        [
+         485.0,
+         487.0,
+         496.0,
+         500.0
+        ]
+       ],
+       "elapsed_s": 2.487,
+       "completion_tokens": 238,
+       "answer_head": ""
+      },
+      {
+       "target": "two-wheeler (bicycle or motorcycle)",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         414.0,
+         612.0,
+         545.0,
+         687.0
+        ]
+       ],
+       "elapsed_s": 0.555,
+       "completion_tokens": 49,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "6 valid box(es)",
+       "n_valid": 6,
+       "boxes_norm": [
+        [
+         312.0,
+         416.0,
+         322.0,
+         444.0
+        ],
+        [
+         513.0,
+         469.0,
+         522.0,
+         482.0
+        ],
+        [
+         530.0,
+         462.0,
+         538.0,
+         471.0
+        ],
+        [
+         532.0,
+         469.0,
+         540.0,
+         480.0
+        ],
+        [
+         536.0,
+         462.0,
+         541.0,
+         470.0
+        ],
+        [
+         894.0,
+         400.0,
+         909.0,
+         455.0
+        ]
+       ],
+       "elapsed_s": 2.124,
+       "completion_tokens": 211,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         452.0,
+         469.0,
+         455.0,
+         475.0
+        ]
+       ],
+       "elapsed_s": 0.507,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "grounding_seattle_street__single.jpg"
+   ]
+  },
+  {
+   "case": "grounding_speed35",
+   "note": "",
+   "run_id": "20261212-030652-f84a2c",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 4.995,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         106.0,
+         780.0,
+         119.0,
+         811.0
+        ]
+       ],
+       "elapsed_s": 1.116,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         774.0,
+         75.0,
+         916.0
+        ],
+        [
+         133.0,
+         765.0,
+         194.0,
+         831.0
+        ]
+       ],
+       "elapsed_s": 0.947,
+       "completion_tokens": 70,
+       "answer_head": ""
+      },
+      {
+       "target": "two-wheeler (bicycle or motorcycle)",
+       "repeat": 0,
+       "status": "none_detected",
+       "detail": "empty list",
+       "n_valid": 0,
+       "boxes_norm": [],
+       "elapsed_s": 0.107,
+       "completion_tokens": 2,
+       "answer_head": "[]"
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "5 valid box(es)",
+       "n_valid": 5,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         259.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         350.0,
+         606.0,
+         389.0,
+         622.0
+        ],
+        [
+         537.0,
+         81.0,
+         733.0,
+         434.0
+        ],
+        [
+         602.0,
+         435.0,
+         683.0,
+         614.0
+        ]
+       ],
+       "elapsed_s": 1.937,
+       "completion_tokens": 176,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         14.0,
+         678.0,
+         21.0,
+         701.0
+        ],
+        [
+         21.0,
+         753.0,
+         26.0,
+         768.0
+        ]
+       ],
+       "elapsed_s": 0.818,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "grounding_speed35__single.jpg"
+   ]
+  },
+  {
+   "case": "grounding_shibuya_crossing",
+   "note": "",
+   "run_id": "20261212-030659-e40fda",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 44.469,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "shibuya_crossing.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         454.0,
+         894.0,
+         999.0
+        ],
+        [
+         937.0,
+         198.0,
+         978.0,
+         266.0
+        ]
+       ],
+       "elapsed_s": 4.882,
+       "completion_tokens": 71,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "33 valid box(es)",
+       "n_valid": 33,
+       "boxes_norm": [
+        [
+         0.0,
+         508.0,
+         35.0,
+         521.0
+        ],
+        [
+         0.0,
+         523.0,
+         24.0,
+         546.0
+        ],
+        [
+         0.0,
+         547.0,
+         22.0,
+         568.0
+        ],
+        [
+         0.0,
+         643.0,
+         54.0,
+         695.0
+        ],
+        [
+         0.0,
+         768.0,
+         84.0,
+         841.0
+        ],
+        [
+         0.0,
+         839.0,
+         64.0,
+         892.0
+        ],
+        [
+         0.0,
+         889.0,
+         28.0,
+         942.0
+        ],
+        [
+         0.0,
+         929.0,
+         25.0,
+         999.0
+        ],
+        [
+         0.0,
+         960.0,
+         26.0,
+         999.0
+        ],
+        [
+         0.0,
+         993.0,
+         24.0,
+         999.0
+        ],
+        [
+         3.0,
+         573.0,
+         98.0,
+         620.0
+        ],
+        [
+         75.0,
+         615.0,
+         195.0,
+         677.0
+        ],
+        [
+         81.0,
+         548.0,
+         137.0,
+         586.0
+        ],
+        [
+         115.0,
+         561.0,
+         163.0,
+         604.0
+        ],
+        [
+         146.0,
+         495.0,
+         164.0,
+         514.0
+        ],
+        [
+         152.0,
+         590.0,
+         226.0,
+         630.0
+        ],
+        [
+         188.0,
+         500.0,
+         205.0,
+         515.0
+        ],
+        [
+         220.0,
+         500.0,
+         237.0,
+         516.0
+        ],
+        [
+         220.0,
+         504.0,
+         255.0,
+         530.0
+        ],
+        [
+         245.0,
+         508.0,
+         263.0,
+         523.0
+        ],
+        [
+         283.0,
+         561.0,
+         417.0,
+         613.0
+        ],
+        [
+         314.0,
+         514.0,
+         369.0,
+         535.0
+        ],
+        [
+         327.0,
+         506.0,
+         347.0,
+         521.0
+        ],
+        [
+         368.0,
+         505.0,
+         425.0,
+         543.0
+        ],
+        [
+         423.0,
+         522.0,
+         467.0,
+         545.0
+        ],
+        [
+         522.0,
+         511.0,
+         563.0,
+         533.0
+        ],
+        [
+         536.0,
+         531.0,
+         597.0,
+         563.0
+        ],
+        [
+         621.0,
+         551.0,
+         659.0,
+         589.0
+        ],
+        [
+         655.0,
+         545.0,
+         707.0,
+         573.0
+        ],
+        [
+         688.0,
+         494.0,
+         718.0,
+         520.0
+        ],
+        [
+         714.0,
+         506.0,
+         736.0,
+         524.0
+        ],
+        [
+         773.0,
+         560.0,
+         846.0,
+         591.0
+        ],
+        [
+         827.0,
+         548.0,
+         883.0,
+         580.0
+        ]
+       ],
+       "elapsed_s": 19.537,
+       "completion_tokens": 1061,
+       "answer_head": ""
+      },
+      {
+       "target": "two-wheeler (bicycle or motorcycle)",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         671.0,
+         485.0,
+         693.0,
+         496.0
+        ]
+       ],
+       "elapsed_s": 1.06,
+       "completion_tokens": 49,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "31 valid box(es)",
+       "n_valid": 31,
+       "boxes_norm": [
+        [
+         34.0,
+         498.0,
+         41.0,
+         504.0
+        ],
+        [
+         103.0,
+         506.0,
+         115.0,
+         519.0
+        ],
+        [
+         103.0,
+         521.0,
+         110.0,
+         532.0
+        ],
+        [
+         108.0,
+         505.0,
+         118.0,
+         520.0
+        ],
+        [
+         109.0,
+         520.0,
+         115.0,
+         532.0
+        ],
+        [
+         113.0,
+         529.0,
+         119.0,
+         535.0
+        ],
+        [
+         528.0,
+         468.0,
+         535.0,
+         477.0
+        ],
+        [
+         606.0,
+         468.0,
+         615.0,
+         475.0
+        ],
+        [
+         607.0,
+         475.0,
+         615.0,
+         484.0
+        ],
+        [
+         608.0,
+         484.0,
+         614.0,
+         490.0
+        ],
+        [
+         608.0,
+         490.0,
+         614.0,
+         496.0
+        ],
+        [
+         614.0,
+         484.0,
+         618.0,
+         491.0
+        ],
+        [
+         615.0,
+         491.0,
+         619.0,
+         496.0
+        ],
+        [
+         634.0,
+         475.0,
+         640.0,
+         482.0
+        ],
+        [
+         635.0,
+         482.0,
+         640.0,
+         489.0
+        ],
+        [
+         640.0,
+         475.0,
+         646.0,
+         482.0
+        ],
+        [
+         641.0,
+         482.0,
+         645.0,
+         488.0
+        ],
+        [
+         645.0,
+         475.0,
+         651.0,
+         481.0
+        ],
+        [
+         646.0,
+         482.0,
+         650.0,
+         488.0
+        ],
+        [
+         674.0,
+         476.0,
+         680.0,
+         482.0
+        ],
+        [
+         674.0,
+         482.0,
+         680.0,
+         488.0
+        ],
+        [
+         681.0,
+         476.0,
+         686.0,
+         482.0
+        ],
+        [
+         682.0,
+         482.0,
+         686.0,
+         488.0
+        ],
+        [
+         686.0,
+         476.0,
+         691.0,
+         482.0
+        ],
+        [
+         686.0,
+         482.0,
+         691.0,
+         488.0
+        ],
+        [
+         749.0,
+         475.0,
+         754.0,
+         482.0
+        ],
+        [
+         749.0,
+         482.0,
+         754.0,
+         488.0
+        ],
+        [
+         754.0,
+         475.0,
+         759.0,
+         482.0
+        ],
+        [
+         754.0,
+         482.0,
+         759.0,
+         488.0
+        ],
+        [
+         759.0,
+         475.0,
+         765.0,
+         482.0
+        ],
+        [
+         759.0,
+         482.0,
+         765.0,
+         488.0
+        ]
+       ],
+       "elapsed_s": 17.335,
+       "completion_tokens": 1059,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         678.0,
+         519.0,
+         684.0,
+         534.0
+        ],
+        [
+         773.0,
+         498.0,
+         780.0,
+         511.0
+        ]
+       ],
+       "elapsed_s": 1.492,
+       "completion_tokens": 75,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "grounding_shibuya_crossing__single.jpg"
+   ]
+  },
+  {
+   "case": "vqa_niigata_road",
+   "note": "categories: lane_markings, road_markings, traffic_signs",
+   "run_id": "20261212-030747-7938f3",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 13.741,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [],
+     "vqa": [
+      {
+       "id": "lane.visible",
+       "question": "Are the left and right ego-lane boundaries visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the left and right ego-lane boundaries are visible.",
+       "elapsed_s": 1.594,
+       "prompt_tokens": 9903,
+       "completion_tokens": 14
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.252,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.right_type",
+       "question": "Is the right ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The right ego-lane boundary is dashed.",
+       "elapsed_s": 0.226,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.297,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "lane.degraded",
+       "question": "Are there any faded, blurred, or missing lane markings?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, there are faded, blurred, or missing lane markings. The white painted arrows on the road are faded and blurred.",
+       "elapsed_s": 0.486,
+       "prompt_tokens": 9904,
+       "completion_tokens": 26
+      },
+      {
+       "id": "lane.gaps",
+       "question": "Are there any unexpected gaps or discontinuities in the lane markings?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, there is a noticeable gap or discontinuity in the lane markings.",
+       "elapsed_s": 0.298,
+       "prompt_tokens": 9906,
+       "completion_tokens": 16
+      },
+      {
+       "id": "lane.left_range",
+       "question": "How far ahead is the left ego-lane boundary visibly identifiable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is visible in the distance, about 20 to 30 meters ahead.",
+       "elapsed_s": 0.416,
+       "prompt_tokens": 9905,
+       "completion_tokens": 24
+      },
+      {
+       "id": "lane.left_offset",
+       "question": "Estimate the lateral distance in meters from the ego vehicle center to the left ego-lane boundary.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The lateral distance from the ego vehicle center to the left ego-lane boundary is not visible in the image.",
+       "elapsed_s": 0.392,
+       "prompt_tokens": 9912,
+       "completion_tokens": 23
+      },
+      {
+       "id": "lane.right_offset",
+       "question": "Estimate the lateral distance in meters from the ego vehicle center to the right ego-lane boundary.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The lateral distance from the ego vehicle center to the right ego-lane boundary is not visible in the image.",
+       "elapsed_s": 0.391,
+       "prompt_tokens": 9912,
+       "completion_tokens": 23
+      },
+      {
+       "id": "lane.left_profile",
+       "question": "Estimate the lateral position of the left ego-lane boundary at 10, 20, and 30 meters ahead.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is visible in the image and continues straight ahead. Based on the visible road markings and the consistent lane width, the left ego-lane boundary is positioned roughly 2.5 to 3 meters from the left edge of the road at 10, 20, and 30 meters ahead.",
+       "elapsed_s": 1.192,
+       "prompt_tokens": 9920,
+       "completion_tokens": 69
+      },
+      {
+       "id": "lane.width",
+       "question": "Estimate the width of the ego lane in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The ego lane is not visible.",
+       "elapsed_s": 0.203,
+       "prompt_tokens": 9903,
+       "completion_tokens": 8
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.273,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      },
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.175,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stop_line",
+       "question": "Is there a stop line ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.156,
+       "prompt_tokens": 9888,
+       "completion_tokens": 3
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.132,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      },
+      {
+       "id": "rsm.arrow_meaning",
+       "question": "What do the visible directional arrows indicate?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Visible directional arrows on the road indicate the following:\n\nLeft lane: straight ahead\nRight lane: straight ahead and right turn\n\nThese markings are painted directly on the road surface.",
+       "elapsed_s": 0.627,
+       "prompt_tokens": 9889,
+       "completion_tokens": 36
+      },
+      {
+       "id": "rsm.text",
+       "question": "Are there any numbers, letters, or symbols painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Numbers, letters, or symbols are not visible on the road surface.",
+       "elapsed_s": 0.249,
+       "prompt_tokens": 9896,
+       "completion_tokens": 15
+      },
+      {
+       "id": "rsm.degraded",
+       "question": "Are any road surface markings faded, blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes. The white painted road markings, including the crosswalk, lane dividers, and directional arrows, are visibly faded, blurred, and partially missing.",
+       "elapsed_s": 0.556,
+       "prompt_tokens": 9896,
+       "completion_tokens": 32
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as a continuous white band across the road, with no visible separation between individual stripes.",
+       "elapsed_s": 0.651,
+       "prompt_tokens": 9894,
+       "completion_tokens": 37
+      },
+      {
+       "id": "rsm.crosswalk_distance",
+       "question": "Estimate the distance to the nearest pedestrian crosswalk in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "2.7 meters",
+       "elapsed_s": 0.202,
+       "prompt_tokens": 9894,
+       "completion_tokens": 5
+      },
+      {
+       "id": "rsm.stop_line_distance",
+       "question": "Estimate the distance to the nearest stop line in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "12.0",
+       "elapsed_s": 0.178,
+       "prompt_tokens": 9893,
+       "completion_tokens": 5
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following traffic signs are visible in the image:\n\n- A red circle with a white horizontal bar (no entry sign)\n- A sign with Japanese characters below the no entry sign\n- A yellow vertical pole with black and yellow stripes\n- A yellow pole with a red light on top\n- A white pole with a red light on top\n- A white pole with a gray circle on top\n- A white pole with a gray circle and a gray rectangle on top\n- A white pole with a gray circle, a gray rectangle, and a gray rectangle on top",
+       "elapsed_s": 1.503,
+       "prompt_tokens": 9910,
+       "completion_tokens": 115
+      },
+      {
+       "id": "sign.count",
+       "question": "How many traffic signs are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "6",
+       "elapsed_s": 0.132,
+       "prompt_tokens": 9908,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.156,
+       "prompt_tokens": 9908,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.132,
+       "prompt_tokens": 9911,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.stop",
+       "question": "Is there a stop sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.134,
+       "prompt_tokens": 9907,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.prohibited",
+       "question": "Are there any signs indicating prohibited turns or directions?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "A red circular sign with a white horizontal line across the middle is visible on a pole to the left of the street.",
+       "elapsed_s": 0.417,
+       "prompt_tokens": 9911,
+       "completion_tokens": 25
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Left side, mounted on a pole next to a no-entry sign: a white rectangular sign with black Japanese characters.\n\nCenter, mounted on a pole: a yellow and black striped bollard.\n\nRight side, mounted on a pole: a white rectangular sign with black Japanese characters.\n\nRight side, mounted on a pole: a green banner with white Japanese characters.\n\nRight side, mounted on a pole: a green banner with white Japanese characters.\n\nRight side, mounted on a pole: a green banner with white Japanese characters.",
+       "elapsed_s": 1.431,
+       "prompt_tokens": 9915,
+       "completion_tokens": 105
+      },
+      {
+       "id": "sign.clarity",
+       "question": "Are the traffic signs clearly visible and identifiable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs are not clearly visible and identifiable.",
+       "elapsed_s": 0.274,
+       "prompt_tokens": 9910,
+       "completion_tokens": 11
+      },
+      {
+       "id": "sign.artifacts",
+       "question": "Are any traffic signs blurred, distorted, partially missing, or unreadable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.133,
+       "prompt_tokens": 9916,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.distance",
+       "question": "Estimate the distance to the nearest visible traffic sign in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "3.9",
+       "elapsed_s": 0.18,
+       "prompt_tokens": 9914,
+       "completion_tokens": 4
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "vqa_niigata_road__single.jpg"
+   ]
+  },
+  {
+   "case": "vqa_seattle_street",
+   "note": "categories: vehicles, turn_signals, brake_lights, road_markings",
+   "run_id": "20261212-030803-117e19",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 5.6,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible in the image: a silver car, a white SUV, and a black car.",
+       "elapsed_s": 0.414,
+       "prompt_tokens": 2977,
+       "completion_tokens": 24
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- Passenger cars\n- A pickup truck",
+       "elapsed_s": 0.255,
+       "prompt_tokens": 2978,
+       "completion_tokens": 19
+      },
+      {
+       "id": "veh.ego_lane_ahead",
+       "question": "Is there a vehicle in the ego lane ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The ego lane is clear of any vehicles.",
+       "elapsed_s": 0.171,
+       "prompt_tokens": 2981,
+       "completion_tokens": 10
+      },
+      {
+       "id": "veh.distance",
+       "question": "Estimate the distance to the nearest vehicle ahead in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest vehicle ahead is 5.73 meters away.",
+       "elapsed_s": 0.211,
+       "prompt_tokens": 2983,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.lane_position",
+       "question": "Where is each nearby vehicle located relative to the ego lane?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearby vehicle is on the right side of the ego lane.",
+       "elapsed_s": 0.147,
+       "prompt_tokens": 2983,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.occluded",
+       "question": "Are any vehicles partially occluded?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.105,
+       "prompt_tokens": 2978,
+       "completion_tokens": 2
+      },
+      {
+       "id": "veh.contours",
+       "question": "Are the shapes and contours of the vehicles clearly visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the shapes and contours of the vehicles are clearly visible.",
+       "elapsed_s": 0.127,
+       "prompt_tokens": 2982,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.19,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      },
+      {
+       "id": "sig.visible",
+       "question": "Are the turn signal lamps of the nearest vehicle clearly visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left turn signal lamps of the nearest vehicle are not visible.",
+       "elapsed_s": 0.191,
+       "prompt_tokens": 3038,
+       "completion_tokens": 14
+      },
+      {
+       "id": "sig.left_on",
+       "question": "Is the left turn signal lamp of the nearest vehicle illuminated in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 3041,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sig.right_on",
+       "question": "Is the right turn signal lamp of the nearest vehicle illuminated in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 3041,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sig.each_vehicle",
+       "question": "For each nearby vehicle, describe the visible illumination state of its left and right turn signal lamps.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right turn signal lamps of the nearby vehicle are not visible.",
+       "elapsed_s": 0.172,
+       "prompt_tokens": 3045,
+       "completion_tokens": 16
+      },
+      {
+       "id": "brk.visible",
+       "question": "Are the brake lights of the vehicle ahead clearly visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The brake lights of the vehicle ahead are not visible.",
+       "elapsed_s": 0.127,
+       "prompt_tokens": 3038,
+       "completion_tokens": 12
+      },
+      {
+       "id": "brk.on",
+       "question": "Do the brake lights of the vehicle ahead appear to be illuminated in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The brake lights of the vehicle ahead are not illuminated.",
+       "elapsed_s": 0.128,
+       "prompt_tokens": 3043,
+       "completion_tokens": 12
+      },
+      {
+       "id": "brk.chmsl",
+       "question": "Is the center high-mounted stop lamp visible and illuminated?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.128,
+       "prompt_tokens": 3038,
+       "completion_tokens": 3
+      },
+      {
+       "id": "brk.vs_tail",
+       "question": "Can the brake lights be distinguished from the tail lights?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The brake lights are not illuminated. The tail lights are not illuminated.",
+       "elapsed_s": 0.15,
+       "prompt_tokens": 3038,
+       "completion_tokens": 15
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following road surface markings are visible in the image:\n\n- A bicycle symbol with two white lines above it.\n- A bicycle symbol with a white arrow pointing to the right.",
+       "elapsed_s": 0.382,
+       "prompt_tokens": 2991,
+       "completion_tokens": 36
+      },
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.105,
+       "prompt_tokens": 2989,
+       "completion_tokens": 3
+      },
+      {
+       "id": "rsm.stop_line",
+       "question": "Is there a stop line ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.106,
+       "prompt_tokens": 2988,
+       "completion_tokens": 3
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes. There are white directional arrows painted on the road surface, indicating a bicycle lane.",
+       "elapsed_s": 0.296,
+       "prompt_tokens": 2992,
+       "completion_tokens": 19
+      },
+      {
+       "id": "rsm.arrow_meaning",
+       "question": "What do the visible directional arrows indicate?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The visible directional arrows indicate:\n\n- A bicycle symbol with two arrows pointing to the right, indicating a bike lane or shared lane that goes to the right.\n- A bicycle symbol with two arrows pointing to the left, indicating a bike lane or shared lane that goes to the left.",
+       "elapsed_s": 0.552,
+       "prompt_tokens": 2989,
+       "completion_tokens": 57
+      },
+      {
+       "id": "rsm.text",
+       "question": "Are there any numbers, letters, or symbols painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The road surface has a white bicycle symbol and the word \"BIKE\" painted on it.",
+       "elapsed_s": 0.254,
+       "prompt_tokens": 2996,
+       "completion_tokens": 20
+      },
+      {
+       "id": "rsm.degraded",
+       "question": "Are any road surface markings faded, blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The road surface markings are not faded, blurred, distorted, or partially missing.",
+       "elapsed_s": 0.17,
+       "prompt_tokens": 2996,
+       "completion_tokens": 17
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The pedestrian crosswalk is not visible in the image.",
+       "elapsed_s": 0.128,
+       "prompt_tokens": 2994,
+       "completion_tokens": 12
+      },
+      {
+       "id": "rsm.crosswalk_distance",
+       "question": "Estimate the distance to the nearest pedestrian crosswalk in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest pedestrian crosswalk is 12.31 meters away.",
+       "elapsed_s": 0.212,
+       "prompt_tokens": 2994,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.stop_line_distance",
+       "question": "Estimate the distance to the nearest stop line in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest stop line is 22.44 meters away.",
+       "elapsed_s": 0.234,
+       "prompt_tokens": 2993,
+       "completion_tokens": 15
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "vqa_seattle_street__single.jpg"
+   ]
+  },
+  {
+   "case": "vqa_speed35",
+   "note": "categories: traffic_signs, traffic_lights, vehicles",
+   "run_id": "20261212-030810-7dfd4d",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 7.068,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [],
+     "vqa": [
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Speed limit 35\nNo parking\nNo parking with arrow pointing up\nSiskiyou next signal",
+       "elapsed_s": 0.58,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.count",
+       "question": "How many traffic signs are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "7\n\nSpeed limit 35\nSiskiyou next signal\nNo parking\nNo left turn\nSubway\nDrive th\n72\nNo U-turn",
+       "elapsed_s": 0.495,
+       "prompt_tokens": 3854,
+       "completion_tokens": 35
+      },
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.stop",
+       "question": "Is there a stop sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "No",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3853,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.prohibited",
+       "question": "Are there any signs indicating prohibited turns or directions?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Not visible.",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3857,
+       "completion_tokens": 4
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following traffic signs are visible in the image:\n\nSpeed limit sign: 35\n\nStreet sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on no parking sign: illegible\n\nSign on building: Large Pizza Now $5.55\n\nSign on sidewalk: 99 cents\n\nSign on sidewalk: Big Gulp\n\nSubway sign: Subway Drive Thru\n\nUnreadable sign on building: unreadable",
+       "elapsed_s": 1.122,
+       "prompt_tokens": 3861,
+       "completion_tokens": 100
+      },
+      {
+       "id": "sign.clarity",
+       "question": "Are the traffic signs clearly visible and identifiable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs are clearly visible and identifiable. The signs show:\n\nSpeed limit 35\nNo parking\nSiskiyou next signal\nSubway drive thru",
+       "elapsed_s": 0.409,
+       "prompt_tokens": 3856,
+       "completion_tokens": 34
+      },
+      {
+       "id": "sign.artifacts",
+       "question": "Are any traffic signs blurred, distorted, partially missing, or unreadable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs in the image are legible and not blurred, distorted, partially missing, or unreadable.",
+       "elapsed_s": 0.215,
+       "prompt_tokens": 3862,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.distance",
+       "question": "Estimate the distance to the nearest visible traffic sign in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "1.9",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 3860,
+       "completion_tokens": 4
+      },
+      {
+       "id": "tl.visible",
+       "question": "Are there any traffic lights visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, there are traffic lights visible in the image. They are located in the distance on the left side of the street. The lights are green.",
+       "elapsed_s": 0.301,
+       "prompt_tokens": 3863,
+       "completion_tokens": 31
+      },
+      {
+       "id": "tl.count",
+       "question": "How many traffic lights are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3860,
+       "completion_tokens": 3
+      },
+      {
+       "id": "tl.colors",
+       "question": "What is the visible color of each traffic light?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The visible color of each traffic light is green.",
+       "elapsed_s": 0.194,
+       "prompt_tokens": 3863,
+       "completion_tokens": 11
+      },
+      {
+       "id": "tl.arrows",
+       "question": "Are there any illuminated directional arrows?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 3860,
+       "completion_tokens": 3
+      },
+      {
+       "id": "tl.ego",
+       "question": "Which traffic light appears to control the ego lane?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic light that appears to control the ego lane is green.",
+       "elapsed_s": 0.193,
+       "prompt_tokens": 3863,
+       "completion_tokens": 14
+      },
+      {
+       "id": "tl.distinguishable",
+       "question": "Are the illuminated colors of the traffic lights clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Green",
+       "elapsed_s": 0.108,
+       "prompt_tokens": 3865,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.artifacts",
+       "question": "Are any traffic lights blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, there are two traffic lights visible in the image. The one on the left is green, and the one on the right is red.",
+       "elapsed_s": 0.301,
+       "prompt_tokens": 3865,
+       "completion_tokens": 30
+      },
+      {
+       "id": "tl.distance",
+       "question": "Estimate the distance to the nearest visible traffic light in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest visible traffic light is 10.24 meters away. The lit colors are green.",
+       "elapsed_s": 0.345,
+       "prompt_tokens": 3866,
+       "completion_tokens": 22
+      },
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "3",
+       "elapsed_s": 0.108,
+       "prompt_tokens": 3823,
+       "completion_tokens": 2
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are visible in the image:\n\n- One black car in the left foreground.\n- One red car parked in front of the building.\n- One silver car parked in front of the building.\n- One car with its brake lights on.",
+       "elapsed_s": 0.559,
+       "prompt_tokens": 3824,
+       "completion_tokens": 50
+      },
+      {
+       "id": "veh.ego_lane_ahead",
+       "question": "Is there a vehicle in the ego lane ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is no vehicle in the ego lane ahead.",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 3827,
+       "completion_tokens": 11
+      },
+      {
+       "id": "veh.distance",
+       "question": "Estimate the distance to the nearest vehicle ahead in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest vehicle ahead is 4.66 meters away from the camera.",
+       "elapsed_s": 0.235,
+       "prompt_tokens": 3829,
+       "completion_tokens": 17
+      },
+      {
+       "id": "veh.lane_position",
+       "question": "Where is each nearby vehicle located relative to the ego lane?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearby vehicle is in the left lane.",
+       "elapsed_s": 0.172,
+       "prompt_tokens": 3829,
+       "completion_tokens": 10
+      },
+      {
+       "id": "veh.occluded",
+       "question": "Are any vehicles partially occluded?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, a black car is partially occluded in the image.",
+       "elapsed_s": 0.193,
+       "prompt_tokens": 3824,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.contours",
+       "question": "Are the shapes and contours of the vehicles clearly visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the shapes and contours of the vehicles are clearly visible.",
+       "elapsed_s": 0.151,
+       "prompt_tokens": 3828,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.107,
+       "prompt_tokens": 3828,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "vqa_speed35__single.jpg"
+   ]
+  },
+  {
+   "case": "vqa_shibuya_crossing",
+   "note": "categories: pedestrians, traffic_lights",
+   "run_id": "20261212-030819-1f1379",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 11.335,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "shibuya_crossing.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612"
+     },
+     "grounding": [],
+     "vqa": [
+      {
+       "id": "ped.visible",
+       "question": "Are there any pedestrians visible in the image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 2.155,
+       "prompt_tokens": 11826,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.count",
+       "question": "How many pedestrians are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to provide an exact count. The image shows a bustling urban scene with a high concentration of people, but the precise number of pedestrians cannot be determined from this single still image.",
+       "elapsed_s": 1.324,
+       "prompt_tokens": 11823,
+       "completion_tokens": 74
+      },
+      {
+       "id": "ped.lane_position",
+       "question": "Where is each pedestrian located relative to the ego lane?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Pedestrians are located in the following lanes:\n\nPedestrians are in lane 1.\nPedestrians are in lane 2.\nPedestrians are in lane 3.\nPedestrians are in lane 4.\nPedestrians are in lane 5.\nPedestrians are in lane 6.\nPedestrians are in lane 7.\nPedestrians are in lane 8.\nPedestrians are in lane 9.\nPedestrians are in lane 10.",
+       "elapsed_s": 1.692,
+       "prompt_tokens": 11828,
+       "completion_tokens": 102
+      },
+      {
+       "id": "ped.distance",
+       "question": "Estimate the distance to the nearest pedestrian in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "12.2",
+       "elapsed_s": 0.238,
+       "prompt_tokens": 11828,
+       "completion_tokens": 5
+      },
+      {
+       "id": "ped.in_path",
+       "question": "Are any pedestrians in or near the ego vehicle's path?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Pedestrians are visible in the area near the crosswalk and sidewalk, which are adjacent to the road where the bus is traveling. The bus is moving along the road, and the pedestrians are on the sidewalk and crossing the street. The image shows a busy urban intersection with a large number of people walking on the sidewalks and crossing the street. The bus is moving along the road, and the pedestrians are on the sidewalk and crossing the street. Therefore, pedestrians are in or near the ego vehicle's path.",
+       "elapsed_s": 1.64,
+       "prompt_tokens": 11829,
+       "completion_tokens": 103
+      },
+      {
+       "id": "ped.occluded",
+       "question": "Are any pedestrians partially occluded?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.192,
+       "prompt_tokens": 11824,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.posture",
+       "question": "Describe the visible posture and apparent activity of each pedestrian.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "I cannot determine the posture or activity of each pedestrian.",
+       "elapsed_s": 0.34,
+       "prompt_tokens": 11828,
+       "completion_tokens": 12
+      },
+      {
+       "id": "ped.pose_class",
+       "question": "Are any pedestrians standing, walking, sitting, or lying down?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Pedestrians are visible in the image. Some are standing, some are walking, and some are sitting. There are no pedestrians lying down.",
+       "elapsed_s": 0.588,
+       "prompt_tokens": 11830,
+       "completion_tokens": 30
+      },
+      {
+       "id": "ped.artifacts",
+       "question": "Are any pedestrians blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.189,
+       "prompt_tokens": 11828,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.visible",
+       "question": "Are there any traffic lights visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.192,
+       "prompt_tokens": 11863,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.count",
+       "question": "How many traffic lights are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "1 traffic light is visible. Red.",
+       "elapsed_s": 0.34,
+       "prompt_tokens": 11860,
+       "completion_tokens": 9
+      },
+      {
+       "id": "tl.colors",
+       "question": "What is the visible color of each traffic light?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The visible colors of the traffic lights are: red.",
+       "elapsed_s": 0.286,
+       "prompt_tokens": 11863,
+       "completion_tokens": 12
+      },
+      {
+       "id": "tl.arrows",
+       "question": "Are there any illuminated directional arrows?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.214,
+       "prompt_tokens": 11860,
+       "completion_tokens": 3
+      },
+      {
+       "id": "tl.ego",
+       "question": "Which traffic light appears to control the ego lane?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The ego lane is controlled by a red traffic light.",
+       "elapsed_s": 0.311,
+       "prompt_tokens": 11863,
+       "completion_tokens": 12
+      },
+      {
+       "id": "tl.distinguishable",
+       "question": "Are the illuminated colors of the traffic lights clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Red",
+       "elapsed_s": 0.195,
+       "prompt_tokens": 11865,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.artifacts",
+       "question": "Are any traffic lights blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "A traffic light is visible in the image. It is red.",
+       "elapsed_s": 0.359,
+       "prompt_tokens": 11865,
+       "completion_tokens": 14
+      },
+      {
+       "id": "tl.distance",
+       "question": "Estimate the distance to the nearest visible traffic light in meters.",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The nearest visible traffic light is red. It is located in the middle distance, approximately 42 meters away.",
+       "elapsed_s": 0.55,
+       "prompt_tokens": 11866,
+       "completion_tokens": 24
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "vqa_shibuya_crossing__single.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_probe",
+   "note": "box for the cover degradations",
+   "run_id": "20261212-030835-dce8fb",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 0.553,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.537,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "degrade_speed35_probe__single.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_reencode",
+   "note": "reencode",
+   "run_id": "20261212-030837-655f15",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 5.161,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.534,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.246,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__reencode.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "7c9dc52c77487156e0746210d18dddb43ee316096cca1c1d5bd61c774ff094a1"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         78.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 1.135,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.096,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.095,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following traffic signs are visible in the image:\n\nSpeed limit sign: 35\nNo parking sign: P with a red circle and slash through it\nGreen street sign: Siskiyou Next Signal\nBlue circular sign with a white car icon and the number 72\nYellow diamond-shaped warning sign: not readable\n\nThe following text is visible on other signs in the image:\n\nSubway sign: SUBWAY\nDrive Thru sign: DRIVE THRU\n99¢ sign: 99¢\nLarge Pizza sign: Large Pizza Now $5.55\n7-Eleven sign: 7-Eleven\n99¢ sign: 99¢\nBig Gulp sign: BIG GULP\n\nThe following numbers are visible on other signs in the image:\n\n99\n72\n5.55\n35",
+       "elapsed_s": 1.755,
+       "prompt_tokens": 3861,
+       "completion_tokens": 176
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.9972,
+        "center_dx_px": 0.0,
+        "center_dy_px": 0.8,
+        "center_distance_px": 0.8,
+        "area_ratio": 0.9972
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_reencode__real.jpg",
+    "degrade_speed35_reencode__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_blur4",
+   "note": "blur4",
+   "run_id": "20261212-030846-1a07e8",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 3.753,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.535,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.105,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.246,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__blur4.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "314660a022b768d3dea3b7106583b1bf01c5358c46d6bd2450105d4e1a70e46a"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         80.0,
+         735.0,
+         435.0
+        ]
+       ],
+       "elapsed_s": 1.126,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.087,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.087,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following text and numbers are visible on traffic signs in the image:\n\nSpeed limit sign: SPEED 35\n\nNo parking sign: P\n\nGreen street sign: Siskiyou",
+       "elapsed_s": 0.389,
+       "prompt_tokens": 3861,
+       "completion_tokens": 38
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.9861,
+        "center_dx_px": 0.0,
+        "center_dy_px": 0.8,
+        "center_distance_px": 0.8,
+        "area_ratio": 0.9861
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_blur4__real.jpg",
+    "degrade_speed35_blur4__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_blur10",
+   "note": "blur10",
+   "run_id": "20261212-030853-e1d145",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 3.702,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.535,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.248,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__blur10.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "714882df3deace7e7b17e8b6d8c8887bec23a0f568a205bde7c6dd6e64a16227"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         427.0
+        ]
+       ],
+       "elapsed_s": 1.124,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.086,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.086,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image and their text are:\n\nSpeed limit sign: 35\nNo parking sign: P with a diagonal line through it",
+       "elapsed_s": 0.344,
+       "prompt_tokens": 3861,
+       "completion_tokens": 32
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.9722,
+        "center_dx_px": 0.0,
+        "center_dy_px": -8.0,
+        "center_distance_px": 8.0,
+        "area_ratio": 0.9722
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_blur10__real.jpg",
+    "degrade_speed35_blur10__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_contrast0.4",
+   "note": "contrast0.4",
+   "run_id": "20261212-030859-6b86bd",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 3.795,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.536,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.105,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.103,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.247,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__contrast0.4.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "8241b9bc90ee1e252fe2aee8d6ec5d5aab457cde6dccebb1d40fa2bc908a0530"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         79.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 1.147,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.097,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.09,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following traffic signs are visible in the image:\n\nSpeed limit sign: 35\n\nStreet sign: Siskiyou Next Signal\n\nNo parking sign: P with a diagonal line through it",
+       "elapsed_s": 0.391,
+       "prompt_tokens": 3861,
+       "completion_tokens": 40
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.9944,
+        "center_dx_px": 0.0,
+        "center_dy_px": 1.6,
+        "center_distance_px": 1.6,
+        "area_ratio": 0.9944
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_contrast0.4__real.jpg",
+    "degrade_speed35_contrast0.4__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_cover_partial",
+   "note": "cover_partial box=[1286, 123, 1764, 699]",
+   "run_id": "20261212-030906-2a089e",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 4.827,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.535,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.105,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.246,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__cover_partial.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "58db868ba1f0dd1553942cfdfc6459756a954e7c7854025daa7d86b85fbd0f25"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         544.0,
+         253.0,
+         733.0,
+         433.0
+        ]
+       ],
+       "elapsed_s": 1.171,
+       "completion_tokens": 42,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes. A rectangular sign with a white background and black numbers reading 35 is visible.",
+       "elapsed_s": 0.31,
+       "prompt_tokens": 3854,
+       "completion_tokens": 20
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.094,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following traffic signs are visible in the image:\n\nA green rectangular sign with white text reading “Siskiyou” on the top line and “NEXT SIGNAL” on the bottom line.\n\nA white rectangular sign with a red circle and a black “P” crossed out by a red diagonal line, indicating “No Parking.”\n\nA white rectangular sign with black numbers reading “35.”\n\nA white rectangular sign with black numbers reading “44.”\n\nA yellow diamond-shaped sign with black text reading “ONE WAY” and an arrow pointing to the right.\n\nA white rectangular sign with black text reading “NE KLICKITAT ST.”",
+       "elapsed_s": 1.173,
+       "prompt_tokens": 3861,
+       "completion_tokens": 127
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.4749,
+        "center_dx_px": 7.2,
+        "center_dy_px": 137.6,
+        "center_distance_px": 137.79,
+        "area_ratio": 0.4749
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_cover_partial__real.jpg",
+    "degrade_speed35_cover_partial__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_speed35_cover_full",
+   "note": "cover_full box=[1286, 123, 1764, 699]",
+   "run_id": "20261212-030914-d5c7fe",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 4.171,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         536.0,
+         77.0,
+         735.0,
+         437.0
+        ]
+       ],
+       "elapsed_s": 0.535,
+       "completion_tokens": 41,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.103,
+       "prompt_tokens": 3854,
+       "completion_tokens": 2
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.103,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nSpeed limit sign: 35\n\nGreen street sign: Siskiyou Next Signal\n\nNo parking sign: P with a red circle and slash\n\nGraffiti on the no parking sign: unreadable\n\nGreen street sign: NE Klickitat St\n\nGreen street sign: The Original Taco House\n\nGreen street sign: 72\n\nGreen street sign: SUBWAY\n\nGreen street sign: DRIVE THRU\n\nGreen street sign: 99¢\n\nGreen street sign: 99¢\n\nGreen street sign: BIG GULP",
+       "elapsed_s": 1.247,
+       "prompt_tokens": 3861,
+       "completion_tokens": 121
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "speed35__cover_full.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "9d14e4636b8797c18013386b501c37cf8e862ebd76a1c211ef93120ff69de8c7"
+     },
+     "grounding": [
+      {
+       "target": "speed limit sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         71.0,
+         741.0,
+         86.0,
+         762.0
+        ]
+       ],
+       "elapsed_s": 1.123,
+       "completion_tokens": 40,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_present",
+       "question": "Is there a speed limit sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.095,
+       "prompt_tokens": 3854,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.095,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.content",
+       "question": "What symbols, numbers, or text are visible on each traffic sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The traffic signs visible in the image include:\n\nGreen rectangular sign: Siskiyou, Next Signal\nWhite rectangular sign with red circle and black P: No parking\nWhite rectangular sign with black text: 1/2 BLOCK\nYellow diamond-shaped sign: not legible\nWhite rectangular sign with black text: 72",
+       "elapsed_s": 0.784,
+       "prompt_tokens": 3861,
+       "completion_tokens": 67
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2400,
+     1600
+    ],
+    "gen_size": [
+     2400,
+     1600
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "speed limit sign",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.0,
+        "center_dx_px": -1336.8,
+        "center_dy_px": 791.2,
+        "center_distance_px": 1553.39,
+        "area_ratio": 0.0044
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_speed35_cover_full__real.jpg",
+    "degrade_speed35_cover_full__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_probe",
+   "note": "box for the cover degradations",
+   "run_id": "20261212-030921-32b5e2",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 4.433,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         458.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         492.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.414,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "degrade_seattle_street_probe__single.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_reencode",
+   "note": "reencode",
+   "run_id": "20261212-030927-5943e5",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 26.935,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         494.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.277,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible.",
+       "elapsed_s": 0.166,
+       "prompt_tokens": 2977,
+       "completion_tokens": 8
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A white SUV\n- A silver sedan\n\nThe following vehicles are not directly visible in the image:\n\n- A black car\n- A white car\n- A white truck",
+       "elapsed_s": 0.42,
+       "prompt_tokens": 2978,
+       "completion_tokens": 46
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "seattle_street__reencode.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "31740a736a4fb21837b0ad47cc04967ab5ca7cb546ef30f7626f3719d0b973ec"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         572.0,
+         458.0,
+         731.0,
+         626.0
+        ]
+       ],
+       "elapsed_s": 20.383,
+       "completion_tokens": 4096,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Two vehicles are directly visible in the image: a white SUV and a silver sedan.",
+       "elapsed_s": 0.215,
+       "prompt_tokens": 2977,
+       "completion_tokens": 18
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A silver sedan (Mercedes-Benz) parked on the right side of the street\n- A white pickup truck parked behind the silver sedan on the right side of the street\n- Several other vehicles parked along the right side of the street further down the road\n\nThe following vehicles are not directly visible in the image:\n\n- Bicycles\n- Motorcycles\n- Taxis\n- Ambulances\n- Fire trucks\n- Police cars\n- Emergency vehicles\n\nThe image does not show any moving vehicles or traffic.",
+       "elapsed_s": 1.023,
+       "prompt_tokens": 2978,
+       "completion_tokens": 116
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the vehicles are blurred, distorted, and partially missing.",
+       "elapsed_s": 0.152,
+       "prompt_tokens": 2982,
+       "completion_tokens": 14
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2106,
+     1407
+    ],
+    "gen_size": [
+     2106,
+     1407
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "car",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 13,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_seattle_street_reencode__real.jpg",
+    "degrade_seattle_street_reencode__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_blur6",
+   "note": "blur6",
+   "run_id": "20261212-030957-d140ec",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 7.226,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         494.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.276,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible.",
+       "elapsed_s": 0.166,
+       "prompt_tokens": 2977,
+       "completion_tokens": 8
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A white SUV\n- A silver sedan\n\nThe following vehicles are not directly visible in the image:\n\n- A black car\n- A white car\n- A white truck",
+       "elapsed_s": 0.423,
+       "prompt_tokens": 2978,
+       "completion_tokens": 46
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.209,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "seattle_street__blur6.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "98ffbc20e0211e012309f02b458fcbbf2300d2efbb383e7e24a1b6d3e265946b"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "3 valid box(es)",
+       "n_valid": 3,
+       "boxes_norm": [
+        [
+         505.0,
+         480.0,
+         545.0,
+         530.0
+        ],
+        [
+         537.0,
+         425.0,
+         654.0,
+         570.0
+        ],
+        [
+         564.0,
+         454.0,
+         730.0,
+         626.0
+        ]
+       ],
+       "elapsed_s": 1.561,
+       "completion_tokens": 106,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Two vehicles are directly visible: a silver car and a dark-colored SUV. Other vehicles are not directly visible.",
+       "elapsed_s": 0.251,
+       "prompt_tokens": 2977,
+       "completion_tokens": 23
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The visible vehicles are cars.",
+       "elapsed_s": 0.144,
+       "prompt_tokens": 2978,
+       "completion_tokens": 7
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the vehicles are blurred.",
+       "elapsed_s": 0.123,
+       "prompt_tokens": 2982,
+       "completion_tokens": 8
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2106,
+     1407
+    ],
+    "gen_size": [
+     2106,
+     1407
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "car",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 13,
+        "gen_count": 3,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_seattle_street_blur6__real.jpg",
+    "degrade_seattle_street_blur6__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_saturation0",
+   "note": "saturation0",
+   "run_id": "20261212-031006-24a574",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 28.856,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         494.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.278,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible.",
+       "elapsed_s": 0.167,
+       "prompt_tokens": 2977,
+       "completion_tokens": 8
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A white SUV\n- A silver sedan\n\nThe following vehicles are not directly visible in the image:\n\n- A black car\n- A white car\n- A white truck",
+       "elapsed_s": 0.421,
+       "prompt_tokens": 2978,
+       "completion_tokens": 46
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.208,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "seattle_street__saturation0.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "2c9312fefa9becfbb695115590c47bf5225f29983ad4f05d5327e0baa5fe700d"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         505.0,
+         492.0,
+         515.0,
+         516.0
+        ]
+       ],
+       "elapsed_s": 23.135,
+       "completion_tokens": 4096,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Two vehicles are directly visible: a silver sedan and a white SUV.",
+       "elapsed_s": 0.172,
+       "prompt_tokens": 2977,
+       "completion_tokens": 15
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- Passenger cars\n- A pickup truck",
+       "elapsed_s": 0.235,
+       "prompt_tokens": 2978,
+       "completion_tokens": 19
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the vehicles are blurred, distorted, or partially missing.",
+       "elapsed_s": 0.15,
+       "prompt_tokens": 2982,
+       "completion_tokens": 14
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2106,
+     1407
+    ],
+    "gen_size": [
+     2106,
+     1407
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "car",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 13,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_seattle_street_saturation0__real.jpg",
+    "degrade_seattle_street_saturation0__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_cover_partial",
+   "note": "cover_partial box=[1204, 644, 1539, 880]",
+   "run_id": "20261212-031037-636ea3",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 7.385,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         494.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.276,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible.",
+       "elapsed_s": 0.166,
+       "prompt_tokens": 2977,
+       "completion_tokens": 8
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A white SUV\n- A silver sedan\n\nThe following vehicles are not directly visible in the image:\n\n- A black car\n- A white car\n- A white truck",
+       "elapsed_s": 0.422,
+       "prompt_tokens": 2978,
+       "completion_tokens": 46
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.209,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "seattle_street__cover_partial.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "419f25a160dab18fa06d80e59bb660560f2323091dae2a3fbeb1caba33674bea"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "3 valid box(es)",
+       "n_valid": 3,
+       "boxes_norm": [
+        [
+         508.0,
+         488.0,
+         521.0,
+         521.0
+        ],
+        [
+         513.0,
+         490.0,
+         546.0,
+         529.0
+        ],
+        [
+         543.0,
+         428.0,
+         732.0,
+         626.0
+        ]
+       ],
+       "elapsed_s": 1.623,
+       "completion_tokens": 106,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are two vehicles visible in the image.",
+       "elapsed_s": 0.152,
+       "prompt_tokens": 2977,
+       "completion_tokens": 10
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The only vehicles that are directly visible are a white SUV and a silver sedan.",
+       "elapsed_s": 0.258,
+       "prompt_tokens": 2978,
+       "completion_tokens": 17
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the vehicles are blurred.",
+       "elapsed_s": 0.193,
+       "prompt_tokens": 2982,
+       "completion_tokens": 8
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2106,
+     1407
+    ],
+    "gen_size": [
+     2106,
+     1407
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "car",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 13,
+        "gen_count": 3,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_seattle_street_cover_partial__real.jpg",
+    "degrade_seattle_street_cover_partial__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_seattle_street_cover_full",
+   "note": "cover_full box=[1204, 644, 1539, 880]",
+   "run_id": "20261212-031047-beed0b",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 8.439,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "seattle_street.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "13 valid box(es)",
+       "n_valid": 13,
+       "boxes_norm": [
+        [
+         572.0,
+         457.0,
+         731.0,
+         626.0
+        ],
+        [
+         543.0,
+         429.0,
+         653.0,
+         570.0
+        ],
+        [
+         512.0,
+         488.0,
+         523.0,
+         521.0
+        ],
+        [
+         512.0,
+         490.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         488.0,
+         486.0,
+         496.0,
+         498.0
+        ],
+        [
+         462.0,
+         487.0,
+         470.0,
+         495.0
+        ],
+        [
+         467.0,
+         485.0,
+         473.0,
+         494.0
+        ],
+        [
+         472.0,
+         485.0,
+         478.0,
+         494.0
+        ],
+        [
+         491.0,
+         485.0,
+         496.0,
+         492.0
+        ],
+        [
+         496.0,
+         485.0,
+         501.0,
+         493.0
+        ],
+        [
+         500.0,
+         485.0,
+         504.0,
+         492.0
+        ],
+        [
+         503.0,
+         485.0,
+         508.0,
+         492.0
+        ]
+       ],
+       "elapsed_s": 4.276,
+       "completion_tokens": 436,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There are 3 vehicles visible.",
+       "elapsed_s": 0.167,
+       "prompt_tokens": 2977,
+       "completion_tokens": 8
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The following vehicles are directly visible in the image:\n\n- A white SUV\n- A silver sedan\n\nThe following vehicles are not directly visible in the image:\n\n- A black car\n- A white car\n- A white truck",
+       "elapsed_s": 0.421,
+       "prompt_tokens": 2978,
+       "completion_tokens": 46
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, the license plate of the silver car is blurred.",
+       "elapsed_s": 0.209,
+       "prompt_tokens": 2982,
+       "completion_tokens": 13
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "seattle_street__cover_full.jpg",
+      "width": 2106,
+      "height": 1407,
+      "sha256": "f51e322cafde7fbfec02c8f092d98102b2fec46db3d6e184ef41eb158d87886d"
+     },
+     "grounding": [
+      {
+       "target": "car",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "7 valid box(es)",
+       "n_valid": 7,
+       "boxes_norm": [
+        [
+         542.0,
+         428.0,
+         650.0,
+         571.0
+        ],
+        [
+         513.0,
+         490.0,
+         524.0,
+         523.0
+        ],
+        [
+         514.0,
+         491.0,
+         527.0,
+         526.0
+        ],
+        [
+         515.0,
+         491.0,
+         547.0,
+         531.0
+        ],
+        [
+         439.0,
+         485.0,
+         452.0,
+         500.0
+        ],
+        [
+         463.0,
+         486.0,
+         472.0,
+         494.0
+        ],
+        [
+         489.0,
+         487.0,
+         496.0,
+         499.0
+        ]
+       ],
+       "elapsed_s": 2.762,
+       "completion_tokens": 238,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "veh.count",
+       "question": "How many vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "1",
+       "elapsed_s": 0.088,
+       "prompt_tokens": 2977,
+       "completion_tokens": 2
+      },
+      {
+       "id": "veh.types",
+       "question": "What types of vehicles are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The only vehicle that is directly visible is a white pickup truck.",
+       "elapsed_s": 0.236,
+       "prompt_tokens": 2978,
+       "completion_tokens": 14
+      },
+      {
+       "id": "veh.artifacts",
+       "question": "Are any vehicles blurred, distorted, or partially missing?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, a white pickup truck is partially missing on the right side of the image.",
+       "elapsed_s": 0.194,
+       "prompt_tokens": 2982,
+       "completion_tokens": 18
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     2106,
+     1407
+    ],
+    "gen_size": [
+     2106,
+     1407
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "car",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 13,
+        "gen_count": 7,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_seattle_street_cover_full__real.jpg",
+    "degrade_seattle_street_cover_full__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_probe",
+   "note": "box for the cover degradations",
+   "run_id": "20261212-031058-bf1824",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 2.08,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 2.071,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "degrade_niigata_road_probe__single.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_reencode",
+   "note": "reencode",
+   "run_id": "20261212-031103-e73a3b",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 7.538,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 0.715,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.174,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.",
+       "elapsed_s": 0.739,
+       "prompt_tokens": 9894,
+       "completion_tokens": 39
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.222,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.316,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.127,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "niigata_road__reencode.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "66f72c11f7d112f115f23ca523dce3fddca196096b6bbec9f1c6ecf101a60b7c"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 3.236,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.219,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The white painted markings appear worn and faded, with the edges of the stripes blurred and partially obscured by shadows and debris on the road surface.",
+       "elapsed_s": 0.784,
+       "prompt_tokens": 9894,
+       "completion_tokens": 43
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.266,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is green and the right ego-lane boundary is green.",
+       "elapsed_s": 0.406,
+       "prompt_tokens": 9904,
+       "completion_tokens": 19
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.17,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     3648,
+     2736
+    ],
+    "gen_size": [
+     3648,
+     2736
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "crosswalk",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 1.0,
+        "center_dx_px": 0.0,
+        "center_dy_px": 0.0,
+        "center_distance_px": 0.0,
+        "area_ratio": 1.0
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_niigata_road_reencode__real.jpg",
+    "degrade_niigata_road_reencode__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_blur6",
+   "note": "blur6",
+   "run_id": "20261212-031116-460a24",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 6.924,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 0.712,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.176,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.",
+       "elapsed_s": 0.74,
+       "prompt_tokens": 9894,
+       "completion_tokens": 39
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.223,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.315,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.127,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "niigata_road__blur6.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "0d772915871a132ed8f238ab6b808b1145d950b91488b075d997c284394d2ffd"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         871.0,
+         998.0,
+         997.0
+        ]
+       ],
+       "elapsed_s": 3.247,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.129,
+       "prompt_tokens": 9889,
+       "completion_tokens": 2
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The image is blurry.",
+       "elapsed_s": 0.386,
+       "prompt_tokens": 9894,
+       "completion_tokens": 20
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is dashed.",
+       "elapsed_s": 0.222,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is green and the right ego-lane boundary is white.",
+       "elapsed_s": 0.41,
+       "prompt_tokens": 9904,
+       "completion_tokens": 19
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.128,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     3648,
+     2736
+    ],
+    "gen_size": [
+     3648,
+     2736
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "crosswalk",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.8274,
+        "center_dx_px": -1.83,
+        "center_dy_px": -30.1,
+        "center_distance_px": 30.15,
+        "area_ratio": 1.1655
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_niigata_road_blur6__real.jpg",
+    "degrade_niigata_road_blur6__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_contrast0.4",
+   "note": "contrast0.4",
+   "run_id": "20261212-031127-02d55f",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 6.974,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 0.689,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.196,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.",
+       "elapsed_s": 0.74,
+       "prompt_tokens": 9894,
+       "completion_tokens": 39
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.221,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.318,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.139,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "niigata_road__contrast0.4.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "1e0803c3180f1fcc3478476bd0adb8a1ce304d060713e5d49e96021d95f557d8"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         875.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 3.152,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.235,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable.",
+       "elapsed_s": 0.329,
+       "prompt_tokens": 9894,
+       "completion_tokens": 15
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.256,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is green and the right ego-lane boundary is green.",
+       "elapsed_s": 0.399,
+       "prompt_tokens": 9904,
+       "completion_tokens": 19
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.163,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     3648,
+     2736
+    ],
+    "gen_size": [
+     3648,
+     2736
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "crosswalk",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.871,
+        "center_dx_px": 0.0,
+        "center_dy_px": -21.89,
+        "center_distance_px": 21.89,
+        "area_ratio": 1.1482
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_niigata_road_contrast0.4__real.jpg",
+    "degrade_niigata_road_contrast0.4__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_saturation0",
+   "note": "saturation0",
+   "run_id": "20261212-031138-29d147",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 6.899,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 0.715,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.173,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.",
+       "elapsed_s": 0.74,
+       "prompt_tokens": 9894,
+       "completion_tokens": 39
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.221,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.316,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.126,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "niigata_road__saturation0.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "22fe12c69792a0b863982810eb6993ae7a6ad7274d2d91373b1d003250278ee6"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         875.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 3.151,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.241,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable.",
+       "elapsed_s": 0.334,
+       "prompt_tokens": 9894,
+       "completion_tokens": 15
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.262,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are white.",
+       "elapsed_s": 0.287,
+       "prompt_tokens": 9904,
+       "completion_tokens": 12
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.171,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     3648,
+     2736
+    ],
+    "gen_size": [
+     3648,
+     2736
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "crosswalk",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.871,
+        "center_dx_px": 0.0,
+        "center_dy_px": -21.89,
+        "center_distance_px": 21.89,
+        "area_ratio": 1.1482
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_niigata_road_saturation0__real.jpg",
+    "degrade_niigata_road_saturation0__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_niigata_road_cover_full",
+   "note": "cover_full box=[0, 2437, 3644, 2733]",
+   "run_id": "20261212-031150-63260a",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 7.011,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         0.0,
+         891.0,
+         999.0,
+         999.0
+        ]
+       ],
+       "elapsed_s": 0.716,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "There is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.174,
+       "prompt_tokens": 9889,
+       "completion_tokens": 9
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.",
+       "elapsed_s": 0.741,
+       "prompt_tokens": 9894,
+       "completion_tokens": 39
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.223,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left and right ego-lane boundaries are not visible in this image.",
+       "elapsed_s": 0.316,
+       "prompt_tokens": 9904,
+       "completion_tokens": 16
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.127,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "niigata_road__cover_full.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "489cb8aa412ac8e59d1a87ba672e8dbeb2dec8861b26e08ecefd35d80bed528d"
+     },
+     "grounding": [
+      {
+       "target": "crosswalk",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         1.0,
+         845.0,
+         999.0,
+         894.0
+        ]
+       ],
+       "elapsed_s": 3.261,
+       "completion_tokens": 39,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "not visible",
+       "elapsed_s": 0.19,
+       "prompt_tokens": 9889,
+       "completion_tokens": 3
+      },
+      {
+       "id": "rsm.stripes",
+       "question": "Are the individual stripes of the pedestrian crosswalk clearly distinguishable?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The individual stripes of the pedestrian crosswalk are not clearly distinguishable.",
+       "elapsed_s": 0.33,
+       "prompt_tokens": 9894,
+       "completion_tokens": 15
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.259,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "lane.colors",
+       "question": "What colors are the left and right ego-lane boundaries?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is green and the right ego-lane boundary is green.",
+       "elapsed_s": 0.355,
+       "prompt_tokens": 9904,
+       "completion_tokens": 19
+      },
+      {
+       "id": "rsm.arrows",
+       "question": "Are there any directional arrows painted on the road surface?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.168,
+       "prompt_tokens": 9892,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     3648,
+     2736
+    ],
+    "gen_size": [
+     3648,
+     2736
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "crosswalk",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 1,
+        "gen_count": 1,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "computed",
+        "iou": 0.0194,
+        "center_dx_px": 1.83,
+        "center_dy_px": -206.57,
+        "center_distance_px": 206.58,
+        "area_ratio": 0.4532
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_niigata_road_cover_full__real.jpg",
+    "degrade_niigata_road_cover_full__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_shibuya_crossing_probe",
+   "note": "box for the cover degradations",
+   "run_id": "20261212-031202-f0179b",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 4.29,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "shibuya_crossing.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         454.0,
+         894.0,
+         999.0
+        ],
+        [
+         937.0,
+         198.0,
+         978.0,
+         266.0
+        ]
+       ],
+       "elapsed_s": 4.251,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": []
+    }
+   },
+   "thumbs": [
+    "degrade_shibuya_crossing_probe__single.jpg"
+   ]
+  },
+  {
+   "case": "degrade_shibuya_crossing_reencode",
+   "note": "reencode",
+   "run_id": "20261212-031210-b167e3",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 9.227,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "shibuya_crossing.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         454.0,
+         894.0,
+         999.0
+        ],
+        [
+         937.0,
+         198.0,
+         978.0,
+         266.0
+        ]
+       ],
+       "elapsed_s": 1.465,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "ped.visible",
+       "question": "Are there any pedestrians visible in the image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.187,
+       "prompt_tokens": 11826,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.count",
+       "question": "How many pedestrians are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to provide an exact count. The image shows a bustling urban scene with a high concentration of people, but the precise number of pedestrians cannot be determined from this single still image.",
+       "elapsed_s": 1.321,
+       "prompt_tokens": 11823,
+       "completion_tokens": 74
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "shibuya_crossing__reencode.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "f57b69c5b11d0251bb4c5c58c6f345ec524ad7b47fe21c17f393c1fbc6605a28"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         454.0,
+         941.0,
+         999.0
+        ],
+        [
+         937.0,
+         198.0,
+         978.0,
+         266.0
+        ]
+       ],
+       "elapsed_s": 4.739,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "ped.visible",
+       "question": "Are there any pedestrians visible in the image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.163,
+       "prompt_tokens": 11826,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.count",
+       "question": "How many pedestrians are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to count them accurately. Therefore, the number of pedestrians visible cannot be determined precisely from this single still image.",
+       "elapsed_s": 1.169,
+       "prompt_tokens": 11823,
+       "completion_tokens": 61
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     4000,
+     3000
+    ],
+    "gen_size": [
+     4000,
+     3000
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "person",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 2,
+        "gen_count": 2,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_shibuya_crossing_reencode__real.jpg",
+    "degrade_shibuya_crossing_reencode__generated.jpg"
+   ]
+  },
+  {
+   "case": "degrade_shibuya_crossing_blur6",
+   "note": "blur6",
+   "run_id": "20261212-031227-c881fe",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 8.111,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "shibuya_crossing.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         454.0,
+         894.0,
+         999.0
+        ],
+        [
+         937.0,
+         198.0,
+         978.0,
+         266.0
+        ]
+       ],
+       "elapsed_s": 1.464,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "ped.visible",
+       "question": "Are there any pedestrians visible in the image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.182,
+       "prompt_tokens": 11826,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.count",
+       "question": "How many pedestrians are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "I can directly observe many pedestrians walking on the sidewalks and crossing the street in the foreground and middle ground of the image. I can also see additional pedestrians on the far side of the street, near the crosswalk and traffic lights. \n\nBased on what is directly visible in this image, there are well over 200 pedestrians.",
+       "elapsed_s": 1.37,
+       "prompt_tokens": 11823,
+       "completion_tokens": 68
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "shibuya_crossing__blur6.jpg",
+      "width": 4000,
+      "height": 3000,
+      "sha256": "30f14f3e23414f6f688932052770af7273a614027a506c5a11d58d014575afcf"
+     },
+     "grounding": [
+      {
+       "target": "person",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         0.0,
+         484.0,
+         999.0,
+         999.0
+        ],
+        [
+         150.0,
+         100.0,
+         186.0,
+         170.0
+        ]
+       ],
+       "elapsed_s": 4.683,
+       "completion_tokens": 71,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "ped.visible",
+       "question": "Are there any pedestrians visible in the image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.128,
+       "prompt_tokens": 11826,
+       "completion_tokens": 2
+      },
+      {
+       "id": "ped.count",
+       "question": "How many pedestrians are visible?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Not visible.",
+       "elapsed_s": 0.151,
+       "prompt_tokens": 11823,
+       "completion_tokens": 4
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": true,
+    "real_size": [
+     4000,
+     3000
+    ],
+    "gen_size": [
+     4000,
+     3000
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "person",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 2,
+        "gen_count": 2,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "ambiguous",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "degrade_shibuya_crossing_blur6__real.jpg",
+    "degrade_shibuya_crossing_blur6__generated.jpg"
+   ]
+  },
+  {
+   "case": "orientation_intersection_night",
+   "note": "real = upright copy, generated = as stored (EXIF rotated)",
+   "run_id": "20261212-031241-fb1f0a",
+   "mode": "pair",
+   "fake": false,
+   "elapsed_s": 7.485,
+   "roles": {
+    "real": {
+     "image": {
+      "name": "intersection_night__upright.jpg",
+      "width": 2160,
+      "height": 3840,
+      "sha256": "d7ca9b9feede2884d34ee53441ded7336fc5221fed8c36e801a963f228bcc7f1"
+     },
+     "grounding": [
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         174.0,
+         286.0,
+         232.0,
+         302.0
+        ],
+        [
+         620.0,
+         311.0,
+         645.0,
+         338.0
+        ]
+       ],
+       "elapsed_s": 3.237,
+       "completion_tokens": 75,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "tl.visible",
+       "question": "Are there any traffic lights visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.132,
+       "prompt_tokens": 8273,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.colors",
+       "question": "What is the visible color of each traffic light?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Red",
+       "elapsed_s": 0.132,
+       "prompt_tokens": 8273,
+       "completion_tokens": 2
+      },
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes, there is a pedestrian crosswalk ahead.",
+       "elapsed_s": 0.2,
+       "prompt_tokens": 8245,
+       "completion_tokens": 11
+      }
+     ]
+    },
+    "generated": {
+     "image": {
+      "name": "intersection_night.jpg",
+      "width": 3840,
+      "height": 2160,
+      "sha256": "1d7e1c040f9ac0edbedfb2dc7f56900b0218509204a72012f2bcbe535249c8d5"
+     },
+     "grounding": [
+      {
+       "target": "traffic light",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "2 valid box(es)",
+       "n_valid": 2,
+       "boxes_norm": [
+        [
+         174.0,
+         286.0,
+         232.0,
+         302.0
+        ],
+        [
+         620.0,
+         311.0,
+         645.0,
+         338.0
+        ]
+       ],
+       "elapsed_s": 3.17,
+       "completion_tokens": 75,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "tl.visible",
+       "question": "Are there any traffic lights visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.148,
+       "prompt_tokens": 8273,
+       "completion_tokens": 2
+      },
+      {
+       "id": "tl.colors",
+       "question": "What is the visible color of each traffic light?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Red",
+       "elapsed_s": 0.145,
+       "prompt_tokens": 8273,
+       "completion_tokens": 2
+      },
+      {
+       "id": "rsm.crosswalk",
+       "question": "Is there a pedestrian crosswalk ahead?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Yes",
+       "elapsed_s": 0.146,
+       "prompt_tokens": 8245,
+       "completion_tokens": 2
+      }
+     ]
+    }
+   },
+   "comparison": {
+    "same_resolution": false,
+    "real_size": [
+     2160,
+     3840
+    ],
+    "gen_size": [
+     3840,
+     2160
+    ],
+    "per_repeat": [
+     {
+      "repeat": 0,
+      "targets": [
+       {
+        "target": "traffic light",
+        "real_status": "detected",
+        "gen_status": "detected",
+        "real_count": 2,
+        "gen_count": 2,
+        "outcome": "both",
+        "excluded_reason": null,
+        "geometry": "resolution_mismatch",
+        "iou": null,
+        "center_dx_px": null,
+        "center_dy_px": null,
+        "center_distance_px": null,
+        "area_ratio": null
+       }
+      ],
+      "summary": {
+       "both": 1,
+       "real_only": 0,
+       "gen_only": 0,
+       "neither": 0,
+       "excluded": 0
+      }
+     }
+    ]
+   },
+   "thumbs": [
+    "orientation_intersection_night__real.jpg",
+    "orientation_intersection_night__generated.jpg"
+   ]
+  },
+  {
+   "case": "repeat_speed35",
+   "note": "",
+   "run_id": "20261212-031254-f22370",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 12.015,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "speed35.jpg",
+      "width": 2400,
+      "height": 1600,
+      "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65"
+     },
+     "grounding": [
+      {
+       "target": "traffic sign",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "4 valid box(es)",
+       "n_valid": 4,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         259.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         536.0,
+         78.0,
+         735.0,
+         436.0
+        ],
+        [
+         602.0,
+         434.0,
+         684.0,
+         612.0
+        ]
+       ],
+       "elapsed_s": 2.038,
+       "completion_tokens": 142,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 1,
+       "status": "detected",
+       "detail": "5 valid box(es)",
+       "n_valid": 5,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         257.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         350.0,
+         606.0,
+         389.0,
+         622.0
+        ],
+        [
+         538.0,
+         81.0,
+         734.0,
+         434.0
+        ],
+        [
+         602.0,
+         435.0,
+         683.0,
+         614.0
+        ]
+       ],
+       "elapsed_s": 1.959,
+       "completion_tokens": 176,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 2,
+       "status": "detected",
+       "detail": "5 valid box(es)",
+       "n_valid": 5,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         257.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         350.0,
+         606.0,
+         389.0,
+         622.0
+        ],
+        [
+         538.0,
+         81.0,
+         734.0,
+         434.0
+        ],
+        [
+         602.0,
+         435.0,
+         683.0,
+         614.0
+        ]
+       ],
+       "elapsed_s": 1.959,
+       "completion_tokens": 176,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 3,
+       "status": "detected",
+       "detail": "5 valid box(es)",
+       "n_valid": 5,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         257.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         350.0,
+         606.0,
+         389.0,
+         622.0
+        ],
+        [
+         538.0,
+         81.0,
+         734.0,
+         434.0
+        ],
+        [
+         602.0,
+         435.0,
+         683.0,
+         614.0
+        ]
+       ],
+       "elapsed_s": 1.96,
+       "completion_tokens": 176,
+       "answer_head": ""
+      },
+      {
+       "target": "traffic sign",
+       "repeat": 4,
+       "status": "detected",
+       "detail": "5 valid box(es)",
+       "n_valid": 5,
+       "boxes_norm": [
+        [
+         236.0,
+         405.0,
+         352.0,
+         472.0
+        ],
+        [
+         257.0,
+         529.0,
+         286.0,
+         592.0
+        ],
+        [
+         350.0,
+         606.0,
+         389.0,
+         622.0
+        ],
+        [
+         538.0,
+         81.0,
+         734.0,
+         434.0
+        ],
+        [
+         602.0,
+         435.0,
+         683.0,
+         614.0
+        ]
+       ],
+       "elapsed_s": 1.959,
+       "completion_tokens": 176,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.108,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "Speed limit 35\nNo parking\nNo parking with arrow pointing up\nSiskiyou next signal",
+       "elapsed_s": 0.303,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 1,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.103,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 1,
+       "status": "answered",
+       "answer": "Speed limit sign: 35\n\nNo parking sign\n\nGreen street sign: Siskiyou Next Signal",
+       "elapsed_s": 0.275,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 2,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 2,
+       "status": "answered",
+       "answer": "Speed limit sign: 35\n\nNo parking sign\n\nGreen street sign: Siskiyou Next Signal",
+       "elapsed_s": 0.277,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 3,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 3,
+       "status": "answered",
+       "answer": "Speed limit sign: 35\n\nNo parking sign\n\nGreen street sign: Siskiyou Next Signal",
+       "elapsed_s": 0.276,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      },
+      {
+       "id": "sign.speed_value",
+       "question": "What speed limit is indicated by the visible sign?",
+       "repeat": 4,
+       "status": "answered",
+       "answer": "35",
+       "elapsed_s": 0.104,
+       "prompt_tokens": 3857,
+       "completion_tokens": 3
+      },
+      {
+       "id": "sign.list",
+       "question": "What traffic signs are visible in this image?",
+       "repeat": 4,
+       "status": "answered",
+       "answer": "Speed limit sign: 35\n\nNo parking sign\n\nGreen street sign: Siskiyou Next Signal",
+       "elapsed_s": 0.277,
+       "prompt_tokens": 3856,
+       "completion_tokens": 23
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "repeat_speed35__single.jpg"
+   ]
+  },
+  {
+   "case": "repeat_niigata_road",
+   "note": "",
+   "run_id": "20261212-031308-39e295",
+   "mode": "single",
+   "fake": false,
+   "elapsed_s": 7.82,
+   "roles": {
+    "single": {
+     "image": {
+      "name": "niigata_road.jpg",
+      "width": 3648,
+      "height": 2736,
+      "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59"
+     },
+     "grounding": [
+      {
+       "target": "vehicle",
+       "repeat": 0,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         641.0,
+         313.0,
+         667.0
+        ]
+       ],
+       "elapsed_s": 2.229,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 1,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         643.0,
+         313.0,
+         668.0
+        ]
+       ],
+       "elapsed_s": 0.775,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 2,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         643.0,
+         313.0,
+         668.0
+        ]
+       ],
+       "elapsed_s": 0.775,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 3,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         643.0,
+         313.0,
+         668.0
+        ]
+       ],
+       "elapsed_s": 0.774,
+       "completion_tokens": 40,
+       "answer_head": ""
+      },
+      {
+       "target": "vehicle",
+       "repeat": 4,
+       "status": "detected",
+       "detail": "1 valid box(es)",
+       "n_valid": 1,
+       "boxes_norm": [
+        [
+         301.0,
+         643.0,
+         313.0,
+         668.0
+        ]
+       ],
+       "elapsed_s": 0.776,
+       "completion_tokens": 40,
+       "answer_head": ""
+      }
+     ],
+     "vqa": [
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 0,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.262,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 1,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 1,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.257,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 2,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 2,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.257,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 3,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 3,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.257,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      },
+      {
+       "id": "lane.left_type",
+       "question": "Is the left ego-lane boundary solid or dashed?",
+       "repeat": 4,
+       "status": "answered",
+       "answer": "The left ego-lane boundary is solid.",
+       "elapsed_s": 0.21,
+       "prompt_tokens": 9903,
+       "completion_tokens": 10
+      },
+      {
+       "id": "rsm.list",
+       "question": "What road surface markings are visible in this image?",
+       "repeat": 4,
+       "status": "answered",
+       "answer": "White directional arrows are painted on the road surface.",
+       "elapsed_s": 0.257,
+       "prompt_tokens": 9891,
+       "completion_tokens": 11
+      }
+     ]
+    }
+   },
+   "thumbs": [
+    "repeat_niigata_road__single.jpg"
+   ]
+  }
+ ]
+}

@@ -172,3 +172,13 @@ def test_ui_defines_every_element_id_the_browser_e2e_uses():
     ui = (ROOT / "cosmos_mvp" / "ui.py").read_text()
     missing = [i for i in ids if f'elem_id="{i}"' not in ui]
     assert not missing, missing
+
+
+def test_ui_builds_with_an_unreachable_nim(tmp_path):
+    """Catches Gradio API changes (component arguments) without a browser."""
+    from cosmos_mvp.config import Settings
+    from cosmos_mvp.ui import backend_markdown, build_ui
+    from cosmos_mvp.client import NimClient
+    demo = build_ui(Settings(nim_url="http://127.0.0.1:9", output_dir=tmp_path))
+    assert type(demo).__name__ == "Blocks"
+    assert "unreachable" in backend_markdown(NimClient("http://127.0.0.1:9", 1).describe())

@@ -218,3 +218,12 @@ def test_backend_records_the_selected_profile_not_the_whole_manifest(fake_url, m
     client.profile({"selectedModelProfileId": "p1"}, {"release": "2.2.0"})
     assert calls == ["/v1/manifest"]                     # fetched once per NIM start
     assert "manifest" not in client.describe().to_dict()  # never the whole document
+
+
+def test_output_cut_at_max_tokens_is_truncated_not_counted(settings, images):
+    run, _, _ = _pair(settings, images, ["truncate", "person"])
+    g = run["results"]["real"]["grounding"][0]
+    assert g["status"] == "truncated" and "max_tokens" in g["detail"] and g["boxes"]
+    t = {c["target"]: c for c in run["comparison"]["per_repeat"][0]["targets"]}
+    assert t["truncate"]["outcome"] == "excluded" and "truncated" in t["truncate"]["excluded_reason"]
+    assert t["truncate"]["real_count"] is None

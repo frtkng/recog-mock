@@ -4,7 +4,35 @@
 開発ルールは [CLAUDE.md](CLAUDE.md)、利用方法は [README.md](README.md)、AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、
 検証結果の詳細は [docs/validation/index.html](docs/validation/index.html) にあります。
 
-## 現在の開発状況（2026-12-03）
+## MVP2（Cosmos 3 Nano Reasoner）の状況 — ブランチ `feature/mvp2-cosmos3-nano`（2026-12-12）
+
+* **目的**: NVIDIA Cosmos 3 Nano Reasoner（NIM）で、実画像と再構成・生成画像の 2D Grounding と VQA の差を確認できる評価環境（技術探索）。
+  仕様の要点は CLAUDE.md §1・§4.1、設計と選定理由は [docs/mvp2/design.md](docs/mvp2/design.md)、実測結果は [docs/mvp2/results.md](docs/mvp2/results.md)、
+  AWS 手順は [docs/mvp2/aws.md](docs/mvp2/aws.md)。
+* **達成**: 個人 AWS（東京・g6e.xlarge・L40S）で公式 NIM `cosmos3:2.2.0`（Reasoner / nano / FP8、digest とプロファイルを固定）が起動し、
+  公式サンプルの VQA・Grounding が成功。アプリ（Gradio・CLI・Fake NIM）で静止画 1 枚とペアの評価、BBox 表示、VQA の左右比較、保存・zip が動作。
+  実 NIM に対するブラウザ E2E 34/34、スモーク全通過、単体テスト 291 件（MVP1 の回帰を含む）。
+* **主な所見**（results.md §7・§11）: 大きな標識・物体は良好。小さい物体・密集場面・路面の絵柄で Grounding が誤る。対象を消すと VQA は `not visible` と
+  答えるが Grounding は別の箱を返す。見た目が変わらない再エンコードや反復でも回答が揺れるため、差の判断には反復・統計が要る。
+* **検証中に見つけて直した不具合**: EXIF の向き（NIM は適用する）、`/v1/manifest`（9.2 MB）を毎回保存して画面が 100 秒遅れた件、出力の打ち切り（`truncated`）。
+* **`main` へは未マージ**（技術検証の結果を見て統合方法を判断した後、承認を得てから）。MVP1 のベースラインはタグ `mvp1-baseline`。
+
+### MVP2 の残課題（優先順）
+
+1. 実際の NuRec 再構成画像と実カメラ画像のペアでの評価（今回は公開写真と人工的な劣化のみ）。
+2. 評価器の妥当性: 人手の正解（少数でよい）・既知の劣化条件での反復評価と、RT-DETR（MVP1）との比較 → 採用判断（A / B / C、仕様 §16）。
+3. BF16 プロファイルとの比較（`nim.conf` の `NIM_MODEL_PROFILE` を変える。RAM 不足なら g6e.2xlarge）。
+4. 未検証の機能: Grounding の `schema` / `schema_allow_empty` モード、thinking モード、1 回目とそれ以降で出力が変わる原因。
+5. MVP2 環境の `down`（削除）の実行確認（コードは実装済み。削除するかは利用者の判断）。
+
+### MVP2 の AWS リソース（課金対象）
+
+* スタック `recog-mock-mvp2`（東京）: EC2 g6e.xlarge・EBS gp3 200 GB・SG（インバウンド 0）・IAM ロール / プロファイル（SSM + NGC パラメータ読み取り）、
+  SSM パラメータ `/recog-mock-mvp2/ngc-api-key`（SecureString、利用者が登録）。ID はこの PC の `deploy/state/recog-mock-mvp2.env`（git 管理外）。
+* 費用: 稼働中 $2.699/時、停止中は EBS 約 $19.2/月。毎日 22:00 に自動停止。2026-12-12 は約 4 時間稼働。
+* 設定ファイル: `deploy/aws-mvp2.env`（git 管理外。テンプレートは `cosmos_mvp/ops/aws-mvp2.env.example`）。操作は `RECOG_AWS_ENV=deploy/aws-mvp2.env scripts/aws/recog-aws.sh <command>`。
+
+## MVP1 の開発状況（2026-12-03）
 
 * アプリ（RT-DETRv2-L による認識一致性評価、Gradio UI）は機能がそろい、**個人 AWS の g4dn.xlarge（Tesla T4）で検証済み**です。
   Windows の Edge から、静止画・MP4 のアップロード → GPU 推論 → 結果表示 → ペアの一致性評価 → 閾値変更 → CSV / manifest / MP4 のダウンロードまで、
@@ -152,13 +180,17 @@
 ## 別の Claude Code セッションで最初に実施すべき作業
 
 1. `CLAUDE.md` → 本ファイル → `README.md` の順に読む（過去のチャット履歴は不要）。
-2. ブランチを確認: `git fetch && git checkout dev && git log --oneline -10`。
+2. ブランチを確認: `git fetch && git checkout dev && git log --oneline -10`（MVP1）。**MVP2 は `git checkout feature/mvp2-cosmos3-nano`**。
 3. ローカルのテスト環境を作り、全テストを通す（CLAUDE.md §6）:
    `python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt -c constraints.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple && python -m pytest -q -o addopts=""`
 4. AWS で作業する場合は、**利用者の承認を得てから**:
    `cp docs/aws.env.example deploy/aws.env`（値は利用者に確認）→ `scripts/aws/recog-aws.sh check`（読み取りのみ）→ `up --yes` → `deploy` → `smoke`。
    終了時は `down --yes`。認証情報は読まない・表示しない。
 5. Windows からの利用は `scripts/aws/recog-aws.sh connect`（docs/deploy_ec2.md §5.4・§7）。ブラウザ E2E は §7.4。
+   **MVP2** は `RECOG_AWS_ENV=deploy/aws-mvp2.env` を付けて同じコマンド（docs/mvp2/aws.md）。NGC キーは利用者が `ngc-key` で登録する。
+   MVP2 の検証は `stack.sh run python -m cosmos_mvp.verify`、ブラウザ E2E は `cosmos_mvp/e2e_browser.py`（Windows の Edge から SSM トンネル経由）。
+   GPU なしの開発は Fake NIM（`python -m cosmos_mvp.fake_nim`）。結果ファイルの取得は Windows 版プラグインのトンネル + Windows の curl が速い
+   （SSM の対話セッションで大きな出力を流すと崩れる。トンネルを止めたらサーバ側のセッションも閉じる）。
 6. 作業後は本ファイルの「現在の開発状況」「残課題」を更新する。
 
 ## 手元の PC に残しているもの（参考）
