@@ -5,6 +5,8 @@
 #   <question>.b3s  the same JSON enforced by response_format (guided decoding, json_schema)
 #   <question>.b4   closed choice + evidence rules (only what is visible; no inference from
 #                   road rules; not visible vs uncertain vs absent)
+#   <question>.b4t  b4 + the documented <think>/<answer> output format (prompt-driven thinking;
+#                   the native enable_thinking flag had no effect on this NIM, D_thinking)
 # mvp2.<id>: the MVP2 preset question verbatim (baseline reproduction).
 # g.<target>.<template>: grounding; g1 = MVP2 template, g2 = one tight box per real object,
 #   g3 = g2 + exclude depictions, g3s = g3 with the allow-empty grounding schema enforced.
@@ -21,12 +23,22 @@ instructions:
     answer "not visible". If it can be seen but you cannot read or judge it, answer "uncertain".
     If it is clearly absent from the scene, answer "no" (or "none").
 
+  think: >-
+    Answer the question in the following format: <think>
+    your reasoning
+    </think>
+
+    <answer>
+    your answer
+    </answer>.
+
 formats:
   b1: {instruction: [common]}
   b2: {suffix: choice}
   b3: {suffix: json}
   b3s: {suffix: json, response_format: question_schema}
   b4: {suffix: choice, instruction: [evidence]}
+  b4t: {suffix: choice, instruction: [evidence, think]}   # prompt-driven thinking (D2)
 
 questions:
   - id: edge_left_color

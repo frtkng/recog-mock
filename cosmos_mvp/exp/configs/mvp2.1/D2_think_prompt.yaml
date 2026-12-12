@@ -1,0 +1,42 @@
+id: D2_think_prompt
+hypothesis: H4
+description: Thinking requested in the prompt (<think>...</think><answer>...</answer>, the format documented for the Cosmos
+  3 Reasoner) on the D_thinking VQA cases; compare with D_thinking t0.0_off (b4).
+params:
+  max_tokens: 4096
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 0.0
+  repetition_penalty: 1.0
+  seed: 0
+  enable_thinking: false
+cases:
+- image: niigata_road
+  prompts:
+  - edge_left_color.b4t
+  - center_line_type.b4t
+  - crosswalk_present.b4t
+  - stop_line_present.b4t
+  - arrow_left_dir.b4t
+  - arrow_right_dir.b4t
+- image: seattle_street
+  prompts:
+  - bicycle_symbol.b4t
+  - brake_state.b4t
+  - stop_sign_present.b4t
+- image: speed35
+  prompts:
+  - speed_limit_value.b4t
+  - tl_color.b4t
+  - brake_state.b4t
+- image: intersection_night
+  prompts:
+  - tl_color.b4t
+  - speed_limit_value.b4t
+conditions:
+  t0.0:
+    params:
+      temperature: 0.0
+repeats: 3
+order: blocked
