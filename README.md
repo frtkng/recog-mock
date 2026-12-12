@@ -14,6 +14,7 @@
 | [docs/deploy_ec2.md](docs/deploy_ec2.md) | AWS への構築・デプロイ・Windows からの接続・削除の手順 |
 | [HANDOVER.md](HANDOVER.md) | 現在の状況・残課題・別環境での再開手順 |
 | [CLAUDE.md](CLAUDE.md) | 開発方針・守るべき制約・テスト・Done 基準（Claude Code / 開発者向け） |
+| **[MVP2 推論結果レポート（docs/mvp2/report/index.html）](docs/mvp2/report/index.html)** | Cosmos 3 Nano Reasoner の全ケースの入出力（画像・プロンプト・回答・比較）。ブラウザで直接開けます |
 | [docs/mvp2/](docs/mvp2/) | **MVP2**（ブランチ `feature/mvp2-cosmos3-nano`）: Cosmos 3 Nano Reasoner（NIM）による Grounding・VQA の一致性評価。設計・AWS 手順・検証結果 |
 
 > **MVP2（技術探索・開発中）**: `cosmos_mvp/` は MVP1 と独立したアプリ（GPU 不要の Gradio アプリ + 別コンテナの Cosmos3 NIM）。

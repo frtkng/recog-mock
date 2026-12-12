@@ -8,7 +8,7 @@
 
 * **目的**: NVIDIA Cosmos 3 Nano Reasoner（NIM）で、実画像と再構成・生成画像の 2D Grounding と VQA の差を確認できる評価環境（技術探索）。
   仕様の要点は CLAUDE.md §1・§4.1、設計と選定理由は [docs/mvp2/design.md](docs/mvp2/design.md)、実測結果は [docs/mvp2/results.md](docs/mvp2/results.md)、
-  AWS 手順は [docs/mvp2/aws.md](docs/mvp2/aws.md)。
+  AWS 手順は [docs/mvp2/aws.md](docs/mvp2/aws.md)、全ケースの入出力は [docs/mvp2/report/index.html](docs/mvp2/report/index.html)（`python -m cosmos_mvp.report` で生成）。
 * **達成**: 個人 AWS（東京・g6e.xlarge・L40S）で公式 NIM `cosmos3:2.2.0`（Reasoner / nano / FP8、digest とプロファイルを固定）が起動し、
   公式サンプルの VQA・Grounding が成功。アプリ（Gradio・CLI・Fake NIM）で静止画 1 枚とペアの評価、BBox 表示、VQA の左右比較、保存・zip が動作。
   実 NIM に対するブラウザ E2E 34/34、スモーク全通過、単体テスト 291 件（MVP1 の回帰を含む）。

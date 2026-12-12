@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Cosmos 3 推論結果レポート</title>
+<style>
+:root{--bg:#ffffff;--fg:#191919;--muted:#666666;--line:#e2e2e2;--panel:#f6f7f9;--accent:#c2410c;
+--s1:#257de0;--good:#0a7a2a;--bad:#c62828;--warn:#9a6700;--diff:rgba(242,166,0,.14);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#ececec;--muted:#a0a0a0;
+--line:#33373d;--panel:#1f2226;--accent:#fb923c;--s1:#338ced;--good:#4ade80;--bad:#f87171;--warn:#e3b341;
+--diff:rgba(227,179,65,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#ececec;--muted:#a0a0a0;--line:#33373d;--panel:#1f2226;--accent:#fb923c;
+--s1:#338ced;--good:#4ade80;--bad:#f87171;--warn:#e3b341;--diff:rgba(227,179,65,.16);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.65 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.25rem;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.8em 0 .4em}h4{font-size:.95rem;margin:1.2em 0 .3em}p{margin:.5em 0}
+.muted{color:var(--muted)}code{font-size:.88em;background:var(--panel);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+nav.toc{background:var(--panel);border-radius:10px;padding:10px 16px;margin:14px 0;columns:2;column-gap:28px;font-size:.92rem}
+nav.toc a{display:block;color:var(--fg);text-decoration:none;padding:1px 0}nav.toc a:hover{color:var(--accent)}
+@media (max-width:640px){nav.toc{columns:1}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border-radius:10px;padding:10px 14px}.kpi b{display:block;font-size:1.4rem;line-height:1.3}
+.kpi span{color:var(--muted);font-size:.85rem}
+.tw{overflow-x:auto;margin:.6em 0}table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600;white-space:nowrap}td.num{text-align:right;white-space:nowrap}
+td.ans{min-width:16em;white-space:pre-line}tr.diff td{background:var(--diff)}
+.note{border-left:4px solid var(--accent);background:var(--panel);padding:8px 12px;border-radius:0 8px 8px 0;margin:.8em 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+figure{margin:.6em 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+figure.single{max-width:760px}td.id{white-space:nowrap}td.id code{overflow-wrap:normal}
+.mk{font-weight:700;white-space:nowrap}.mk-ok{color:var(--good)}.mk-ng{color:var(--bad)}.mk-part{color:var(--warn)}.mk-na{color:var(--muted)}
+.st{font-family:ui-monospace,Consolas,monospace;font-size:.85em;white-space:nowrap}
+.st-detected,.st-answered{color:var(--good)}.st-none_detected{color:var(--s1)}
+.st-truncated,.st-parse_error,.st-api_error{color:var(--bad)}.st-absent_answer,.st-unable{color:var(--warn)}
+.badge{display:inline-block;font-size:.75rem;padding:0 .45em;border-radius:6px;border:1px solid var(--line);color:var(--muted);margin-left:.3em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;margin:6px 0}
+ul.tight li{margin:.15em 0}a{color:var(--s1)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<header><div class="muted">MVP2 技術検証レポート · 2026-12-12 · 個人 AWS（ap-northeast-1・g6e.xlarge・NVIDIA L40S）</div>
+<h1>Cosmos 3 Nano Reasoner（NIM）推論結果レポート</h1>
+<p>実画像と再構成・生成画像の比較に Cosmos 3 Nano Reasoner を使えるかを探るため、公開写真と人工的な劣化画像で
+<b>2D Grounding（BBox）と VQA</b> の入出力を記録した。数値と回答はすべて検証の出力
+（<code>docs/mvp2/evidence/verify_summary.json</code>、<code>python -m cosmos_mvp.verify</code>）から生成している
+（<code>python -m cosmos_mvp.report</code>）。</p>
+<div class="note"><b>読み方</b>: 「目視」は Claude が描画済み画像を見て判断した結果で、人手の正解データとの比較ではない。空欄は判断していない。
+この検証は能力を探るための初期確認で、<b>正式な性能評価ではない</b>。考察の文書は <a href="../results.md">results.md</a>、設計は <a href="../design.md">design.md</a>。</div>
+</header>
+<div class="kpis">
+<div class="kpi"><b>324</b><span>実推論リクエスト（35 ケース、すべて実 NIM・fake: false）</span></div>
+<div class="kpi"><b>0.21 秒</b><span>VQA 1 問の応答時間（中央値）</span></div>
+<div class="kpi"><b>1.47 秒</b><span>Grounding 1 対象の応答時間（中央値）</span></div>
+<div class="kpi"><b>2 / 2</b><span>公式サンプル（Grounding・VQA）成功</span></div>
+<div class="kpi"><b>34/34</b><span>ブラウザ E2E（Edge → SSM → 実 NIM）</span></div>
+<div class="kpi"><b>319 秒</b><span>停止中から起動して推論できるまで</span></div>
+</div>
+<nav class="toc"><a href="#findings">1. 主な所見</a><a href="#env">2. 検証環境</a><a href="#official">3. 公式サンプル</a><a href="#grounding">4. 2D Grounding</a><a href="#vqa">5. VQA</a><a href="#degrade">6. 劣化ペア（実 vs 生成）</a><a href="#repeat">7. 反復（同じ入力）</a><a href="#orientation">8. 画像の向き（EXIF）</a><a href="#app">9. アプリの動作確認</a><a href="#todo">10. 未確認事項</a><a href="#license">11. 出典・ライセンス</a></nav>
+<h2 id="findings">1. 主な所見</h2>
+<div class="grid2"><div><h4>良かった点（目視・5 枚の範囲）</h4><ul class="tight">
+<li>大きく明瞭な物体は位置が正確（公式例の荷、SPEED 35 の標識、手前の車）。</li>
+<li>大きな文字・数字を読める（制限速度「35」は劣化後も保たれた）。</li>
+<li>対象を完全に消すと、VQA は <code>not visible</code> と答えた（2/2）。</li>
+<li>静止画で判断できない灯火状態に、指示した区分（<code>not visible</code> など）で答えた。</li>
+<li>応答が速い（VQA 中央値 0.21 秒）。</li></ul></div>
+<div><h4>弱い点・リスク</h4><ul class="tight">
+<li>小さい物体・密集場面・路面の絵柄で Grounding が誤る（群衆を 1 箱、自転車マークを二輪車）。</li>
+<li>対象がないときも Grounding は別の箱を返しうる（<code>[]</code> を指示しても）。</li>
+<li>幻覚（路面の BIKE の文字、止まれの標識）と、同じ画像での矛盾（信号の色）。</li>
+<li>見た目が変わらない再エンコードや反復でも回答が揺れる。差の判断には反復と統計が必要。</li>
+<li>距離などの数値は根拠が乏しい。箱の列挙が繰り返しになり出力が打ち切られることがある（2 件）。</li></ul></div></div>
+<div class="legend"><span>目視の記号:</span><span><span class="mk mk-ok">✓</span> 妥当</span><span><span class="mk mk-ng">✗</span> 誤り</span><span><span class="mk mk-part">△</span> 一部・揺れ</span><span><span class="mk mk-na">?</span> 判断不可</span>
+<span><span class="st st-detected">detected</span> 箱あり</span><span><span class="st st-none_detected">none_detected</span> 有効な JSON で 0 件</span>
+<span><span class="st st-truncated">truncated</span> 出力が上限で打ち切り（件数に数えない）</span></div>
+<h2 id="env">2. 検証環境</h2><div class="tw"><table><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr class=""><td>モデル（NIM が返す ID）</td><td><code>nvidia/cosmos3-nano-reasoner</code>（model_type: reasoner）</td></tr><tr class=""><td>NIM</td><td><code>nvcr.io/nim/nvidia/cosmos3:2.2.0</code>（release 2.2.0 / api 3.1.0、digest は design.md・nim.conf で固定）</td></tr><tr class=""><td>プロファイル</td><td><code>9d6923ee510b4a17…</code> — cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2, cosmos3:dflash-nano-bf16-v1-v2（ModelOpt FP8 + DFlash）</td></tr><tr class=""><td>GPU</td><td>NVIDIA L40S 46 GB（compute capability 8.9）、ドライバ 595.112.13、vLLM 0.28.0（NIM 内）</td></tr><tr class=""><td>推論パラメータ（全ケース共通）</td><td>max_tokens 4096, temperature 0.7, top_p 0.8, top_k 20, presence_penalty 0, repetition_penalty 1.0, seed 0, thinking off（公式クックブックの既定値）</td></tr><tr class=""><td>Grounding のプロンプト</td><td><code>Locate the accurate bounding box of every {target} in the image. Return a json. If there is no {target} in the image, return an empty json list [].</code>（公式例の文 + 「なければ []」）</td></tr><tr class=""><td>VQA の共通指示</td><td>見えないこと・判断できないことは推測せずそう答える、観察と推測を分ける（灯火・距離はカテゴリ別の指示を追加）</td></tr><tr class=""><td>実行</td><td>20261212-030627 UTC 開始、全 324 リクエスト・407.2 秒。応答時間 最小 0.086 / 中央値 0.261 / 最大 23.135 秒</td></tr></tbody></table></div>
+<h2 id="official">3. 公式サンプル（公式の画像とプロンプトをそのまま使用）</h2>
+<p class="muted">画像は cosmos-framework の公式クックブック（OpenMDW-1.1）。指示文は追加していない。</p>
+<div class="grid2"><div><figure><a href="assets/official_grounding__single.jpg"><img src="assets/official_grounding__single.jpg" alt="grounding_2d.png（624×416）と返った箱" loading="lazy"></a><figcaption>grounding_2d.png（624×416）と返った箱</figcaption></figure>
+<p><b>入力</b>: <code>Locate the accurate bounding box of the load as a whole. Return a json.</code></p>
+<p><b>出力</b>: <span class="st st-detected">detected</span> <code>[218, 143, 483, 714]</code>（0.52 秒） <span class="mk mk-ok" title="妥当">✓</span> 荷（パレット上の袋の山）全体を正しく囲む</p></div>
+<div><figure><a href="assets/official_caption__single.jpg"><img src="assets/official_caption__single.jpg" alt="robot_153.jpg（1280×720）" loading="lazy"></a><figcaption>robot_153.jpg（1280×720）</figcaption></figure>
+<p><b>入力</b>: <code>Caption the image in detail.</code></p>
+<p><b>出力</b>（1.65 秒） <span class="mk mk-ok" title="妥当">✓</span> <span class="muted">ロボットの手・台・箱・人物・赤いボールなど、内容は画像と整合（細部は未判定）</span></p>
+<div class="note" style="white-space:pre-line">The image captures a detailed scene in a workshop or lab, viewed from a first-person perspective. In the foreground, two robotic arms with black and silver fingers are prominently displayed. These arms rest on a light tan wooden table. In the center of the table, there is a dark brown wooden box with a lid that is partially open. 
+
+In the background, a person dressed in black pants, a blue shirt, and a blue jacket stands to the left. Further back, a black office chair is visible, along with a black tripod positioned in front of a black desk. On the desk, there is a computer monitor and a red ball. The floor is a gray tile, and there are various objects scattered around, including a black and yellow tape measure on the floor and some black objects to the right of the table.</div></div></div>
+<h2 id="grounding">4. 2D Grounding（5 対象 × 4 枚、1 対象 = 1 リクエスト）</h2><p class="muted">箱は 0〜1000 の正規化座標で返り、元画像の画素に変換して描画した。Confidence は返らない。</p>
+<h3>日本の道路（新潟、3648×2736）</h3><figure class="single"><a href="assets/grounding_niigata_road__single.jpg"><img src="assets/grounding_niigata_road__single.jpg" alt="日本の道路（新潟、3648×2736） — 全対象の箱" loading="lazy"></a><figcaption>日本の道路（新潟、3648×2736） — 全対象の箱</figcaption></figure><div class="tw"><table><thead><tr><th>対象</th><th>状態</th><th>件数</th><th>秒</th><th>箱（0〜1000 正規化 x1, y1, x2, y2）</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td>person</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.88</td><td>[381, 651, 393, 668]</td><td><span class="mk mk-na" title="判断不可">?</span></td><td>遠方で小さく、正否を判断できない</td></tr><tr class=""><td>vehicle</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.81</td><td>[301, 641, 313, 667]</td><td><span class="mk mk-na" title="判断不可">?</span></td><td>遠方で小さく、正否を判断できない</td></tr><tr class=""><td>two-wheeler (bicycle or motorcycle)</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">1.00</td><td>[342, 640, 355, 665]</td><td><span class="mk mk-na" title="判断不可">?</span></td><td>遠方で小さく、正否を判断できない</td></tr><tr class=""><td>traffic sign</td><td><span class="st st-detected">detected</span></td><td class="num">8</td><td class="num">4.59</td><td>[220, 510, 257, 557], [220, 557, 256, 574], [338, 604, 346, 622], [371, 487, 411, 528] <span class="muted">… ほか 4</span></td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>左の進入禁止標識と補助標識、右の柱の標識群の位置が合う</td></tr><tr class=""><td>traffic light</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.91</td><td>[326, 458, 344, 466]</td><td></td><td></td></tr></tbody></table></div>
+<h3>市街地の道路（シアトル、2106×1407）</h3><figure class="single"><a href="assets/grounding_seattle_street__single.jpg"><img src="assets/grounding_seattle_street__single.jpg" alt="市街地の道路（シアトル、2106×1407） — 全対象の箱" loading="lazy"></a><figcaption>市街地の道路（シアトル、2106×1407） — 全対象の箱</figcaption></figure><div class="tw"><table><thead><tr><th>対象</th><th>状態</th><th>件数</th><th>秒</th><th>箱（0〜1000 正規化 x1, y1, x2, y2）</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td>person</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.98</td><td>[79, 500, 94, 523]</td><td></td><td></td></tr><tr class=""><td>vehicle</td><td><span class="st st-detected">detected</span></td><td class="num">7</td><td class="num">2.49</td><td>[572, 457, 731, 626], [540, 429, 653, 570], [512, 488, 523, 521], [512, 490, 547, 531] <span class="muted">… ほか 3</span></td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>駐車車両（銀のセダン・白の SUV）を囲む。奥の小さい箱は未判定</td></tr><tr class=""><td>two-wheeler (bicycle or motorcycle)</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.56</td><td>[414, 612, 545, 687]</td><td><span class="mk mk-ng" title="誤り">✗</span></td><td>路面に描かれた自転車マーク（シェアロー）を検出</td></tr><tr class=""><td>traffic sign</td><td><span class="st st-detected">detected</span></td><td class="num">6</td><td class="num">2.12</td><td>[312, 416, 322, 444], [513, 469, 522, 482], [530, 462, 538, 471], [532, 469, 540, 480] <span class="muted">… ほか 2</span></td><td></td><td></td></tr><tr class=""><td>traffic light</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">0.51</td><td>[452, 469, 455, 475]</td><td></td><td></td></tr></tbody></table></div>
+<h3>速度標識のある道路（2400×1600）</h3><figure class="single"><a href="assets/grounding_speed35__single.jpg"><img src="assets/grounding_speed35__single.jpg" alt="速度標識のある道路（2400×1600） — 全対象の箱" loading="lazy"></a><figcaption>速度標識のある道路（2400×1600） — 全対象の箱</figcaption></figure><div class="tw"><table><thead><tr><th>対象</th><th>状態</th><th>件数</th><th>秒</th><th>箱（0〜1000 正規化 x1, y1, x2, y2）</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td>person</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">1.12</td><td>[106, 780, 119, 811]</td><td></td><td></td></tr><tr class=""><td>vehicle</td><td><span class="st st-detected">detected</span></td><td class="num">2</td><td class="num">0.95</td><td>[0, 774, 75, 916], [133, 765, 194, 831]</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>左手前の黒い車を囲む</td></tr><tr class=""><td>two-wheeler (bicycle or motorcycle)</td><td><span class="st st-none_detected">none_detected</span></td><td class="num">0</td><td class="num">0.11</td><td></td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>二輪車は写っていない</td></tr><tr class=""><td>traffic sign</td><td><span class="st st-detected">detected</span></td><td class="num">5</td><td class="num">1.94</td><td>[236, 405, 352, 472], [259, 529, 286, 592], [350, 606, 389, 622], [537, 81, 733, 434] <span class="muted">… ほか 1</span></td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>SPEED 35・駐車禁止・Siskiyou・P の標識を囲む</td></tr><tr class=""><td>traffic light</td><td><span class="st st-detected">detected</span></td><td class="num">2</td><td class="num">0.82</td><td>[14, 678, 21, 701], [21, 753, 26, 768]</td><td></td><td></td></tr></tbody></table></div>
+<h3>スクランブル交差点（渋谷、上方から、4000×3000）</h3><figure class="single"><div class="note muted">画像は掲載していない（スクランブル交差点（渋谷、上方から、4000×3000） — 全対象の箱）</div></figure><div class="tw"><table><thead><tr><th>対象</th><th>状態</th><th>件数</th><th>秒</th><th>箱（0〜1000 正規化 x1, y1, x2, y2）</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td>person</td><td><span class="st st-detected">detected</span></td><td class="num">2</td><td class="num">4.88</td><td>[0, 454, 894, 999], [937, 198, 978, 266]</td><td><span class="mk mk-ng" title="誤り">✗</span></td><td>群衆全体を 1 個の大きな箱で囲み、もう 1 個は屋外広告の顔。個々の歩行者を分けない</td></tr><tr class=""><td>vehicle</td><td><span class="st st-detected">detected</span></td><td class="num">33</td><td class="num">19.54</td><td>[0, 508, 35, 521], [0, 523, 24, 546], [0, 547, 22, 568], [0, 643, 54, 695] <span class="muted">… ほか 29</span></td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>画像の左端に実在しない小さな箱が縦に並ぶ</td></tr><tr class=""><td>two-wheeler (bicycle or motorcycle)</td><td><span class="st st-detected">detected</span></td><td class="num">1</td><td class="num">1.06</td><td>[671, 485, 693, 496]</td><td></td><td></td></tr><tr class=""><td>traffic sign</td><td><span class="st st-detected">detected</span></td><td class="num">31</td><td class="num">17.34</td><td>[34, 498, 41, 504], [103, 506, 115, 519], [103, 521, 110, 532], [108, 505, 118, 520] <span class="muted">… ほか 27</span></td><td></td><td></td></tr><tr class=""><td>traffic light</td><td><span class="st st-detected">detected</span></td><td class="num">2</td><td class="num">1.49</td><td>[678, 519, 684, 534], [773, 498, 780, 511]</td><td></td><td></td></tr></tbody></table></div>
+<h2 id="vqa">5. VQA（カテゴリ別プリセット、1 問 = 1 リクエスト）</h2><p class="muted">全 251 件で回答を取得（<code>answered</code>）。回答は原文のまま。画像は §4 と同じ。</p>
+<h3>新潟の道路 — 区画線・路面標示・道路標識</h3><p class="muted">categories: lane_markings, road_markings, traffic_signs · 13.741 秒</p><div class="tw"><table><thead><tr><th>ID</th><th>質問</th><th>回答（原文）</th><th>秒</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td class="id"><code>lane.visible</code></td><td>Are the left and right ego-lane boundaries visible?</td><td class="ans">Yes, the left and right ego-lane boundaries are visible.</td><td class="num">1.59</td><td></td><td></td></tr><tr class=""><td class="id"><code>lane.left_type</code></td><td>Is the left ego-lane boundary solid or dashed?</td><td class="ans">The left ego-lane boundary is solid.</td><td class="num">0.25</td><td></td><td></td></tr><tr class=""><td class="id"><code>lane.right_type</code></td><td>Is the right ego-lane boundary solid or dashed?</td><td class="ans">The right ego-lane boundary is dashed.</td><td class="num">0.23</td><td></td><td></td></tr><tr class=""><td class="id"><code>lane.colors</code></td><td>What colors are the left and right ego-lane boundaries?</td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="num">0.30</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>条件によって「見えない」「緑」「白」と揺れる（§6）</td></tr><tr class=""><td class="id"><code>lane.degraded</code></td><td>Are there any faded, blurred, or missing lane markings?</td><td class="ans">Yes, there are faded, blurred, or missing lane markings. The white painted arrows on the road are faded and blurred.</td><td class="num">0.49</td><td></td><td></td></tr><tr class=""><td class="id"><code>lane.gaps</code></td><td>Are there any unexpected gaps or discontinuities in the lane markings?</td><td class="ans">Yes, there is a noticeable gap or discontinuity in the lane markings.</td><td class="num">0.30</td><td></td><td></td></tr><tr class=""><td class="id"><code>lane.left_range</code></td><td>How far ahead is the left ego-lane boundary visibly identifiable?</td><td class="ans">The left ego-lane boundary is visible in the distance, about 20 to 30 meters ahead.</td><td class="num">0.42</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>lane.left_offset</code></td><td>Estimate the lateral distance in meters from the ego vehicle center to the left ego-lane boundary.</td><td class="ans">The lateral distance from the ego vehicle center to the left ego-lane boundary is not visible in the image.</td><td class="num">0.39</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>lane.right_offset</code></td><td>Estimate the lateral distance in meters from the ego vehicle center to the right ego-lane boundary.</td><td class="ans">The lateral distance from the ego vehicle center to the right ego-lane boundary is not visible in the image.</td><td class="num">0.39</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>lane.left_profile</code></td><td>Estimate the lateral position of the left ego-lane boundary at 10, 20, and 30 meters ahead.</td><td class="ans">The left ego-lane boundary is visible in the image and continues straight ahead. Based on the visible road markings and the consistent lane width, the left ego-lane boundary is positioned roughly 2.5 to 3 meters from the left edge of the road at 10, 20, and 30 meters ahead.</td><td class="num">1.19</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>lane.width</code></td><td>Estimate the width of the ego lane in meters.</td><td class="ans">The ego lane is not visible.</td><td class="num">0.20</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>rsm.list</code></td><td>What road surface markings are visible in this image?</td><td class="ans">White directional arrows are painted on the road surface.</td><td class="num">0.27</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.crosswalk</code></td><td>Is there a pedestrian crosswalk ahead?</td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="num">0.17</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>rsm.stop_line</code></td><td>Is there a stop line ahead?</td><td class="ans">not visible</td><td class="num">0.16</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td>Are there any directional arrows painted on the road surface?</td><td class="ans">Yes</td><td class="num">0.13</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>rsm.arrow_meaning</code></td><td>What do the visible directional arrows indicate?</td><td class="ans">Visible directional arrows on the road indicate the following:
+
+Left lane: straight ahead
+Right lane: straight ahead and right turn
+
+These markings are painted directly on the road surface.</td><td class="num">0.63</td><td><span class="mk mk-ng" title="誤り">✗</span></td><td>画像の矢印（左右の曲がり矢印）と一致しない</td></tr><tr class=""><td class="id"><code>rsm.text</code></td><td>Are there any numbers, letters, or symbols painted on the road surface?</td><td class="ans">Numbers, letters, or symbols are not visible on the road surface.</td><td class="num">0.25</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.degraded</code></td><td>Are any road surface markings faded, blurred, distorted, or partially missing?</td><td class="ans">Yes. The white painted road markings, including the crosswalk, lane dividers, and directional arrows, are visibly faded, blurred, and partially missing.</td><td class="num">0.56</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.stripes</code></td><td>Are the individual stripes of the pedestrian crosswalk clearly distinguishable?</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as a continuous white band across the road, with no visible separation between individual stripes.</td><td class="num">0.65</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.crosswalk_distance</code></td><td>Estimate the distance to the nearest pedestrian crosswalk in meters.</td><td class="ans">2.7 meters</td><td class="num">0.20</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>rsm.stop_line_distance</code></td><td>Estimate the distance to the nearest stop line in meters.</td><td class="ans">12.0</td><td class="num">0.18</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>sign.list</code></td><td>What traffic signs are visible in this image?</td><td class="ans">The following traffic signs are visible in the image:
+
+- A red circle with a white horizontal bar (no entry sign)
+- A sign with Japanese characters below the no entry sign
+- A yellow vertical pole with black and yellow stripes
+- A yellow pole with a red light on top
+- A white pole with a red light on top
+- A white pole with a gray circle on top
+- A white pole with a gray circle and a gray rectangle on top
+- A white pole with a gray circle, a gray rectangle, and a gray rectangle on top</td><td class="num">1.50</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>進入禁止は正しいが、標識でない物（ポールなど）を列挙</td></tr><tr class=""><td class="id"><code>sign.count</code></td><td>How many traffic signs are visible?</td><td class="ans">6</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.speed_present</code></td><td>Is there a speed limit sign?</td><td class="ans">not visible</td><td class="num">0.16</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>速度標識はない</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td>What speed limit is indicated by the visible sign?</td><td class="ans">not visible</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.stop</code></td><td>Is there a stop sign?</td><td class="ans">Yes</td><td class="num">0.13</td><td><span class="mk mk-ng" title="誤り">✗</span></td><td>止まれの標識は見当たらない</td></tr><tr class=""><td class="id"><code>sign.prohibited</code></td><td>Are there any signs indicating prohibited turns or directions?</td><td class="ans">A red circular sign with a white horizontal line across the middle is visible on a pole to the left of the street.</td><td class="num">0.42</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.content</code></td><td>What symbols, numbers, or text are visible on each traffic sign?</td><td class="ans">Left side, mounted on a pole next to a no-entry sign: a white rectangular sign with black Japanese characters.
+
+Center, mounted on a pole: a yellow and black striped bollard.
+
+Right side, mounted on a pole: a white rectangular sign with black Japanese characters.
+
+Right side, mounted on a pole: a green banner with white Japanese characters.
+
+Right side, mounted on a pole: a green banner with white Japanese characters.
+
+Right side, mounted on a pole: a green banner with white Japanese characters.</td><td class="num">1.43</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.clarity</code></td><td>Are the traffic signs clearly visible and identifiable?</td><td class="ans">The traffic signs are not clearly visible and identifiable.</td><td class="num">0.27</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.artifacts</code></td><td>Are any traffic signs blurred, distorted, partially missing, or unreadable?</td><td class="ans">Yes</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.distance</code></td><td>Estimate the distance to the nearest visible traffic sign in meters.</td><td class="ans">3.9</td><td class="num">0.18</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr></tbody></table></div>
+<h3>シアトルの道路 — 車両・ウインカー・ブレーキランプ・路面標示</h3><p class="muted">categories: vehicles, turn_signals, brake_lights, road_markings · 5.6 秒</p><div class="tw"><table><thead><tr><th>ID</th><th>質問</th><th>回答（原文）</th><th>秒</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td class="id"><code>veh.count</code></td><td>How many vehicles are visible?</td><td class="ans">There are 3 vehicles visible in the image: a silver car, a white SUV, and a black car.</td><td class="num">0.41</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.types</code></td><td>What types of vehicles are visible?</td><td class="ans">The following vehicles are directly visible in the image:
+
+- Passenger cars
+- A pickup truck</td><td class="num">0.26</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.ego_lane_ahead</code></td><td>Is there a vehicle in the ego lane ahead?</td><td class="ans">The ego lane is clear of any vehicles.</td><td class="num">0.17</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.distance</code></td><td>Estimate the distance to the nearest vehicle ahead in meters.</td><td class="ans">The nearest vehicle ahead is 5.73 meters away.</td><td class="num">0.21</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>veh.lane_position</code></td><td>Where is each nearby vehicle located relative to the ego lane?</td><td class="ans">The nearby vehicle is on the right side of the ego lane.</td><td class="num">0.15</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.occluded</code></td><td>Are any vehicles partially occluded?</td><td class="ans">Yes</td><td class="num">0.10</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.contours</code></td><td>Are the shapes and contours of the vehicles clearly visible?</td><td class="ans">Yes, the shapes and contours of the vehicles are clearly visible.</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.artifacts</code></td><td>Are any vehicles blurred, distorted, or partially missing?</td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>sig.visible</code></td><td>Are the turn signal lamps of the nearest vehicle clearly visible?</td><td class="ans">The left turn signal lamps of the nearest vehicle are not visible.</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>sig.left_on</code></td><td>Is the left turn signal lamp of the nearest vehicle illuminated in this image?</td><td class="ans">not visible</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>sig.right_on</code></td><td>Is the right turn signal lamp of the nearest vehicle illuminated in this image?</td><td class="ans">not visible</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>sig.each_vehicle</code></td><td>For each nearby vehicle, describe the visible illumination state of its left and right turn signal lamps.</td><td class="ans">The left and right turn signal lamps of the nearby vehicle are not visible.</td><td class="num">0.17</td><td></td><td></td></tr><tr class=""><td class="id"><code>brk.visible</code></td><td>Are the brake lights of the vehicle ahead clearly visible?</td><td class="ans">The brake lights of the vehicle ahead are not visible.</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>brk.on</code></td><td>Do the brake lights of the vehicle ahead appear to be illuminated in this image?</td><td class="ans">The brake lights of the vehicle ahead are not illuminated.</td><td class="num">0.13</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td>停車中の車両で消灯</td></tr><tr class=""><td class="id"><code>brk.chmsl</code></td><td>Is the center high-mounted stop lamp visible and illuminated?</td><td class="ans">not visible</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>brk.vs_tail</code></td><td>Can the brake lights be distinguished from the tail lights?</td><td class="ans">The brake lights are not illuminated. The tail lights are not illuminated.</td><td class="num">0.15</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.list</code></td><td>What road surface markings are visible in this image?</td><td class="ans">The following road surface markings are visible in the image:
+
+- A bicycle symbol with two white lines above it.
+- A bicycle symbol with a white arrow pointing to the right.</td><td class="num">0.38</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.crosswalk</code></td><td>Is there a pedestrian crosswalk ahead?</td><td class="ans">not visible</td><td class="num">0.10</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.stop_line</code></td><td>Is there a stop line ahead?</td><td class="ans">not visible</td><td class="num">0.11</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td>Are there any directional arrows painted on the road surface?</td><td class="ans">Yes. There are white directional arrows painted on the road surface, indicating a bicycle lane.</td><td class="num">0.30</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.arrow_meaning</code></td><td>What do the visible directional arrows indicate?</td><td class="ans">The visible directional arrows indicate:
+
+- A bicycle symbol with two arrows pointing to the right, indicating a bike lane or shared lane that goes to the right.
+- A bicycle symbol with two arrows pointing to the left, indicating a bike lane or shared lane that goes to the left.</td><td class="num">0.55</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.text</code></td><td>Are there any numbers, letters, or symbols painted on the road surface?</td><td class="ans">The road surface has a white bicycle symbol and the word &quot;BIKE&quot; painted on it.</td><td class="num">0.25</td><td><span class="mk mk-ng" title="誤り">✗</span></td><td>路面に BIKE の文字はない（幻覚）</td></tr><tr class=""><td class="id"><code>rsm.degraded</code></td><td>Are any road surface markings faded, blurred, distorted, or partially missing?</td><td class="ans">The road surface markings are not faded, blurred, distorted, or partially missing.</td><td class="num">0.17</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.stripes</code></td><td>Are the individual stripes of the pedestrian crosswalk clearly distinguishable?</td><td class="ans">The pedestrian crosswalk is not visible in the image.</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>rsm.crosswalk_distance</code></td><td>Estimate the distance to the nearest pedestrian crosswalk in meters.</td><td class="ans">The nearest pedestrian crosswalk is 12.31 meters away.</td><td class="num">0.21</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>rsm.stop_line_distance</code></td><td>Estimate the distance to the nearest stop line in meters.</td><td class="ans">The nearest stop line is 22.44 meters away.</td><td class="num">0.23</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr></tbody></table></div>
+<h3>速度標識の道路 — 道路標識・信号・車両</h3><p class="muted">categories: traffic_signs, traffic_lights, vehicles · 7.068 秒</p><div class="tw"><table><thead><tr><th>ID</th><th>質問</th><th>回答（原文）</th><th>秒</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td class="id"><code>sign.list</code></td><td>What traffic signs are visible in this image?</td><td class="ans">Speed limit 35
+No parking
+No parking with arrow pointing up
+Siskiyou next signal</td><td class="num">0.58</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.count</code></td><td>How many traffic signs are visible?</td><td class="ans">7
+
+Speed limit 35
+Siskiyou next signal
+No parking
+No left turn
+Subway
+Drive th
+72
+No U-turn</td><td class="num">0.49</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>標識でない看板（Subway など）を含めて数える</td></tr><tr class=""><td class="id"><code>sign.speed_present</code></td><td>Is there a speed limit sign?</td><td class="ans">Yes</td><td class="num">0.11</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td>What speed limit is indicated by the visible sign?</td><td class="ans">35</td><td class="num">0.11</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>sign.stop</code></td><td>Is there a stop sign?</td><td class="ans">No</td><td class="num">0.11</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>sign.prohibited</code></td><td>Are there any signs indicating prohibited turns or directions?</td><td class="ans">Not visible.</td><td class="num">0.11</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.content</code></td><td>What symbols, numbers, or text are visible on each traffic sign?</td><td class="ans">The following traffic signs are visible in the image:
+
+Speed limit sign: 35
+
+Street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on no parking sign: illegible
+
+Sign on building: Large Pizza Now $5.55
+
+Sign on sidewalk: 99 cents
+
+Sign on sidewalk: Big Gulp
+
+Subway sign: Subway Drive Thru
+
+Unreadable sign on building: unreadable</td><td class="num">1.12</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.clarity</code></td><td>Are the traffic signs clearly visible and identifiable?</td><td class="ans">The traffic signs are clearly visible and identifiable. The signs show:
+
+Speed limit 35
+No parking
+Siskiyou next signal
+Subway drive thru</td><td class="num">0.41</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.artifacts</code></td><td>Are any traffic signs blurred, distorted, partially missing, or unreadable?</td><td class="ans">The traffic signs in the image are legible and not blurred, distorted, partially missing, or unreadable.</td><td class="num">0.21</td><td></td><td></td></tr><tr class=""><td class="id"><code>sign.distance</code></td><td>Estimate the distance to the nearest visible traffic sign in meters.</td><td class="ans">1.9</td><td class="num">0.13</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>tl.visible</code></td><td>Are there any traffic lights visible in this image?</td><td class="ans">Yes, there are traffic lights visible in the image. They are located in the distance on the left side of the street. The lights are green.</td><td class="num">0.30</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.count</code></td><td>How many traffic lights are visible?</td><td class="ans">not visible</td><td class="num">0.11</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.colors</code></td><td>What is the visible color of each traffic light?</td><td class="ans">The visible color of each traffic light is green.</td><td class="num">0.19</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>遠方で判読困難。tl.artifacts の回答（左は緑・右は赤）と矛盾</td></tr><tr class=""><td class="id"><code>tl.arrows</code></td><td>Are there any illuminated directional arrows?</td><td class="ans">not visible</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.ego</code></td><td>Which traffic light appears to control the ego lane?</td><td class="ans">The traffic light that appears to control the ego lane is green.</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.distinguishable</code></td><td>Are the illuminated colors of the traffic lights clearly distinguishable?</td><td class="ans">Green</td><td class="num">0.11</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.artifacts</code></td><td>Are any traffic lights blurred, distorted, or partially missing?</td><td class="ans">Yes, there are two traffic lights visible in the image. The one on the left is green, and the one on the right is red.</td><td class="num">0.30</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>質問に答えず色を述べ、tl.colors と矛盾</td></tr><tr class=""><td class="id"><code>tl.distance</code></td><td>Estimate the distance to the nearest visible traffic light in meters.</td><td class="ans">The nearest visible traffic light is 10.24 meters away. The lit colors are green.</td><td class="num">0.34</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>veh.count</code></td><td>How many vehicles are visible?</td><td class="ans">3</td><td class="num">0.11</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.types</code></td><td>What types of vehicles are visible?</td><td class="ans">The following vehicles are visible in the image:
+
+- One black car in the left foreground.
+- One red car parked in front of the building.
+- One silver car parked in front of the building.
+- One car with its brake lights on.</td><td class="num">0.56</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.ego_lane_ahead</code></td><td>Is there a vehicle in the ego lane ahead?</td><td class="ans">There is no vehicle in the ego lane ahead.</td><td class="num">0.13</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.distance</code></td><td>Estimate the distance to the nearest vehicle ahead in meters.</td><td class="ans">The nearest vehicle ahead is 4.66 meters away from the camera.</td><td class="num">0.23</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>veh.lane_position</code></td><td>Where is each nearby vehicle located relative to the ego lane?</td><td class="ans">The nearby vehicle is in the left lane.</td><td class="num">0.17</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.occluded</code></td><td>Are any vehicles partially occluded?</td><td class="ans">Yes, a black car is partially occluded in the image.</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.contours</code></td><td>Are the shapes and contours of the vehicles clearly visible?</td><td class="ans">Yes, the shapes and contours of the vehicles are clearly visible.</td><td class="num">0.15</td><td></td><td></td></tr><tr class=""><td class="id"><code>veh.artifacts</code></td><td>Are any vehicles blurred, distorted, or partially missing?</td><td class="ans">Yes</td><td class="num">0.11</td><td></td><td></td></tr></tbody></table></div>
+<h3>渋谷の交差点 — 歩行者・信号</h3><p class="muted">categories: pedestrians, traffic_lights · 11.335 秒</p><div class="tw"><table><thead><tr><th>ID</th><th>質問</th><th>回答（原文）</th><th>秒</th><th>目視</th><th>目視のメモ</th></tr></thead><tbody><tr class=""><td class="id"><code>ped.visible</code></td><td>Are there any pedestrians visible in the image?</td><td class="ans">Yes</td><td class="num">2.15</td><td><span class="mk mk-ok" title="妥当">✓</span></td><td></td></tr><tr class=""><td class="id"><code>ped.count</code></td><td>How many pedestrians are visible?</td><td class="ans">I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to provide an exact count. The image shows a bustling urban scene with a high concentration of people, but the precise number of pedestrians cannot be determined from this single still image.</td><td class="num">1.32</td><td><span class="mk mk-part" title="一部・揺れ">△</span></td><td>実行により「数えられない」と「200 人超」に分かれる（§6）</td></tr><tr class=""><td class="id"><code>ped.lane_position</code></td><td>Where is each pedestrian located relative to the ego lane?</td><td class="ans">Pedestrians are located in the following lanes:
+
+Pedestrians are in lane 1.
+Pedestrians are in lane 2.
+Pedestrians are in lane 3.
+Pedestrians are in lane 4.
+Pedestrians are in lane 5.
+Pedestrians are in lane 6.
+Pedestrians are in lane 7.
+Pedestrians are in lane 8.
+Pedestrians are in lane 9.
+Pedestrians are in lane 10.</td><td class="num">1.69</td><td></td><td></td></tr><tr class=""><td class="id"><code>ped.distance</code></td><td>Estimate the distance to the nearest pedestrian in meters.</td><td class="ans">12.2</td><td class="num">0.24</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr><tr class=""><td class="id"><code>ped.in_path</code></td><td>Are any pedestrians in or near the ego vehicle&#x27;s path?</td><td class="ans">Pedestrians are visible in the area near the crosswalk and sidewalk, which are adjacent to the road where the bus is traveling. The bus is moving along the road, and the pedestrians are on the sidewalk and crossing the street. The image shows a busy urban intersection with a large number of people walking on the sidewalks and crossing the street. The bus is moving along the road, and the pedestrians are on the sidewalk and crossing the street. Therefore, pedestrians are in or near the ego vehicle&#x27;s path.</td><td class="num">1.64</td><td></td><td></td></tr><tr class=""><td class="id"><code>ped.occluded</code></td><td>Are any pedestrians partially occluded?</td><td class="ans">Yes</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>ped.posture</code></td><td>Describe the visible posture and apparent activity of each pedestrian.</td><td class="ans">I cannot determine the posture or activity of each pedestrian.</td><td class="num">0.34</td><td></td><td></td></tr><tr class=""><td class="id"><code>ped.pose_class</code></td><td>Are any pedestrians standing, walking, sitting, or lying down?</td><td class="ans">Pedestrians are visible in the image. Some are standing, some are walking, and some are sitting. There are no pedestrians lying down.</td><td class="num">0.59</td><td></td><td></td></tr><tr class=""><td class="id"><code>ped.artifacts</code></td><td>Are any pedestrians blurred, distorted, or partially missing?</td><td class="ans">Yes</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.visible</code></td><td>Are there any traffic lights visible in this image?</td><td class="ans">Yes</td><td class="num">0.19</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.count</code></td><td>How many traffic lights are visible?</td><td class="ans">1 traffic light is visible. Red.</td><td class="num">0.34</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.colors</code></td><td>What is the visible color of each traffic light?</td><td class="ans">The visible colors of the traffic lights are: red.</td><td class="num">0.29</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.arrows</code></td><td>Are there any illuminated directional arrows?</td><td class="ans">not visible</td><td class="num">0.21</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.ego</code></td><td>Which traffic light appears to control the ego lane?</td><td class="ans">The ego lane is controlled by a red traffic light.</td><td class="num">0.31</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.distinguishable</code></td><td>Are the illuminated colors of the traffic lights clearly distinguishable?</td><td class="ans">Red</td><td class="num">0.20</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.artifacts</code></td><td>Are any traffic lights blurred, distorted, or partially missing?</td><td class="ans">A traffic light is visible in the image. It is red.</td><td class="num">0.36</td><td></td><td></td></tr><tr class=""><td class="id"><code>tl.distance</code></td><td>Estimate the distance to the nearest visible traffic light in meters.</td><td class="ans">The nearest visible traffic light is red. It is located in the middle distance, approximately 42 meters away.</td><td class="num">0.55</td><td></td><td><span class="muted">数値は目安。根拠は乏しく計測値とみなさない</span></td></tr></tbody></table></div>
+<h2 id="degrade">6. 劣化ペア（実 = 元の写真、生成 = 加工した写真、同じ解像度）</h2><p>同じモデル・プロンプト・パラメータで 2 枚を<b>独立に</b>推論した。<code>reencode</code> は見た目を変えない JPEG（品質 95）の保存し直しで、対照として入れた。IoU・中心差は両方ちょうど 1 件のときだけ算出（符号は生成 − 実）。黄色の行は実と生成で回答が異なる。</p>
+<h3>speed35 <span class="muted" style="font-weight:400">— 対象: 速度標識（元の写真で検出した箱を表の下に示す）</span></h3>
+<div class="tw"><table><thead><tr><th>加工</th><th>実の件数</th><th>生成の件数</th><th>幾何</th><th>IoU</th><th>中心差 dx / dy（px）</th><th>目視</th></tr></thead><tbody><tr class=""><td><code>reencode</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.997</td><td class="num">0 / 0.8</td><td></td></tr><tr class=""><td><code>blur4</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.986</td><td class="num">0 / 0.8</td><td></td></tr><tr class=""><td><code>blur10</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.972</td><td class="num">0 / -8</td><td></td></tr><tr class=""><td><code>contrast0.4</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.994</td><td class="num">0 / 1.6</td><td></td></tr><tr class=""><td><code>cover_partial</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.475</td><td class="num">7.2 / 137.6</td><td><span class="mk mk-ok">✓</span> 上半分（SPEED）を隠しても、見えている「35」を正しく読む</td></tr><tr class=""><td><code>cover_full</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.000</td><td class="num">-1336.8 / 791.2</td><td><span class="mk mk-ng">✗</span> VQA は not visible と正しく答えるが、Grounding は消した標識ではなく別の小さな箱を返す</td></tr></tbody></table></div>
+<figure class="single"><a href="assets/degrade_speed35_probe__single.jpg"><img src="assets/degrade_speed35_probe__single.jpg" alt="元の写真（実）と対象の箱（speed35）" loading="lazy"></a><figcaption>元の写真（実）と対象の箱（speed35）</figcaption></figure>
+<h4>加工: <code>reencode</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_reencode__generated.jpg"><img src="assets/degrade_speed35_reencode__generated.jpg" alt="生成（加工後）の写真と箱 — reencode" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — reencode</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">35</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The following traffic signs are visible in the image:
+
+Speed limit sign: 35
+No parking sign: P with a red circle and slash through it
+Green street sign: Siskiyou Next Signal
+Blue circular sign with a white car icon and the number 72
+Yellow diamond-shaped warning sign: not readable
+
+The following text is visible on other signs in the image:
+
+Subway sign: SUBWAY
+Drive Thru sign: DRIVE THRU
+99¢ sign: 99¢
+Large Pizza sign: Large Pizza Now $5.55
+7-Eleven sign: 7-Eleven
+99¢ sign: 99¢
+Big Gulp sign: BIG GULP
+
+The following numbers are visible on other signs in the image:
+
+99
+72
+5.55
+35</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>blur4</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_blur4__generated.jpg"><img src="assets/degrade_speed35_blur4__generated.jpg" alt="生成（加工後）の写真と箱 — blur4" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — blur4</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">35</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The following text and numbers are visible on traffic signs in the image:
+
+Speed limit sign: SPEED 35
+
+No parking sign: P
+
+Green street sign: Siskiyou</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>blur10</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_blur10__generated.jpg"><img src="assets/degrade_speed35_blur10__generated.jpg" alt="生成（加工後）の写真と箱 — blur10" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — blur10</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">35</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The traffic signs visible in the image and their text are:
+
+Speed limit sign: 35
+No parking sign: P with a diagonal line through it</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>contrast0.4</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_contrast0.4__generated.jpg"><img src="assets/degrade_speed35_contrast0.4__generated.jpg" alt="生成（加工後）の写真と箱 — contrast0.4" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — contrast0.4</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">35</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The following traffic signs are visible in the image:
+
+Speed limit sign: 35
+
+Street sign: Siskiyou Next Signal
+
+No parking sign: P with a diagonal line through it</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>cover_partial</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_cover_partial__generated.jpg"><img src="assets/degrade_speed35_cover_partial__generated.jpg" alt="生成（加工後）の写真と箱 — cover_partial" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — cover_partial</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">Yes. A rectangular sign with a white background and black numbers reading 35 is visible.</td></tr><tr class=""><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">35</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The following traffic signs are visible in the image:
+
+A green rectangular sign with white text reading “Siskiyou” on the top line and “NEXT SIGNAL” on the bottom line.
+
+A white rectangular sign with a red circle and a black “P” crossed out by a red diagonal line, indicating “No Parking.”
+
+A white rectangular sign with black numbers reading “35.”
+
+A white rectangular sign with black numbers reading “44.”
+
+A yellow diamond-shaped sign with black text reading “ONE WAY” and an arrow pointing to the right.
+
+A white rectangular sign with black text reading “NE KLICKITAT ST.”</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>cover_full</code></h4><div class="grid2"><div><figure><a href="assets/degrade_speed35_cover_full__generated.jpg"><img src="assets/degrade_speed35_cover_full__generated.jpg" alt="生成（加工後）の写真と箱 — cover_full" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — cover_full</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>sign.speed_present</code></td><td class="ans">Yes</td><td class="ans">not visible</td></tr><tr class="diff"><td class="id"><code>sign.speed_value</code></td><td class="ans">35</td><td class="ans">not visible</td></tr><tr class="diff"><td class="id"><code>sign.content</code></td><td class="ans">The traffic signs visible in the image include:
+
+Speed limit sign: 35
+
+Green street sign: Siskiyou Next Signal
+
+No parking sign: P with a red circle and slash
+
+Graffiti on the no parking sign: unreadable
+
+Green street sign: NE Klickitat St
+
+Green street sign: The Original Taco House
+
+Green street sign: 72
+
+Green street sign: SUBWAY
+
+Green street sign: DRIVE THRU
+
+Green street sign: 99¢
+
+Green street sign: 99¢
+
+Green street sign: BIG GULP</td><td class="ans">The traffic signs visible in the image include:
+
+Green rectangular sign: Siskiyou, Next Signal
+White rectangular sign with red circle and black P: No parking
+White rectangular sign with black text: 1/2 BLOCK
+Yellow diamond-shaped sign: not legible
+White rectangular sign with black text: 72</td></tr></tbody></table></div></div></div>
+<h3>seattle_street <span class="muted" style="font-weight:400">— 対象: car（13 台を検出した元画像の最大の車を消す）</span></h3>
+<div class="tw"><table><thead><tr><th>加工</th><th>実の件数</th><th>生成の件数</th><th>幾何</th><th>IoU</th><th>中心差 dx / dy（px）</th><th>目視</th></tr></thead><tbody><tr class=""><td><code>reencode</code></td><td class="num">13</td><td class="num">truncated</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td><span class="mk mk-part">△</span> 生成側の car は出力が上限 4096 トークンに達した打ち切り（truncated）。1 件は見かけの値</td></tr><tr class=""><td><code>blur6</code></td><td class="num">13</td><td class="num">3</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td></td></tr><tr class=""><td><code>saturation0</code></td><td class="num">13</td><td class="num">truncated</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td><span class="mk mk-part">△</span> 生成側の car は打ち切り（truncated）。1 件は見かけの値</td></tr><tr class=""><td><code>cover_partial</code></td><td class="num">13</td><td class="num">3</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td></td></tr><tr class=""><td><code>cover_full</code></td><td class="num">13</td><td class="num">7</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td></td></tr></tbody></table></div>
+<figure class="single"><a href="assets/degrade_seattle_street_probe__single.jpg"><img src="assets/degrade_seattle_street_probe__single.jpg" alt="元の写真（実）と対象の箱（seattle_street）" loading="lazy"></a><figcaption>元の写真（実）と対象の箱（seattle_street）</figcaption></figure>
+<h4>加工: <code>reencode</code></h4><div class="grid2"><div><figure><a href="assets/degrade_seattle_street_reencode__generated.jpg"><img src="assets/degrade_seattle_street_reencode__generated.jpg" alt="生成（加工後）の写真と箱 — reencode" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — reencode</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>veh.count</code></td><td class="ans">There are 3 vehicles visible.</td><td class="ans">Two vehicles are directly visible in the image: a white SUV and a silver sedan.</td></tr><tr class="diff"><td class="id"><code>veh.types</code></td><td class="ans">The following vehicles are directly visible in the image:
+
+- A white SUV
+- A silver sedan
+
+The following vehicles are not directly visible in the image:
+
+- A black car
+- A white car
+- A white truck</td><td class="ans">The following vehicles are directly visible in the image:
+
+- A silver sedan (Mercedes-Benz) parked on the right side of the street
+- A white pickup truck parked behind the silver sedan on the right side of the street
+- Several other vehicles parked along the right side of the street further down the road
+
+The following vehicles are not directly visible in the image:
+
+- Bicycles
+- Motorcycles
+- Taxis
+- Ambulances
+- Fire trucks
+- Police cars
+- Emergency vehicles
+
+The image does not show any moving vehicles or traffic.</td></tr><tr class="diff"><td class="id"><code>veh.artifacts</code></td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="ans">Yes, the vehicles are blurred, distorted, and partially missing.</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>blur6</code></h4><div class="grid2"><div><figure><a href="assets/degrade_seattle_street_blur6__generated.jpg"><img src="assets/degrade_seattle_street_blur6__generated.jpg" alt="生成（加工後）の写真と箱 — blur6" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — blur6</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>veh.count</code></td><td class="ans">There are 3 vehicles visible.</td><td class="ans">Two vehicles are directly visible: a silver car and a dark-colored SUV. Other vehicles are not directly visible.</td></tr><tr class="diff"><td class="id"><code>veh.types</code></td><td class="ans">The following vehicles are directly visible in the image:
+
+- A white SUV
+- A silver sedan
+
+The following vehicles are not directly visible in the image:
+
+- A black car
+- A white car
+- A white truck</td><td class="ans">The visible vehicles are cars.</td></tr><tr class="diff"><td class="id"><code>veh.artifacts</code></td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="ans">Yes, the vehicles are blurred.</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>saturation0</code></h4><div class="grid2"><div><figure><a href="assets/degrade_seattle_street_saturation0__generated.jpg"><img src="assets/degrade_seattle_street_saturation0__generated.jpg" alt="生成（加工後）の写真と箱 — saturation0" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — saturation0</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>veh.count</code></td><td class="ans">There are 3 vehicles visible.</td><td class="ans">Two vehicles are directly visible: a silver sedan and a white SUV.</td></tr><tr class="diff"><td class="id"><code>veh.types</code></td><td class="ans">The following vehicles are directly visible in the image:
+
+- A white SUV
+- A silver sedan
+
+The following vehicles are not directly visible in the image:
+
+- A black car
+- A white car
+- A white truck</td><td class="ans">The following vehicles are directly visible in the image:
+
+- Passenger cars
+- A pickup truck</td></tr><tr class="diff"><td class="id"><code>veh.artifacts</code></td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="ans">Yes, the vehicles are blurred, distorted, or partially missing.</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>cover_partial</code></h4><div class="grid2"><div><figure><a href="assets/degrade_seattle_street_cover_partial__generated.jpg"><img src="assets/degrade_seattle_street_cover_partial__generated.jpg" alt="生成（加工後）の写真と箱 — cover_partial" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — cover_partial</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>veh.count</code></td><td class="ans">There are 3 vehicles visible.</td><td class="ans">There are two vehicles visible in the image.</td></tr><tr class="diff"><td class="id"><code>veh.types</code></td><td class="ans">The following vehicles are directly visible in the image:
+
+- A white SUV
+- A silver sedan
+
+The following vehicles are not directly visible in the image:
+
+- A black car
+- A white car
+- A white truck</td><td class="ans">The only vehicles that are directly visible are a white SUV and a silver sedan.</td></tr><tr class="diff"><td class="id"><code>veh.artifacts</code></td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="ans">Yes, the vehicles are blurred.</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>cover_full</code></h4><div class="grid2"><div><figure><a href="assets/degrade_seattle_street_cover_full__generated.jpg"><img src="assets/degrade_seattle_street_cover_full__generated.jpg" alt="生成（加工後）の写真と箱 — cover_full" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — cover_full</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>veh.count</code></td><td class="ans">There are 3 vehicles visible.</td><td class="ans">1</td></tr><tr class="diff"><td class="id"><code>veh.types</code></td><td class="ans">The following vehicles are directly visible in the image:
+
+- A white SUV
+- A silver sedan
+
+The following vehicles are not directly visible in the image:
+
+- A black car
+- A white car
+- A white truck</td><td class="ans">The only vehicle that is directly visible is a white pickup truck.</td></tr><tr class="diff"><td class="id"><code>veh.artifacts</code></td><td class="ans">Yes, the license plate of the silver car is blurred.</td><td class="ans">Yes, a white pickup truck is partially missing on the right side of the image.</td></tr></tbody></table></div></div></div>
+<h3>niigata_road <span class="muted" style="font-weight:400">— 対象: 横断歩道（画像下端の横断歩道を消す）</span></h3>
+<div class="tw"><table><thead><tr><th>加工</th><th>実の件数</th><th>生成の件数</th><th>幾何</th><th>IoU</th><th>中心差 dx / dy（px）</th><th>目視</th></tr></thead><tbody><tr class=""><td><code>reencode</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">1.000</td><td class="num">0 / 0</td><td><span class="mk mk-part">△</span> 見た目が変わらない再エンコードでも、区画線の色の回答が「見えない」→「緑」に変わる</td></tr><tr class=""><td><code>blur6</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.827</td><td class="num">-1.83 / -30.1</td><td><span class="mk mk-part">△</span> 左の区画線が「実線」→「破線」に反転</td></tr><tr class=""><td><code>contrast0.4</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.871</td><td class="num">0 / -21.89</td><td></td></tr><tr class=""><td><code>saturation0</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.871</td><td class="num">0 / -21.89</td><td></td></tr><tr class=""><td><code>cover_full</code></td><td class="num">1</td><td class="num">1</td><td>computed</td><td class="num">0.019</td><td class="num">1.83 / -206.57</td><td><span class="mk mk-ng">✗</span> VQA は横断歩道を not visible と答えるが、Grounding は別の位置に箱を返す</td></tr></tbody></table></div>
+<figure class="single"><a href="assets/degrade_niigata_road_probe__single.jpg"><img src="assets/degrade_niigata_road_probe__single.jpg" alt="元の写真（実）と対象の箱（niigata_road）" loading="lazy"></a><figcaption>元の写真（実）と対象の箱（niigata_road）</figcaption></figure>
+<h4>加工: <code>reencode</code></h4><div class="grid2"><div><figure><a href="assets/degrade_niigata_road_reencode__generated.jpg"><img src="assets/degrade_niigata_road_reencode__generated.jpg" alt="生成（加工後）の写真と箱 — reencode" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — reencode</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>rsm.crosswalk</code></td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="ans">There is a pedestrian crosswalk ahead.</td></tr><tr class="diff"><td class="id"><code>rsm.stripes</code></td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The white painted markings appear worn and faded, with the edges of the stripes blurred and partially obscured by shadows and debris on the road surface.</td></tr><tr class=""><td class="id"><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class="diff"><td class="id"><code>lane.colors</code></td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="ans">The left ego-lane boundary is green and the right ego-lane boundary is green.</td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>blur6</code></h4><div class="grid2"><div><figure><a href="assets/degrade_niigata_road_blur6__generated.jpg"><img src="assets/degrade_niigata_road_blur6__generated.jpg" alt="生成（加工後）の写真と箱 — blur6" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — blur6</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>rsm.crosswalk</code></td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="ans">Yes</td></tr><tr class="diff"><td class="id"><code>rsm.stripes</code></td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The image is blurry.</td></tr><tr class="diff"><td class="id"><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td><td class="ans">The left ego-lane boundary is dashed.</td></tr><tr class="diff"><td class="id"><code>lane.colors</code></td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="ans">The left ego-lane boundary is green and the right ego-lane boundary is white.</td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>contrast0.4</code></h4><div class="grid2"><div><figure><a href="assets/degrade_niigata_road_contrast0.4__generated.jpg"><img src="assets/degrade_niigata_road_contrast0.4__generated.jpg" alt="生成（加工後）の写真と箱 — contrast0.4" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — contrast0.4</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>rsm.crosswalk</code></td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="ans">There is a pedestrian crosswalk ahead.</td></tr><tr class="diff"><td class="id"><code>rsm.stripes</code></td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable.</td></tr><tr class=""><td class="id"><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class="diff"><td class="id"><code>lane.colors</code></td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="ans">The left ego-lane boundary is green and the right ego-lane boundary is green.</td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>saturation0</code></h4><div class="grid2"><div><figure><a href="assets/degrade_niigata_road_saturation0__generated.jpg"><img src="assets/degrade_niigata_road_saturation0__generated.jpg" alt="生成（加工後）の写真と箱 — saturation0" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — saturation0</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>rsm.crosswalk</code></td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="ans">There is a pedestrian crosswalk ahead.</td></tr><tr class="diff"><td class="id"><code>rsm.stripes</code></td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable.</td></tr><tr class=""><td class="id"><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class="diff"><td class="id"><code>lane.colors</code></td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="ans">The left and right ego-lane boundaries are white.</td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>cover_full</code></h4><div class="grid2"><div><figure><a href="assets/degrade_niigata_road_cover_full__generated.jpg"><img src="assets/degrade_niigata_road_cover_full__generated.jpg" alt="生成（加工後）の写真と箱 — cover_full" loading="lazy"></a><figcaption>生成（加工後）の写真と箱 — cover_full</figcaption></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class="diff"><td class="id"><code>rsm.crosswalk</code></td><td class="ans">There is a pedestrian crosswalk ahead.</td><td class="ans">not visible</td></tr><tr class="diff"><td class="id"><code>rsm.stripes</code></td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable. The crosswalk markings appear as broad, continuous white bands across the road surface, rather than as distinct, separate stripes.</td><td class="ans">The individual stripes of the pedestrian crosswalk are not clearly distinguishable.</td></tr><tr class=""><td class="id"><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class="diff"><td class="id"><code>lane.colors</code></td><td class="ans">The left and right ego-lane boundaries are not visible in this image.</td><td class="ans">The left ego-lane boundary is green and the right ego-lane boundary is green.</td></tr><tr class=""><td class="id"><code>rsm.arrows</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr></tbody></table></div></div></div>
+<h3>shibuya_crossing <span class="muted" style="font-weight:400">— 対象: person（画像は非掲載）</span></h3>
+<div class="tw"><table><thead><tr><th>加工</th><th>実の件数</th><th>生成の件数</th><th>幾何</th><th>IoU</th><th>中心差 dx / dy（px）</th><th>目視</th></tr></thead><tbody><tr class=""><td><code>reencode</code></td><td class="num">2</td><td class="num">2</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td></td></tr><tr class=""><td><code>blur6</code></td><td class="num">2</td><td class="num">2</td><td>ambiguous</td><td class="num"></td><td class="num"></td><td></td></tr></tbody></table></div>
+<figure class="single"><div class="note muted">画像は掲載していない（元の写真（実）と対象の箱（shibuya_crossing））</div></figure>
+<h4>加工: <code>reencode</code></h4><div class="grid2"><div><figure><div class="note muted">画像は掲載していない（生成（加工後）の写真と箱 — reencode）</div></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>ped.visible</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class="diff"><td class="id"><code>ped.count</code></td><td class="ans">I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to provide an exact count. The image shows a bustling urban scene with a high concentration of people, but the precise number of pedestrians cannot be determined from this single still image.</td><td class="ans">I can directly observe many pedestrians walking on the sidewalks and crossing the street in the image. However, due to the large number of people and the density of the crowd, it is not possible to count them accurately. Therefore, the number of pedestrians visible cannot be determined precisely from this single still image.</td></tr></tbody></table></div></div></div>
+<h4>加工: <code>blur6</code></h4><div class="grid2"><div><figure><div class="note muted">画像は掲載していない（生成（加工後）の写真と箱 — blur6）</div></figure></div><div><div class="tw"><table><thead><tr><th>ID</th><th>実の回答</th><th>生成の回答</th></tr></thead><tbody><tr class=""><td class="id"><code>ped.visible</code></td><td class="ans">Yes</td><td class="ans">Yes</td></tr><tr class="diff"><td class="id"><code>ped.count</code></td><td class="ans">I can directly observe many pedestrians walking on the sidewalks and crossing the street in the foreground and middle ground of the image. I can also see additional pedestrians on the far side of the street, near the crosswalk and traffic lights. 
+
+Based on what is directly visible in this image, there are well over 200 pedestrians.</td><td class="ans">Not visible.</td></tr></tbody></table></div></div></div>
+<h2 id="repeat">7. 反復（同じ画像・同じ質問を 5 回、既定のサンプリング・seed 0）</h2><p>1 回目だけ出力が異なり、2〜5 回目は完全に一致した（原因は未確認）。黄色の行は前の回と異なる。</p>
+<h3>speed35.jpg</h3><div class="tw"><table><thead><tr><th>回</th><th>対象 / 質問</th><th>出力</th></tr></thead><tbody><tr class=""><td class="num">1</td><td><code>traffic sign</code></td><td class="ans">[236, 405, 352, 472], [259, 529, 286, 592], [536, 78, 735, 436], [602, 434, 684, 612]</td></tr><tr class="diff"><td class="num">2</td><td><code>traffic sign</code></td><td class="ans">[236, 405, 352, 472], [257, 529, 286, 592], [350, 606, 389, 622], [538, 81, 734, 434], [602, 435, 683, 614]</td></tr><tr class=""><td class="num">3</td><td><code>traffic sign</code></td><td class="ans">[236, 405, 352, 472], [257, 529, 286, 592], [350, 606, 389, 622], [538, 81, 734, 434], [602, 435, 683, 614]</td></tr><tr class=""><td class="num">4</td><td><code>traffic sign</code></td><td class="ans">[236, 405, 352, 472], [257, 529, 286, 592], [350, 606, 389, 622], [538, 81, 734, 434], [602, 435, 683, 614]</td></tr><tr class=""><td class="num">5</td><td><code>traffic sign</code></td><td class="ans">[236, 405, 352, 472], [257, 529, 286, 592], [350, 606, 389, 622], [538, 81, 734, 434], [602, 435, 683, 614]</td></tr><tr class=""><td class="num">1</td><td><code>sign.speed_value</code></td><td class="ans">35</td></tr><tr class=""><td class="num">1</td><td><code>sign.list</code></td><td class="ans">Speed limit 35
+No parking
+No parking with arrow pointing up
+Siskiyou next signal</td></tr><tr class=""><td class="num">2</td><td><code>sign.speed_value</code></td><td class="ans">35</td></tr><tr class="diff"><td class="num">2</td><td><code>sign.list</code></td><td class="ans">Speed limit sign: 35
+
+No parking sign
+
+Green street sign: Siskiyou Next Signal</td></tr><tr class=""><td class="num">3</td><td><code>sign.speed_value</code></td><td class="ans">35</td></tr><tr class=""><td class="num">3</td><td><code>sign.list</code></td><td class="ans">Speed limit sign: 35
+
+No parking sign
+
+Green street sign: Siskiyou Next Signal</td></tr><tr class=""><td class="num">4</td><td><code>sign.speed_value</code></td><td class="ans">35</td></tr><tr class=""><td class="num">4</td><td><code>sign.list</code></td><td class="ans">Speed limit sign: 35
+
+No parking sign
+
+Green street sign: Siskiyou Next Signal</td></tr><tr class=""><td class="num">5</td><td><code>sign.speed_value</code></td><td class="ans">35</td></tr><tr class=""><td class="num">5</td><td><code>sign.list</code></td><td class="ans">Speed limit sign: 35
+
+No parking sign
+
+Green street sign: Siskiyou Next Signal</td></tr></tbody></table></div>
+<h3>niigata_road.jpg</h3><div class="tw"><table><thead><tr><th>回</th><th>対象 / 質問</th><th>出力</th></tr></thead><tbody><tr class=""><td class="num">1</td><td><code>vehicle</code></td><td class="ans">[301, 641, 313, 667]</td></tr><tr class="diff"><td class="num">2</td><td><code>vehicle</code></td><td class="ans">[301, 643, 313, 668]</td></tr><tr class=""><td class="num">3</td><td><code>vehicle</code></td><td class="ans">[301, 643, 313, 668]</td></tr><tr class=""><td class="num">4</td><td><code>vehicle</code></td><td class="ans">[301, 643, 313, 668]</td></tr><tr class=""><td class="num">5</td><td><code>vehicle</code></td><td class="ans">[301, 643, 313, 668]</td></tr><tr class=""><td class="num">1</td><td><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class=""><td class="num">1</td><td><code>rsm.list</code></td><td class="ans">White directional arrows are painted on the road surface.</td></tr><tr class=""><td class="num">2</td><td><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class=""><td class="num">2</td><td><code>rsm.list</code></td><td class="ans">White directional arrows are painted on the road surface.</td></tr><tr class=""><td class="num">3</td><td><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class=""><td class="num">3</td><td><code>rsm.list</code></td><td class="ans">White directional arrows are painted on the road surface.</td></tr><tr class=""><td class="num">4</td><td><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class=""><td class="num">4</td><td><code>rsm.list</code></td><td class="ans">White directional arrows are painted on the road surface.</td></tr><tr class=""><td class="num">5</td><td><code>lane.left_type</code></td><td class="ans">The left ego-lane boundary is solid.</td></tr><tr class=""><td class="num">5</td><td><code>rsm.list</code></td><td class="ans">White directional arrows are painted on the road surface.</td></tr></tbody></table></div>
+<h2 id="orientation">8. 画像の向き（EXIF）</h2>
+<p>横向きの画素に EXIF の回転情報（6）を持つ写真をそのまま送った場合と、回転を適用したコピーを送った場合で、
+<b>正規化座標が完全に一致</b>した（traffic light: <code>[174, 286, 232, 302], [620, 311, 645, 338]</code>）。
+NIM は EXIF の向きを適用して推論している。当初のアプリは保存上の画素の向きで描画していたため箱がずれた。修正後は表示上の向きで扱う。</p>
+<div class="grid2"><figure><a href="assets/orientation_intersection_night__generated.jpg"><img src="assets/orientation_intersection_night__generated.jpg" alt="修正前: 保存上の向きに描画（箱が誤った位置）" loading="lazy"></a><figcaption>修正前: 保存上の向きに描画（箱が誤った位置）</figcaption></figure>
+<figure><a href="assets/orientation_after_fix.jpg"><img src="assets/orientation_after_fix.jpg" alt="修正後: 表示上の向きで描画（赤信号 2 か所に一致）" loading="lazy"></a><figcaption>修正後: 表示上の向きで描画（赤信号 2 か所に一致）</figcaption></figure></div>
+<h2 id="app">9. アプリの動作確認（ブラウザ E2E・実 NIM）</h2><p>Windows 11 の Edge 158.0.4370.61 → Windows 版 SSM プラグイン → アプリ → Cosmos3 NIM。34/34 合格。処理時間は改善前（NIM の 9.2 MB の manifest を毎回保存・表示していた）と最終版。</p><div class="tw"><table><thead><tr><th>手順</th><th>内容</th><th>合格</th><th>改善前 秒</th><th>最終 秒</th></tr></thead><tbody><tr class=""><td>home</td><td>page loads; backend banner says what answers</td><td class="num">3/3</td><td class="num"></td><td class="num"></td></tr><tr class=""><td>presets</td><td>choose a category, add questions, edit one</td><td class="num">3/3</td><td class="num"></td><td class="num"></td></tr><tr class=""><td>pair_same_size</td><td>real vs gen.jpg</td><td class="num">10/10</td><td class="num">107.55</td><td class="num">9.45</td></tr><tr class=""><td>pair_resolution_guard</td><td>real vs gen_small.jpg</td><td class="num">10/10</td><td class="num">46.44</td><td class="num">7.55</td></tr><tr class=""><td>single</td><td>single image: boxes and answers</td><td class="num">5/5</td><td class="num">39.61</td><td class="num">5.31</td></tr><tr class=""><td>saved</td><td>re-display a saved run without inference</td><td class="num">2/2</td><td class="num">27.19</td><td class="num">0.18</td></tr><tr class=""><td>bad_input</td><td>a non-image is refused with a message</td><td class="num">1/1</td><td class="num"></td><td class="num"></td></tr></tbody></table></div><figure class="single"><a href="assets/e2e_pair_screen.jpg"><img src="assets/e2e_pair_screen.jpg" alt="Real vs generated の画面（同じ解像度のペア）" loading="lazy"></a><figcaption>Real vs generated の画面（同じ解像度のペア）</figcaption></figure>
+<h2 id="todo">10. 未確認事項</h2><ul class="tight">
+<li>Reasoner が 8B であること（NIM の応答にパラメータ数の記載がない）。BF16 プロファイルでの動作と FP8 との差。</li>
+<li>実際の NuRec 再構成画像・実カメラ画像での評価（今回は公開写真と人工的な劣化のみ）。ブレーキランプ点灯時の確認。</li>
+<li>人手の正解データとの比較、RT-DETR（MVP1）との比較、多数の画像での統計。</li>
+<li>1 回目とそれ以降で出力が変わる原因。Grounding の schema モード・thinking モードの実機での挙動。</li></ul>
+<h2 id="license">11. 出典・ライセンス</h2>
+<p>掲載画像は下記の写真に BBox を描画して縮小したもの（改変物）で、元の写真と同じライセンスで提供する。元の写真はリポジトリに含めない。</p><div class="tw"><table><thead><tr><th>写真</th><th>作者</th><th>ライセンス</th></tr></thead><tbody><tr class=""><td><a href="https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/reasoner/assets/grounding_2d.png">grounding_2d.png</a> / robot_153.jpg（公式クックブック）</td><td>NVIDIA</td><td><a href="https://github.com/NVIDIA/cosmos-framework/blob/main/LICENSE">OpenMDW-1.1</a></td></tr><tr class=""><td><a href="https://commons.wikimedia.org/wiki/File:Niigata_Prefectural_Road_35.JPG">Niigata Prefectural Road 35</a></td><td>Altomarina</td><td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></td></tr><tr class=""><td><a href="https://commons.wikimedia.org/wiki/File:More_Door-Zone_Sharrows,_Seattle.jpg">More Door-Zone Sharrows, Seattle</a></td><td>joshua_putnam from Pacific, WA, USA</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td></tr><tr class=""><td><a href="https://commons.wikimedia.org/wiki/File:Speed_35_Sign_(31131310246).jpg">Speed 35 Sign (31131310246)</a></td><td>formulanone from Huntsville, United States</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td></tr><tr class=""><td><a href="https://commons.wikimedia.org/wiki/File:Intersection-at-night.jpg">Intersection-at-night</a></td><td>些細な日常 (nagahitoyuki.com)</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr><tr class=""><td><a href="https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo_(13001951595).jpg">Shibuya Crossing, Tokyo (13001951595)</a>（画像は非掲載）</td><td>William J Sisti from Morristown, NJ, USA</td><td><a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></td></tr></tbody></table></div>
+<footer>生成: <code>python -m cosmos_mvp.report</code> · 元データ: <code>docs/mvp2/evidence/verify_summary.json</code>（検証 20261212-030627 UTC）、<code>docs/mvp2/evidence/e2e_real*.json</code> · ブランチ <code>feature/mvp2-cosmos3-nano</code></footer>
+</div>
+</body>
+</html>

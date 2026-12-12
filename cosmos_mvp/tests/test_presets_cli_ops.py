@@ -182,3 +182,17 @@ def test_ui_builds_with_an_unreachable_nim(tmp_path):
     demo = build_ui(Settings(nim_url="http://127.0.0.1:9", output_dir=tmp_path))
     assert type(demo).__name__ == "Blocks"
     assert "unreachable" in backend_markdown(NimClient("http://127.0.0.1:9", 1).describe())
+
+
+@pytest.mark.skipif(not (ROOT / "docs" / "mvp2" / "evidence" / "verify_summary.json").exists(),
+                    reason="docs/ is not in the app image")
+def test_report_builds_from_the_committed_verification_output(tmp_path):
+    from cosmos_mvp import report
+    assert report.main(["--out", str(tmp_path)]) == 0
+    page = (tmp_path / "index.html").read_text(encoding="utf-8")
+    for anchor in ("findings", "official", "grounding", "vqa", "degrade", "repeat", "orientation", "app", "license"):
+        assert f'id="{anchor}"' in page
+    assert "shibuya" not in " ".join(p.name for p in (tmp_path / "assets").glob("*"))   # faces on billboards
+    assert "正式な性能評価ではない" in page and "Claude" in page                        # how to read the marks
+    committed = ROOT / "docs" / "mvp2" / "report" / "assets"
+    assert not any("shibuya" in p.name for p in committed.glob("*"))

@@ -2,6 +2,7 @@
 
 検証日: 2026-12-12（個人 AWS・東京・g6e.xlarge）。ブランチ `feature/mvp2-cosmos3-nano`。
 設計と選定理由は [design.md](design.md)、手順は [aws.md](aws.md)。証跡は [evidence/](evidence/)。
+**全ケースの入出力（画像・プロンプト・回答）を見るには [report/index.html](report/index.html)**（ブラウザで開く。`python -m cosmos_mvp.report` で生成）。
 
 **記録の区別**: 「実測」はログ・API 応答・計測値。「目視」は Claude が描画済み画像を見て判断したもので、人手の正解データとの比較ではない。
 「未確認」は確認していない事項。検証は能力を探るための初期確認で、**正式な性能評価ではない**。
