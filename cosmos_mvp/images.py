@@ -97,10 +97,13 @@ def draw_boxes(image: ImageInput, boxes: Iterable[tuple[Sequence[float], str, st
             draw.rectangle([x1, ty, x1 + tw + 2 * line, ty + th + 2 * line], fill=colour)
             draw.text((x1 + line, ty + line - tb[1]), label, fill="#000000", font=font)
     if banner:
+        # Full-width strips at the top and the bottom, so no viewer overlay can hide both.
         bf = _font(max(14, round(min(im.size) / 25)))
         tb = draw.textbbox((0, 0), banner, font=bf)
-        draw.rectangle([0, 0, tb[2] - tb[0] + 16, tb[3] - tb[1] + 12], fill="#B00020")
-        draw.text((8, 6 - tb[1]), banner, fill="#FFFFFF", font=bf)
+        bh = tb[3] - tb[1] + 12
+        for y0 in (0, im.height - bh):
+            draw.rectangle([0, y0, im.width, y0 + bh], fill="#B00020")
+            draw.text((8, y0 + 6 - tb[1]), banner, fill="#FFFFFF", font=bf)
     out = io.BytesIO()
     im.save(out, format="PNG")
     return out.getvalue()

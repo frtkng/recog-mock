@@ -162,3 +162,13 @@ def test_degradations_keep_the_resolution(tmp_path):
         assert half.getpixel((130, 140)) == (200, 50, 50)      # lower half kept
     assert len({s.key for s in SAMPLES}) == len(SAMPLES)
     assert all(len(s.sha256) == 64 and s.license.startswith("CC") for s in SAMPLES)
+
+
+def test_ui_defines_every_element_id_the_browser_e2e_uses():
+    import ast
+    src = (ROOT / "cosmos_mvp" / "e2e_browser.py").read_text()
+    ids = next(ast.literal_eval(n.value) for n in ast.parse(src).body
+               if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "ELEMENT_IDS")
+    ui = (ROOT / "cosmos_mvp" / "ui.py").read_text()
+    missing = [i for i in ids if f'elem_id="{i}"' not in ui]
+    assert not missing, missing
