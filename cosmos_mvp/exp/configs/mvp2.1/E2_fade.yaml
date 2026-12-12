@@ -3,6 +3,10 @@ hypothesis: H5
 description: 'Lane / stop-line marking fading on niigata_road: inside a search region per marking, only the paint pixels (bright,
   low saturation) are blended towards the local road colour; other pixels unchanged. broken = periodic bands removed (continuity
   lost).'
+# center_* (first GPU session): the straight search polygon missed the right edge of the curved centre line, so a thin
+# white sliver of the line stayed in every center_* input (seen when rendering the report cases). Their results are not
+# evidence about the centre line. center2_*: a wider polygon that covers the whole line, and min_value 190 so that only
+# the paint (not sunlit asphalt) is replaced. Checked by eye at full resolution; not run yet.
 params:
   max_tokens: 4096
   temperature: 0.7
@@ -121,6 +125,65 @@ image_variants:
           - 0.872
       strength: 1.0
       select: paint
+    center2_fade50:
+    - op: fade
+      polygons:
+      - - - 0.46
+          - 0.847
+        - - 0.513
+          - 0.847
+        - - 0.554
+          - 0.752
+        - - 0.5
+          - 0.752
+      strength: 0.5
+      select: paint
+      min_value: 190
+    center2_fade80:
+    - op: fade
+      polygons:
+      - - - 0.46
+          - 0.847
+        - - 0.513
+          - 0.847
+        - - 0.554
+          - 0.752
+        - - 0.5
+          - 0.752
+      strength: 0.8
+      select: paint
+      min_value: 190
+    center2_removed:
+    - op: fade
+      polygons:
+      - - - 0.46
+          - 0.847
+        - - 0.513
+          - 0.847
+        - - 0.554
+          - 0.752
+        - - 0.5
+          - 0.752
+      strength: 1.0
+      select: paint
+      min_value: 190
+    center2_broken:
+    - op: fade
+      polygons:
+      - - - 0.46
+          - 0.847
+        - - 0.513
+          - 0.847
+        - - 0.554
+          - 0.752
+        - - 0.5
+          - 0.752
+      strength: 1.0
+      dash:
+        period_px: 90
+        duty: 0.5
+      select: paint
+      min_value: 190
 conditions:
   t0.0:
     params:

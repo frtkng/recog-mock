@@ -151,3 +151,54 @@ def test_match_iou():
     assert analyze.match_iou([[0, 0, 10, 10]], []) == 0.0
     assert analyze.match_iou([], []) is None
     assert analyze.match_iou([[0, 0, 10, 10], [20, 20, 30, 30]], [[20, 20, 30, 30]]) == 0.5
+
+
+def _grounding_record(repeat, boxes, status="ok", variant="orig"):
+    gstatus = "truncated" if status == "truncated" else ("detected" if boxes else "none_detected")
+    return {"experiment": "X", "label": "L", "image": "img", "variant": variant, "prompt": "g.car.g1", "condition": "t0",
+            "repeat": repeat, "kind": "grounding", "status": status, "elapsed_s": 1.0, "answer": json.dumps(boxes),
+            "grounding": {"status": gstatus, "boxes": [{"valid": True, "bbox_orig": b} for b in boxes]}}
+
+
+def test_truncated_grounding_is_never_compared():
+    """A truncated answer keeps its partial boxes for inspection, but repeat IoU, sensitivity IoU and
+    P/R ignore it (MVP2 rule); a group where every repeat was truncated has no repeat IoU at all."""
+    full = [[0, 0, 10, 10]]
+    rs = [_grounding_record(0, [[50, 50, 60, 60]], "truncated"), _grounding_record(1, full), _grounding_record(2, full)]
+    g = analyze.summarize_group(rs, {}, None)
+    assert g["truncated"] == 1 and g["comparable"] == [False, True, True]
+    assert g["repeat_iou_vs_first"] == 1.0            # first comparable repeat is the reference
+    loops = [_grounding_record(i, [[i, 0, i + 5, 5]], "truncated") for i in range(3)]
+    assert analyze.summarize_group(loops, {}, None)["repeat_iou_vs_first"] is None
+    variant = [_grounding_record(i, [[0, 0, 10, 10]], "truncated" if i == 0 else "ok", variant="v") for i in range(2)]
+    summary = analyze.summarize(rs + variant, {}, {})
+    (s,) = summary["sensitivity"]
+    assert s["iou_to_reference_median"] == 1.0         # the truncated variant repeat is not counted as 0
+
+
+def test_recommended_settings_are_valid():
+    """configs/mvp2.1/recommended.yaml: parameters are valid InferenceParams, the NIM overrides are
+    ones stack.sh nim-env accepts, and the templates / formats it names exist."""
+    import dataclasses
+    import re as _re
+    from pathlib import Path
+    from cosmos_mvp.config import InferenceParams
+    rec = yaml.safe_load((spec.CONFIG_DIR / "recommended.yaml").read_text())
+    fields = {f.name for f in dataclasses.fields(InferenceParams)}
+    for part in ("vqa", "grounding"):
+        params = rec[part]["params"]
+        assert set(params) <= fields
+        p = InferenceParams(**params)
+        p.validate()
+        assert p.temperature == 0.0 and not p.enable_thinking
+    stack = (Path(__file__).resolve().parents[1] / "ops" / "ec2" / "stack.sh").read_text()
+    allowed = set(_re.findall(r"(NIM_[A-Z_]+)=\*", stack))
+    assert set(rec["nim"]["env"]) <= allowed
+    nimconf = (Path(__file__).resolve().parents[1] / "ops" / "nim.conf").read_text()
+    assert rec["nim"]["image_digest"] in nimconf and rec["nim"]["profile"] in nimconf
+    prompts = spec.load_prompts()
+    formats = {p.format for p in prompts.values()}
+    assert rec["vqa"]["format"] in formats and set(rec["vqa"]["alternatives"]) <= formats
+    templates = {pid.rsplit(".", 1)[1] for pid in prompts if pid.startswith("g.")}
+    t = rec["grounding"]["templates"]
+    assert {t["present_or_absent_objects"], t["regions"], *t["avoid"]} <= templates

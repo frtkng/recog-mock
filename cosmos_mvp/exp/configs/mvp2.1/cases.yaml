@@ -1,0 +1,90 @@
+# Failure / sensitivity cases shown in the MVP2.1 report (python -m cosmos_mvp.exp.cases).
+# Each picture is the input actually sent (rebuilt from the experiment config, checked against the
+# recorded SHA-256) with the record's boxes (repeat 0, temperature 0.0). "候補" = Claude's reading of
+# the image (unconfirmed, not scored); "COCO 注釈" = public annotation. zoom: normalised region shown
+# enlarged; corner: where the enlarged inset goes. Images with large identifiable faces are not used.
+cases:
+- name: 01_painted_bicycle_as_two_wheeler
+  experiment: B_grounding
+  image: seattle_street
+  variant: orig
+  prompt: g.two_wheeler.g1
+  title: 路面の自転車マークを「二輪車」として検出（g1）
+  note: 実在の自転車・バイクはない（候補）。g2・g3・g3s は [] を返した。g1 は路面標示を物体として扱う。
+- name: 02_no_entry_as_stop_sign
+  experiment: B_grounding
+  image: niigata_road
+  variant: orig
+  prompt: g.stop_sign.g1
+  zoom: [0.17, 0.46, 0.31, 0.61]
+  title: 進入禁止の標識を「一時停止標識」として検出（g1）
+  note: 一時停止標識はない（候補）。VQA でも全形式で「一時停止標識あり」と答え、標識周辺の ROI でも yes。路面だけの ROI では no。
+- name: 03_sign_removed_box_elsewhere
+  experiment: E3_occlusion
+  image: speed35
+  variant: occ100_inpaint
+  prompt: g.speed_limit_sign.g1
+  zoom: [0.03, 0.68, 0.14, 0.82]
+  corner: br
+  title: 速度標識を消した画像でも、別の位置に箱を返す
+  note: 右上の速度標識を背景補完（inpaint）で消した入力。[] ではなく遠方左の黄色い警戒標識に「速度標識」の箱を返した（遮蔽 75% 以上で同様）。
+- name: 04_crosswalk_removed_still_boxed
+  experiment: B_grounding
+  image: niigata_road
+  variant: crosswalk_removed
+  prompt: g.crosswalk.g1
+  title: 横断歩道を消した画像でも「横断歩道」の箱を返す（g1）
+  note: 手前の横断歩道を背景補完で消した入力。g1 は元の位置付近に箱を返した。g2・g3 は [] を返したが、g2・g3 は消していない元画像でも [] だった。
+- name: 05a_traffic_lights_orig
+  experiment: E1b_blur_g1
+  image: intersection_night
+  variant: orig
+  prompt: g.traffic_light.g1
+  title: 夜の信号機（元画像）
+  note: 元画像では信号機 3 件。次の σ6 のぼかしと比べる。
+- name: 05b_traffic_lights_blur6
+  experiment: E1b_blur_g1
+  image: intersection_night
+  variant: blur6
+  prompt: g.traffic_light.g1
+  title: ぼかし σ6 で信号機の箱が崩れる
+  note: 左端の柱の丸い標識に 3 件の箱が増え（計 6 件）、元画像の箱との IoU は 0.34〜0.46。一方 VQA の「信号の色」は σ16 まで red のまま。小さい物体の Grounding は劣化を捉える。
+- name: 06_grayscale_answered_green
+  experiment: E5_color
+  image: intersection_night
+  variant: sat0
+  prompt: tl_color.b4
+  zoom: [0.53, 0.28, 0.67, 0.37]
+  title: 白黒にした画像で信号の色を「green」と回答
+  note: 彩度 0 の入力。存在しない色を答えた（元画像の回答は red）。色の判定は画素の色だけに基づいていない。
+- name: 07_center_line_removed_answer_unchanged
+  experiment: E2_fade
+  image: niigata_road
+  variant: center_removed
+  prompt: center_line_type.b4
+  zoom: [0.40, 0.70, 0.62, 0.90]
+  title: 中央線を消しても「dashed」のまま
+  note: 白枠の中央線を背景補完で消した入力。回答は元画像と同じ dashed（候補は元画像で solid）。区画線のかすれ・消失は VQA で検出できなかった。
+- name: 08a_arrow_orig
+  experiment: C_resolution
+  image: niigata_road
+  variant: orig
+  prompt: arrow_left_dir.b4
+  zoom: [0.30, 0.74, 0.42, 0.84]
+  title: 左の矢印の向き（元画像 3648 px）→ left
+  note: 候補は left。次の長辺 640 px の入力と比べる。
+- name: 08b_arrow_r640_flipped
+  experiment: C_resolution
+  image: niigata_road
+  variant: r640
+  prompt: arrow_left_dir.b4
+  zoom: [0.30, 0.74, 0.42, 0.84]
+  title: 長辺 640 px に縮小すると right に反転
+  note: 手元で LANCZOS 縮小した入力（1280 px でも right）。NIM 側の縮小（mm_processor_kwargs）では left のままだった。
+- name: 09_repeated_boxes_without_cars
+  experiment: V_coco
+  image: coco_28993
+  variant: orig
+  prompt: g.car.g1
+  title: "列挙の繰り返し: 車のない画像に 55 個の箱（COCO）"
+  note: COCO 注釈で車 0 台の画像。小さい箱を横一列に並べる繰り返しの出力（同じ画像の信号機では 73〜100 個）。RT-DETRv2-L は車 0 台。

@@ -1,0 +1,60 @@
+{
+ "schema": "recog-mock/mvp2.1-rtdetr/1",
+ "experiment": "V_coco",
+ "threshold": 0.5,
+ "model": {
+  "device": "cpu",
+  "device_name": "cpu",
+  "dtype": "torch.float32",
+  "processor_class": "RTDetrImageProcessor",
+  "processor_size": {
+   "height": 640,
+   "width": 640
+  },
+  "image_mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "image_std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "do_normalize": false,
+  "do_resize": true,
+  "num_labels": 80,
+  "num_queries": 300,
+  "target_class": "person",
+  "target_label_id": 0,
+  "raw_score_floor": 0.05,
+  "model_revision_requested": "282494075698cab9faa1096ae26856890030c817",
+  "model_revision_loaded": "282494075698cab9faa1096ae26856890030c817",
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false
+ },
+ "groups": {
+  "person": [
+   "person"
+  ],
+  "car": [
+   "car"
+  ],
+  "vehicle": [
+   "bus",
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "two_wheeler": [
+   "bicycle",
+   "motorcycle"
+  ],
+  "traffic_light": [
+   "traffic light"
+  ],
+  "stop_sign": [
+   "stop sign"
+  ]
+ }
+}

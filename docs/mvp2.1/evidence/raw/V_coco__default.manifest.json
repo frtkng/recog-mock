@@ -1,0 +1,719 @@
+{
+ "schema": "recog-mock/mvp2.1-experiment/1",
+ "experiment": {
+  "id": "V_coco",
+  "hypothesis": "H2, H6 (validation)",
+  "description": "Independent validation on 16 COCO 2017 val street images with public annotations (not used to choose settings). Object presence (VQA) and grounding of person / car / traffic light / vehicle with the MVP2 template (g1) and the revised one (g3), temperature 0.0.",
+  "params": {
+   "max_tokens": 4096,
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "enable_thinking": false
+  },
+  "cases": [
+   {
+    "image": "coco_170545",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_326627",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_542625",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_558558",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_514376",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_274272",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_393226",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_176037",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_246963",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_423617",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_577932",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_542423",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_206487",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_28993",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_442456",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   },
+   {
+    "image": "coco_280710",
+    "prompts": [
+     "person_present.b4",
+     "tl_present.b4",
+     "g.person.g1",
+     "g.person.g3",
+     "g.car.g1",
+     "g.car.g3",
+     "g.traffic_light.g1",
+     "g.traffic_light.g3",
+     "g.vehicle.g3"
+    ]
+   }
+  ],
+  "conditions": {
+   "t0.0": {
+    "params": {
+     "temperature": 0.0
+    }
+   }
+  },
+  "repeats": 3,
+  "order": "blocked"
+ },
+ "prompts": {
+  "g.car.g1": {
+   "rendered": "Locate the accurate bounding box of every car in the image. Return a json. If there is no car in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.car",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.car.g3": {
+   "rendered": "Locate every individual car that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a car. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"car\"}. If there is no real car, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.car",
+   "format": "g3",
+   "response_format": null
+  },
+  "g.person.g1": {
+   "rendered": "Locate the accurate bounding box of every person in the image. Return a json. If there is no person in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.person",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.person.g3": {
+   "rendered": "Locate every individual person that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a person. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"person\"}. If there is no real person, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.person",
+   "format": "g3",
+   "response_format": null
+  },
+  "g.traffic_light.g1": {
+   "rendered": "Locate the accurate bounding box of every traffic light in the image. Return a json. If there is no traffic light in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.traffic_light",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.traffic_light.g3": {
+   "rendered": "Locate every individual traffic light that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a traffic light. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"traffic light\"}. If there is no real traffic light, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.traffic_light",
+   "format": "g3",
+   "response_format": null
+  },
+  "g.vehicle.g3": {
+   "rendered": "Locate every individual vehicle that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a vehicle. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"vehicle\"}. If there is no real vehicle, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.vehicle",
+   "format": "g3",
+   "response_format": null
+  },
+  "person_present.b4": {
+   "rendered": "Is there at least one person (pedestrian, cyclist or rider) in the image? Choose exactly one of: yes, no, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "yes",
+     "no",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "present.person",
+   "format": "b4",
+   "response_format": null
+  },
+  "tl_present.b4": {
+   "rendered": "Is there at least one traffic light in the image? Choose exactly one of: yes, no, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "yes",
+     "no",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "present.traffic_light",
+   "format": "b4",
+   "response_format": null
+  }
+ },
+ "dataset": {
+  "coco_170545": {
+   "file": "coco/170545.jpg",
+   "sha256": "2ebd83983d8d2c97bbb5d4c08f998384b810c81680e99cb410201218eecb7493",
+   "source": "http://farm4.staticflickr.com/3637/3422389948_6dd9bf9f4e_z.jpg",
+   "license": "Attribution-ShareAlike License",
+   "license_url": "http://creativecommons.org/licenses/by-sa/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 170545
+  },
+  "coco_326627": {
+   "file": "coco/326627.jpg",
+   "sha256": "1f0f26e8cae3167d096d454942cdcad12e40ce796d9d8850833313feeae0149f",
+   "source": "http://farm2.staticflickr.com/1083/953175515_58292b60db_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 326627
+  },
+  "coco_542625": {
+   "file": "coco/542625.jpg",
+   "sha256": "96bcf0e82d56c029bbb5f440727dbd0daf156a14327a5a83d6fd68ba67f62712",
+   "source": "http://farm8.staticflickr.com/7415/9089660689_e77a462f81_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 542625
+  },
+  "coco_558558": {
+   "file": "coco/558558.jpg",
+   "sha256": "086f62cd7533880d3feb8548e8744081e08ae5a4d27e86150528e4e78ba5b2ec",
+   "source": "http://farm1.staticflickr.com/16/20478846_42ecd3e3ed_z.jpg",
+   "license": "Attribution-ShareAlike License",
+   "license_url": "http://creativecommons.org/licenses/by-sa/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 558558
+  },
+  "coco_514376": {
+   "file": "coco/514376.jpg",
+   "sha256": "951d0f6e435a5cafbdc7fa40f8e5f42467c0ecb2259576c7ffc2eb784e3193a7",
+   "source": "http://farm3.staticflickr.com/2842/8750726399_6f14b42d73_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 514376
+  },
+  "coco_274272": {
+   "file": "coco/274272.jpg",
+   "sha256": "e87ab7fa2006444ffb6f71b65a5743d33365313b30c96c8b559de7dc7891a404",
+   "source": "http://farm9.staticflickr.com/8484/8234130537_419b91e4d8_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 274272
+  },
+  "coco_393226": {
+   "file": "coco/393226.jpg",
+   "sha256": "7cfb2fecb604d1f7e5429ab118ecda7fe84c296067ce8038a89e7ea8af836a0f",
+   "source": "http://farm9.staticflickr.com/8003/7321339838_42fe225709_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 393226
+  },
+  "coco_176037": {
+   "file": "coco/176037.jpg",
+   "sha256": "64001499037f4314e4deb5cf0f85e9f0b06331370f1e8901bd1057b47c5ddf42",
+   "source": "http://farm9.staticflickr.com/8046/8140155314_abf7a6c841_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    431
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 176037
+  },
+  "coco_246963": {
+   "file": "coco/246963.jpg",
+   "sha256": "3474d845a59fc538e5847ebc975c0a03585df38aeb3592f704163ec2e3f1256d",
+   "source": "http://farm7.staticflickr.com/6038/5878125821_37e6cc59e9_z.jpg",
+   "license": "Attribution-ShareAlike License",
+   "license_url": "http://creativecommons.org/licenses/by-sa/2.0/",
+   "size": [
+    640,
+    420
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 246963
+  },
+  "coco_423617": {
+   "file": "coco/423617.jpg",
+   "sha256": "ce5546bb400da57646e0de544763fc44c925fc5495e764083f2bcfebba5c76f0",
+   "source": "http://farm9.staticflickr.com/8479/8195678412_8d8d906379_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 423617
+  },
+  "coco_577932": {
+   "file": "coco/577932.jpg",
+   "sha256": "593d4d8a69f21f4821e0bdd1d9f90e77084b31fb951090b549915a986b0633fe",
+   "source": "http://farm5.staticflickr.com/4019/5159956078_f820c56d6f_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    543
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 577932
+  },
+  "coco_542423": {
+   "file": "coco/542423.jpg",
+   "sha256": "d741aa1df43eb6907db785a7a3ac80fd63ec7595183d3c4a4a94795fad7bd6e5",
+   "source": "http://farm9.staticflickr.com/8066/8238250269_f755e1f885_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    425
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 542423
+  },
+  "coco_206487": {
+   "file": "coco/206487.jpg",
+   "sha256": "3df6eaf2b80be894a9909549b5177958ab932776d4e8a5843c51464710284b5f",
+   "source": "http://farm9.staticflickr.com/8010/7686978996_27b7fdfdbf_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 206487
+  },
+  "coco_28993": {
+   "file": "coco/28993.jpg",
+   "sha256": "9d582d15dc1a53b419f8c32253d4eb1bbe0fa20ada973e4d24e72af55b880a83",
+   "source": "http://farm6.staticflickr.com/5006/5355925412_5e33918131_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    612,
+    612
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 28993
+  },
+  "coco_442456": {
+   "file": "coco/442456.jpg",
+   "sha256": "edc04913d2e51d0146a5a2a3dd6a30945ad51df77d2cd16d70a91ece69ea4f6d",
+   "source": "http://farm9.staticflickr.com/8264/8602459939_be3c670999_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    356
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 442456
+  },
+  "coco_280710": {
+   "file": "coco/280710.jpg",
+   "sha256": "1a76947fe2c8d39ae21d346118c413bfe06817dda5424e3451ef870db487fe49",
+   "source": "http://farm8.staticflickr.com/7320/9655397508_cf2472680c_z.jpg",
+   "license": "Attribution License",
+   "license_url": "http://creativecommons.org/licenses/by/2.0/",
+   "size": [
+    640,
+    480
+   ],
+   "split": "validation",
+   "note": "COCO 2017 val; annotations CC BY 4.0 (cocodataset.org)",
+   "coco_id": 280710
+  }
+ },
+ "sessions": [
+  {
+   "started_at": "2026-12-12T13:12:52.713Z",
+   "label": "default",
+   "planned": 432,
+   "already_done": 0,
+   "nim_config": "default",
+   "metrics_before": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "7.0",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605342844e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343018e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343173e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343337e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "7.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344732e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797081160534481e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344875e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344937e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344994e+09"
+   },
+   "finished_at": "2026-12-12T13:19:40.237Z",
+   "sent": 432,
+   "api_errors": 0,
+   "wall_s": 407.5,
+   "metrics_after": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "165526.0",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605342844e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "139344.0",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343018e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343173e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605343337e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "165526.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "427.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "6.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344732e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797081160534481e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344875e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344937e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970811605344994e+09"
+   }
+  }
+ ],
+ "app": {
+  "git_commit": "af2c37552c8d0a3633089d3a7f1804b44fc51a73"
+ },
+ "fake": false,
+ "backend": {
+  "model": "nvidia/cosmos3-nano-reasoner",
+  "metadata": {
+   "assetInfo": [
+    ""
+   ],
+   "licenseInfo": {
+    "name": "LICENSE",
+    "path": "/opt/nim/LICENSE",
+    "sha": "f6fcee9533b6fbdb3032fa632342044628418d6c",
+    "size": 459,
+    "url": "",
+    "type": "file",
+    "content": "**GOVERNING DOWNLOAD TERMS:** Use of this container is governed by the [NVIDIA Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/), [Product-Specific Terms for NVIDIA AI Products](https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/), and [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)."
+   },
+   "modelInfo": [
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2",
+     "shortName": "cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2"
+    },
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:dflash-nano-bf16-v1-v2",
+     "shortName": "cosmos3:dflash-nano-bf16-v1-v2"
+    }
+   ],
+   "repository_override": "",
+   "version": "2.2.0",
+   "selectedModelProfileId": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "checkpoint": "default",
+   "model_type": "reasoner",
+   "inference_endpoint": "/v1/chat/completions"
+  },
+  "profile": {
+   "selected_profile_id": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "manifest_bytes": 9236600,
+   "manifest_sha256": "78e599e39603b3533c9a70786fdcb7b49e1bece28276cfec95e78468985e98be",
+   "release": "2.2.0",
+   "selected_profile_tags": {
+    "backend": "vllm",
+    "feat_dflash": "true",
+    "feat_lora": "false",
+    "llm_engine": "vllm",
+    "min_system_memory_gib": "17",
+    "min_vram_per_device_gb": "23.1",
+    "model_type": "reasoner",
+    "model_variant": "nano",
+    "n_gpus": "1",
+    "nim_dp": "1",
+    "nim_gp": "1",
+    "nim_tp": "1",
+    "nim_up": "1",
+    "precision": "fp8",
+    "tp": "1"
+   }
+  },
+  "version": {
+   "release": "2.2.0",
+   "api": "3.1.0"
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-1073-aws-x86_64-with-glibc2.36",
+  "nim_image": "nvcr.io/nim/nvidia/cosmos3:2.2.0",
+  "nim_image_digest": "sha256:778f48a0f0e466f3d2f9b36a173645b84722e40a28deefc5ac150e1019561abb",
+  "host_gpu": "NVIDIA L40S, 595.112.13, 46068 MiB"
+ }
+}

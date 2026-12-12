@@ -1,0 +1,7239 @@
+{
+ "groups": [
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.718,
+   "latency_p95": 1.734,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9816,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      373.68,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1102.08,
+      501.12,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1102.08,
+      501.12,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1102.08,
+      501.12,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1102.08,
+      501.12,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.753,
+   "latency_p95": 1.754,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      373.68,
+      1098.24,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.708,
+   "latency_p95": 1.71,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      373.68,
+      1098.24,
+      501.12,
+      1159.68
+     ],
+     [
+      1196.64,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1297.92
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      501.12,
+      1159.68
+     ],
+     [
+      1196.64,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1297.92
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      501.12,
+      1159.68
+     ],
+     [
+      1196.64,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1297.92
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      501.12,
+      1159.68
+     ],
+     [
+      1196.64,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1297.92
+     ]
+    ],
+    [
+     [
+      373.68,
+      1098.24,
+      501.12,
+      1159.68
+     ],
+     [
+      1196.64,
+      1209.6,
+      1250.64,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1297.92
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.147,
+   "latency_p95": 2.152,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.145,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.143,
+   "latency_p95": 0.155,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.143,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 1.666,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.143,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.677,
+   "latency_p95": 0.678,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.682,
+   "latency_p95": 0.694,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2421.36,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.681,
+   "latency_p95": 0.682,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.657,
+   "latency_p95": 0.659,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 40.402,
+   "latency_p95": 40.423,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 5
+   },
+   "counts": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 40.059,
+   "latency_p95": 40.063,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 5
+   },
+   "counts": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.552,
+   "latency_p95": 4.554,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      937.54,
+      1573.2
+     ],
+     [
+      1236.67,
+      1649.81,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1335.17,
+      1502.98,
+      1444.61
+     ],
+     [
+      3228.48,
+      1171.01,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3228.48,
+      1425.46,
+      3330.62,
+      1532.16
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      937.54,
+      1573.2
+     ],
+     [
+      1236.67,
+      1649.81,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1335.17,
+      1502.98,
+      1444.61
+     ],
+     [
+      3228.48,
+      1171.01,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3228.48,
+      1425.46,
+      3330.62,
+      1532.16
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      937.54,
+      1573.2
+     ],
+     [
+      1236.67,
+      1649.81,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1335.17,
+      1502.98,
+      1444.61
+     ],
+     [
+      3228.48,
+      1171.01,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3228.48,
+      1425.46,
+      3330.62,
+      1532.16
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      937.54,
+      1573.2
+     ],
+     [
+      1236.67,
+      1649.81,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1335.17,
+      1502.98,
+      1444.61
+     ],
+     [
+      3228.48,
+      1171.01,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3228.48,
+      1425.46,
+      3330.62,
+      1532.16
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      937.54,
+      1573.2
+     ],
+     [
+      1236.67,
+      1649.81,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1335.17,
+      1502.98,
+      1444.61
+     ],
+     [
+      3228.48,
+      1171.01,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3228.48,
+      1425.46,
+      3330.62,
+      1532.16
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.6,
+   "latency_p95": 4.604,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.328,
+   "latency_p95": 0.328,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.329,
+   "latency_p95": 0.338,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.376,
+   "latency_p95": 0.376,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.353,
+   "latency_p95": 0.353,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.217,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.444,
+   "latency_p95": 0.451,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.445,
+   "latency_p95": 0.446,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.446,
+   "latency_p95": 0.449,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.399,
+   "latency_p95": 0.399,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.116,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.125,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.588,
+   "latency_p95": 2.589,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9432,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      879.38
+     ],
+     [
+      1139.35,
+      600.79,
+      1373.11,
+      801.99
+     ],
+     [
+      1078.27,
+      688.02,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1042.47,
+      699.28
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.588,
+   "latency_p95": 2.594,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      602.2,
+      1375.22,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      602.2,
+      1375.22,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      602.2,
+      1375.22,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      602.2,
+      1375.22,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      602.2,
+      1375.22,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1023.52,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.61,
+   "latency_p95": 2.611,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      880.78
+     ],
+     [
+      1141.45,
+      602.2,
+      1373.11,
+      801.99
+     ],
+     [
+      1080.38,
+      686.62,
+      1151.98,
+      745.71
+     ],
+     [
+      1061.42,
+      688.02,
+      1088.8,
+      733.05
+     ],
+     [
+      920.32,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1042.47,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      880.78
+     ],
+     [
+      1141.45,
+      602.2,
+      1373.11,
+      801.99
+     ],
+     [
+      1080.38,
+      686.62,
+      1151.98,
+      745.71
+     ],
+     [
+      1061.42,
+      688.02,
+      1088.8,
+      733.05
+     ],
+     [
+      920.32,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1042.47,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      880.78
+     ],
+     [
+      1141.45,
+      602.2,
+      1373.11,
+      801.99
+     ],
+     [
+      1080.38,
+      686.62,
+      1151.98,
+      745.71
+     ],
+     [
+      1061.42,
+      688.02,
+      1088.8,
+      733.05
+     ],
+     [
+      920.32,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1042.47,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      880.78
+     ],
+     [
+      1141.45,
+      602.2,
+      1373.11,
+      801.99
+     ],
+     [
+      1080.38,
+      686.62,
+      1151.98,
+      745.71
+     ],
+     [
+      1061.42,
+      688.02,
+      1088.8,
+      733.05
+     ],
+     [
+      920.32,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1042.47,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      641.59,
+      1539.49,
+      880.78
+     ],
+     [
+      1141.45,
+      602.2,
+      1373.11,
+      801.99
+     ],
+     [
+      1080.38,
+      686.62,
+      1151.98,
+      745.71
+     ],
+     [
+      1061.42,
+      688.02,
+      1088.8,
+      733.05
+     ],
+     [
+      920.32,
+      680.99,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      994.03,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1042.47,
+      699.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.467,
+   "latency_p95": 4.47,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "count_min": 13,
+   "count_max": 13,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.543,
+   "latency_p95": 0.567,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9869,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.28,
+   "boxes": [
+    [
+     [
+      869.78,
+      859.68,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.548,
+   "latency_p95": 0.548,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.548,
+   "latency_p95": 0.549,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.548,
+   "latency_p95": 0.548,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.324,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible"
+   ],
+   "kinds": [
+    "unable",
+    "unable",
+    "unable",
+    "unable",
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 5,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.145,
+   "latency_p95": 0.146,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible"
+   ],
+   "kinds": [
+    "unable",
+    "unable",
+    "unable",
+    "unable",
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 5,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.124,
+   "latency_p95": 0.125,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "not illuminated",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.123,
+   "latency_p95": 0.124,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "not illuminated",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 12.924,
+   "latency_p95": 12.93,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 12.762,
+   "latency_p95": 12.763,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.526,
+   "latency_p95": 0.528,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.293,
+   "latency_p95": 0.294,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.206,
+   "latency_p95": 0.208,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.208,
+   "latency_p95": 0.209,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.208,
+   "latency_p95": 0.208,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.229,
+   "latency_p95": 0.23,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 3,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.081,
+   "latency_p95": 2.089,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9825,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1389.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1395.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3908.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1395.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3908.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1395.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3908.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1395.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3908.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.072,
+   "latency_p95": 2.075,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1392.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1392.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1392.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1392.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1392.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.098,
+   "latency_p95": 2.104,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1374.0,
+      3764.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1374.0,
+      3764.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1374.0,
+      3764.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1374.0,
+      3764.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1374.0,
+      3764.0,
+      2997.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.443,
+   "latency_p95": 1.443,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1362.0,
+      3576.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3576.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3576.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3576.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3576.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.595,
+   "latency_p95": 3.427,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "values": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 100,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.281,
+   "latency_p95": 0.286,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kinds": [
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 5,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.257,
+   "latency_p95": 0.262,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kinds": [
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 5,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.782,
+   "latency_p95": 1.785,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    150,
+    150,
+    150,
+    150,
+    150
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 150,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.161,
+   "latency_p95": 0.166,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.161,
+   "latency_p95": 0.165,
+   "first_request_for_input": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.164,
+   "latency_p95": 0.165,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.258,
+   "latency_p95": 0.262,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.62,
+   "latency_p95": 1.622,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9941,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      842.4,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.59,
+   "latency_p95": 1.592,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.547,
+   "latency_p95": 1.548,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1447.2,
+      697.6,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1447.2,
+      697.6,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1447.2,
+      697.6,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1447.2,
+      697.6,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1447.2,
+      697.6,
+      1641.6,
+      979.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.57,
+   "latency_p95": 1.571,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      621.6,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1444.8,
+      694.4,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      621.6,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1444.8,
+      694.4,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      621.6,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1444.8,
+      694.4,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      621.6,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1444.8,
+      694.4,
+      1641.6,
+      979.2
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      621.6,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      1286.4,
+      128.0,
+      1761.6,
+      697.6
+     ],
+     [
+      1444.8,
+      694.4,
+      1641.6,
+      979.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.235,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.233,
+   "latency_p95": 0.233,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.276,
+   "latency_p95": 0.277,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.277,
+   "latency_p95": 0.277,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.581,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.424,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.492,
+   "latency_p95": 0.497,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.254,
+   "latency_p95": 0.255,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "latency_p95": 0.212,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 1.718,
+   "repeat_iou_vs_first_mean": 0.9814,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 0.206,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 0.9714,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.1",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 1.753,
+   "repeat_iou_vs_first_mean": 1.0,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.1",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 0.208,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.3",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.708,
+   "repeat_iou_vs_first_mean": 1.0,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.3",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.208,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.57,
+   "repeat_iou_vs_first_mean": 1.0,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A1_temperature",
+   "label": "default",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.0,
+   "scored_groups": 0
+  }
+ ],
+ "sensitivity": []
+}

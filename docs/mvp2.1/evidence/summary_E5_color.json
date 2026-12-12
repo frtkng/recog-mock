@@ -1,0 +1,310 @@
+{
+ "groups": [
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "lamps_green",
+   "prompt": "tl_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.127,
+   "latency_p95": 2.03,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "tl_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.156,
+   "latency_p95": 1.705,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "sat0",
+   "prompt": "tl_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.128,
+   "latency_p95": 2.027,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "edge_yellow",
+   "prompt": "edge_left_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.126,
+   "latency_p95": 2.671,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "edge_left_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.123,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "sat0",
+   "prompt": "edge_left_color.b4",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.124,
+   "latency_p95": 2.68,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "white",
+    "white",
+    "white"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "white",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "groups": 6,
+   "images": 2,
+   "requests": 18,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.126,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 6,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.0,
+   "scored_groups": 0
+  }
+ ],
+ "sensitivity": [
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "intersection_night",
+   "prompt": "tl_color.b4",
+   "condition": "t0.0",
+   "variant": "lamps_green",
+   "kind": "vqa",
+   "change_rate": 1.0,
+   "noise_floor": 0.0,
+   "variant_mode": "green",
+   "reference_mode": "red",
+   "variant_unable": 0
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "intersection_night",
+   "prompt": "tl_color.b4",
+   "condition": "t0.0",
+   "variant": "sat0",
+   "kind": "vqa",
+   "change_rate": 1.0,
+   "noise_floor": 0.0,
+   "variant_mode": "green",
+   "reference_mode": "red",
+   "variant_unable": 0
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "niigata_road",
+   "prompt": "edge_left_color.b4",
+   "condition": "t0.0",
+   "variant": "edge_yellow",
+   "kind": "vqa",
+   "change_rate": 0.0,
+   "noise_floor": 0.0,
+   "variant_mode": "green",
+   "reference_mode": "green",
+   "variant_unable": 0
+  },
+  {
+   "experiment": "E5_color",
+   "label": "default",
+   "image": "niigata_road",
+   "prompt": "edge_left_color.b4",
+   "condition": "t0.0",
+   "variant": "sat0",
+   "kind": "vqa",
+   "change_rate": 1.0,
+   "noise_floor": 0.0,
+   "variant_mode": "white",
+   "reference_mode": "green",
+   "variant_unable": 0
+  }
+ ]
+}

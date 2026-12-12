@@ -1,0 +1,412 @@
+{
+ "schema": "recog-mock/mvp2.1-experiment/1",
+ "experiment": {
+  "id": "E3_occlusion",
+  "hypothesis": "H5",
+  "description": "Speed sign covered from the top by a fraction of its box area. black = black patch (an occluder); fill = flat patch of the surrounding median colour; inpaint = OpenCV Telea background completion (closer to a natural disappearance, still not NuRec). Grounding uses the MVP2 template g1 (g3 returned [] for objects that are present; see E1_blur / B_grounding).",
+  "params": {
+   "max_tokens": 4096,
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "enable_thinking": false
+  },
+  "cases": [
+   {
+    "image": "speed35",
+    "prompts": [
+     "speed_limit_value.b4",
+     "g.speed_limit_sign.g1"
+    ]
+   }
+  ],
+  "image_variants": {
+   "speed35": {
+    "occ10_black": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.1,
+      "mode": "black"
+     }
+    ],
+    "occ10_fill": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.1,
+      "mode": "fill"
+     }
+    ],
+    "occ10_inpaint": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.1,
+      "mode": "inpaint"
+     }
+    ],
+    "occ25_black": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.25,
+      "mode": "black"
+     }
+    ],
+    "occ25_fill": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.25,
+      "mode": "fill"
+     }
+    ],
+    "occ25_inpaint": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.25,
+      "mode": "inpaint"
+     }
+    ],
+    "occ50_black": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.5,
+      "mode": "black"
+     }
+    ],
+    "occ50_fill": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.5,
+      "mode": "fill"
+     }
+    ],
+    "occ50_inpaint": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.5,
+      "mode": "inpaint"
+     }
+    ],
+    "occ75_black": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.75,
+      "mode": "black"
+     }
+    ],
+    "occ75_fill": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.75,
+      "mode": "fill"
+     }
+    ],
+    "occ75_inpaint": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 0.75,
+      "mode": "inpaint"
+     }
+    ],
+    "occ100_black": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 1.0,
+      "mode": "black"
+     }
+    ],
+    "occ100_fill": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 1.0,
+      "mode": "fill"
+     }
+    ],
+    "occ100_inpaint": [
+     {
+      "op": "occlude",
+      "box": [
+       0.535,
+       0.075,
+       0.737,
+       0.44
+      ],
+      "frac": 1.0,
+      "mode": "inpaint"
+     }
+    ]
+   }
+  },
+  "conditions": {
+   "t0.0": {
+    "params": {
+     "temperature": 0.0
+    }
+   }
+  },
+  "repeats": 3,
+  "order": "blocked"
+ },
+ "prompts": {
+  "g.speed_limit_sign.g1": {
+   "rendered": "Locate the accurate bounding box of every speed limit sign in the image. Return a json. If there is no speed limit sign in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.speed_limit_sign",
+   "format": "g1",
+   "response_format": null
+  },
+  "speed_limit_value.b4": {
+   "rendered": "What speed limit number is shown on the speed limit sign? Answer with the number only. Answer \"none\" if there is no speed limit sign. Answer \"uncertain\" if the number cannot be read.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "number",
+    "choices": [
+     "none",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {
+     "no speed limit sign": "none"
+    }
+   },
+   "gt": "speed_limit.value",
+   "format": "b4",
+   "response_format": null
+  }
+ },
+ "dataset": {
+  "speed35": {
+   "file": "speed35.jpg",
+   "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65",
+   "size": [
+    2400,
+    1600
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Speed_35_Sign_(31131310246).jpg",
+   "license": "CC BY-SA 2.0 (formulanone)"
+  }
+ },
+ "sessions": [
+  {
+   "started_at": "2026-12-12T12:19:08.516Z",
+   "label": "default",
+   "planned": 96,
+   "already_done": 0,
+   "nim_config": "default",
+   "metrics_before": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.50912e+06",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.074128e+06",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.50912e+06",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1304.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "24.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   },
+   "finished_at": "2026-12-12T12:19:58.254Z",
+   "sent": 96,
+   "api_errors": 0,
+   "wall_s": 49.7,
+   "metrics_after": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.87752e+06",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.381728e+06",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "9.87752e+06",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1400.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "24.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   }
+  }
+ ],
+ "app": {
+  "git_commit": "9c603ecb3f548dac1e0880b5090b91d32772df7b"
+ },
+ "fake": false,
+ "backend": {
+  "model": "nvidia/cosmos3-nano-reasoner",
+  "metadata": {
+   "assetInfo": [
+    ""
+   ],
+   "licenseInfo": {
+    "name": "LICENSE",
+    "path": "/opt/nim/LICENSE",
+    "sha": "f6fcee9533b6fbdb3032fa632342044628418d6c",
+    "size": 459,
+    "url": "",
+    "type": "file",
+    "content": "**GOVERNING DOWNLOAD TERMS:** Use of this container is governed by the [NVIDIA Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/), [Product-Specific Terms for NVIDIA AI Products](https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/), and [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)."
+   },
+   "modelInfo": [
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2",
+     "shortName": "cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2"
+    },
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:dflash-nano-bf16-v1-v2",
+     "shortName": "cosmos3:dflash-nano-bf16-v1-v2"
+    }
+   ],
+   "repository_override": "",
+   "version": "2.2.0",
+   "selectedModelProfileId": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "checkpoint": "default",
+   "model_type": "reasoner",
+   "inference_endpoint": "/v1/chat/completions"
+  },
+  "profile": {
+   "selected_profile_id": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "manifest_bytes": 9236600,
+   "manifest_sha256": "78e599e39603b3533c9a70786fdcb7b49e1bece28276cfec95e78468985e98be",
+   "release": "2.2.0",
+   "selected_profile_tags": {
+    "backend": "vllm",
+    "feat_dflash": "true",
+    "feat_lora": "false",
+    "llm_engine": "vllm",
+    "min_system_memory_gib": "17",
+    "min_vram_per_device_gb": "23.1",
+    "model_type": "reasoner",
+    "model_variant": "nano",
+    "n_gpus": "1",
+    "nim_dp": "1",
+    "nim_gp": "1",
+    "nim_tp": "1",
+    "nim_up": "1",
+    "precision": "fp8",
+    "tp": "1"
+   }
+  },
+  "version": {
+   "release": "2.2.0",
+   "api": "3.1.0"
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-1073-aws-x86_64-with-glibc2.36",
+  "nim_image": "nvcr.io/nim/nvidia/cosmos3:2.2.0",
+  "nim_image_digest": "sha256:778f48a0f0e466f3d2f9b36a173645b84722e40a28deefc5ac150e1019561abb",
+  "host_gpu": "NVIDIA L40S, 595.112.13, 46068 MiB"
+ }
+}

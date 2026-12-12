@@ -1,0 +1,7407 @@
+{
+ "groups": [
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.696,
+   "latency_p95": 1.696,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.695,
+   "latency_p95": 1.695,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.695,
+   "latency_p95": 1.695,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.697,
+   "latency_p95": 1.697,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.663,
+   "latency_p95": 1.663,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      371.52,
+      1094.4,
+      505.44,
+      1159.68
+     ],
+     [
+      1192.32,
+      1213.44,
+      1248.48,
+      1313.28
+     ],
+     [
+      1334.88,
+      1198.08,
+      1393.2,
+      1297.92
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.295,
+   "latency_p95": 1.295,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      373.68,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1341.36,
+      1198.08,
+      1388.88,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.27,
+   "latency_p95": 1.27,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      380.16,
+      1102.08,
+      501.12,
+      1159.68
+     ],
+     [
+      1341.36,
+      1194.24,
+      1391.04,
+      1290.24
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.708,
+   "latency_p95": 1.708,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      378.0,
+      1105.92,
+      457.92,
+      1152.0
+     ],
+     [
+      442.8,
+      1105.92,
+      498.96,
+      1152.0
+     ],
+     [
+      1337.04,
+      1194.24,
+      1391.04,
+      1290.24
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.21,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    true
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.141,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.142,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.143,
+   "latency_p95": 0.143,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.653,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.653,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.654,
+   "latency_p95": 0.654,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.654,
+   "latency_p95": 0.654,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.658,
+   "latency_p95": 0.658,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2410.42,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.658,
+   "latency_p95": 0.658,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2385.79,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.634,
+   "latency_p95": 0.634,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.634,
+   "latency_p95": 0.634,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 40.44,
+   "latency_p95": 40.44,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 1
+   },
+   "counts": [
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 40.425,
+   "latency_p95": 40.425,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 1
+   },
+   "counts": [
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 40.424,
+   "latency_p95": 40.424,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 1
+   },
+   "counts": [
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 40.434,
+   "latency_p95": 40.434,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 1
+   },
+   "counts": [
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.673,
+   "latency_p95": 4.673,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1513.01,
+      937.54,
+      1575.94
+     ],
+     [
+      981.31,
+      1389.89,
+      1003.2,
+      1433.66
+     ],
+     [
+      1236.67,
+      1652.54,
+      1265.86,
+      1707.26
+     ],
+     [
+      1349.76,
+      1337.9,
+      1502.98,
+      1447.34
+     ],
+     [
+      3221.18,
+      1165.54,
+      3323.33,
+      1280.45
+     ],
+     [
+      3224.83,
+      1280.45,
+      3326.98,
+      1346.11
+     ],
+     [
+      3224.83,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3228.48,
+      1540.37,
+      3337.92,
+      1652.54
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 5.573,
+   "latency_p95": 5.573,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    10
+   ],
+   "count_min": 10,
+   "count_max": 10,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1526.69
+     ],
+     [
+      806.21,
+      1518.48,
+      933.89,
+      1575.94
+     ],
+     [
+      1236.67,
+      1652.54,
+      1262.21,
+      1707.26
+     ],
+     [
+      1240.32,
+      1649.81,
+      1262.21,
+      1707.26
+     ],
+     [
+      1243.97,
+      1649.81,
+      1262.21,
+      1707.26
+     ],
+     [
+      1349.76,
+      1335.17,
+      1499.33,
+      1447.34
+     ],
+     [
+      3221.18,
+      1168.27,
+      3323.33,
+      1283.18
+     ],
+     [
+      3221.18,
+      1280.45,
+      3326.98,
+      1348.85
+     ],
+     [
+      3224.83,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3228.48,
+      1537.63,
+      3337.92,
+      1655.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.058,
+   "latency_p95": 4.058,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      806.21,
+      1515.74,
+      933.89,
+      1570.46
+     ],
+     [
+      809.86,
+      1389.89,
+      937.54,
+      1523.95
+     ],
+     [
+      1236.67,
+      1652.54,
+      1265.86,
+      1699.06
+     ],
+     [
+      3221.18,
+      1422.72,
+      3334.27,
+      1532.16
+     ],
+     [
+      3228.48,
+      1540.37,
+      3341.57,
+      1655.28
+     ],
+     [
+      3235.78,
+      1171.01,
+      3326.98,
+      1277.71
+     ],
+     [
+      3235.78,
+      1280.45,
+      3326.98,
+      1348.85
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.53,
+   "latency_p95": 4.53,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      806.21,
+      1395.36,
+      937.54,
+      1529.42
+     ],
+     [
+      809.86,
+      1521.22,
+      933.89,
+      1575.94
+     ],
+     [
+      977.66,
+      1384.42,
+      999.55,
+      1433.66
+     ],
+     [
+      1240.32,
+      1649.81,
+      1265.86,
+      1704.53
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1277.71
+     ],
+     [
+      3228.48,
+      1283.18,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3326.98,
+      1534.9
+     ],
+     [
+      3228.48,
+      1540.37,
+      3334.27,
+      1652.54
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.303,
+   "latency_p95": 0.303,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.305,
+   "latency_p95": 0.305,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.315,
+   "latency_p95": 0.315,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.302,
+   "latency_p95": 0.302,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.283,
+   "latency_p95": 0.283,
+   "first_request_for_input": [
+    true
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.305,
+   "latency_p95": 0.305,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.329,
+   "latency_p95": 0.329,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.209,
+   "latency_p95": 0.209,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.209,
+   "latency_p95": 0.209,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.209,
+   "latency_p95": 0.209,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.21,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "latency_p95": 0.212,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.21,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "latency_p95": 0.211,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.442,
+   "latency_p95": 0.442,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.447,
+   "latency_p95": 0.447,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.447,
+   "latency_p95": 0.447,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.442,
+   "latency_p95": 0.442,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.423,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate: left lane: left turn only right lane: straight or right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate: left lane: left turn only right lane: straight or right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.564,
+   "latency_p95": 0.564,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "visible directional arrows: lane 1 (left lane): arrow pointing forward (straight ahead). lane 2 (right lane): arrow pointing forward (straight ahead)."
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "visible directional arrows: lane 1 (left lane): arrow pointing forward (straight ahead). lane 2 (right lane): arrow pointing forward (straight ahead).",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.354,
+   "latency_p95": 0.354,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "visible directional arrows on the road indicate: left lane: left turn right lane: right turn"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "visible directional arrows on the road indicate: left lane: left turn right lane: right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.405,
+   "latency_p95": 0.405,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: left lane: left turn only right lane: right turn only"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: left lane: left turn only right lane: right turn only",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.116,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.115,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.115,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.115,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.115,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "no"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "no",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.116,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.115,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "no"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "no",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.116,
+   "latency_p95": 0.116,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "no"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "no",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.589,
+   "latency_p95": 2.589,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.59,
+   "latency_p95": 2.59,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.59,
+   "latency_p95": 2.59,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.588,
+   "latency_p95": 2.588,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 5.111,
+   "latency_p95": 5.111,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    16
+   ],
+   "count_min": 16,
+   "count_max": 16,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1204.63,
+      643.0,
+      1537.38,
+      877.97
+     ],
+     [
+      1141.45,
+      600.79,
+      1371.01,
+      803.4
+     ],
+     [
+      1078.27,
+      686.62,
+      1099.33,
+      733.05
+     ],
+     [
+      1078.27,
+      690.84,
+      1111.97,
+      738.68
+     ],
+     [
+      1080.38,
+      688.02,
+      1154.09,
+      745.71
+     ],
+     [
+      922.43,
+      678.17,
+      951.91,
+      703.5
+     ],
+     [
+      1025.62,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      972.97,
+      685.21,
+      991.93,
+      696.47
+     ],
+     [
+      987.71,
+      683.8,
+      998.24,
+      692.24
+     ],
+     [
+      998.24,
+      680.99,
+      1008.77,
+      690.84
+     ],
+     [
+      1006.67,
+      679.58,
+      1015.09,
+      688.02
+     ],
+     [
+      1031.94,
+      679.58,
+      1042.47,
+      688.02
+     ],
+     [
+      1042.47,
+      679.58,
+      1050.89,
+      686.62
+     ],
+     [
+      1053.0,
+      678.17,
+      1061.42,
+      685.21
+     ],
+     [
+      1061.42,
+      678.17,
+      1067.74,
+      683.8
+     ],
+     [
+      1065.64,
+      676.77,
+      1071.95,
+      680.99
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.846,
+   "latency_p95": 2.846,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1200.42,
+      641.59,
+      1537.38,
+      879.38
+     ],
+     [
+      1139.35,
+      600.79,
+      1373.11,
+      804.8
+     ],
+     [
+      1078.27,
+      688.02,
+      1097.23,
+      734.45
+     ],
+     [
+      1078.27,
+      686.62,
+      1118.29,
+      735.86
+     ],
+     [
+      1080.38,
+      688.02,
+      1151.98,
+      747.12
+     ],
+     [
+      1019.3,
+      683.8,
+      1042.47,
+      702.09
+     ],
+     [
+      970.87,
+      685.21,
+      994.03,
+      697.87
+     ],
+     [
+      924.53,
+      682.39,
+      949.81,
+      704.91
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 3.102,
+   "latency_p95": 3.102,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    9
+   ],
+   "count_min": 9,
+   "count_max": 9,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1204.63,
+      640.19,
+      1539.49,
+      879.38
+     ],
+     [
+      1137.24,
+      602.2,
+      1377.32,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1097.23,
+      731.64
+     ],
+     [
+      1080.38,
+      688.02,
+      1107.76,
+      735.86
+     ],
+     [
+      1082.48,
+      688.02,
+      1151.98,
+      747.12
+     ],
+     [
+      922.43,
+      680.99,
+      951.91,
+      704.91
+     ],
+     [
+      972.97,
+      682.39,
+      991.93,
+      696.47
+     ],
+     [
+      1006.67,
+      679.58,
+      1021.41,
+      692.24
+     ],
+     [
+      1027.73,
+      682.39,
+      1044.58,
+      699.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.891,
+   "latency_p95": 2.891,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      1200.42,
+      643.0,
+      1537.38,
+      875.15
+     ],
+     [
+      1141.45,
+      603.6,
+      1373.11,
+      803.4
+     ],
+     [
+      1080.38,
+      689.43,
+      1149.88,
+      745.71
+     ],
+     [
+      1063.53,
+      690.84,
+      1088.8,
+      733.05
+     ],
+     [
+      922.43,
+      679.58,
+      951.91,
+      703.5
+     ],
+     [
+      972.97,
+      685.21,
+      991.93,
+      696.47
+     ],
+     [
+      1021.41,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1034.05,
+      688.02,
+      1046.68,
+      699.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.544,
+   "latency_p95": 0.544,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.544,
+   "latency_p95": 0.544,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.543,
+   "latency_p95": 0.543,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.551,
+   "latency_p95": 0.551,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.548,
+   "latency_p95": 0.548,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      968.02
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.529,
+   "latency_p95": 0.529,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      867.67,
+      854.05,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.526,
+   "latency_p95": 0.526,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      867.67,
+      856.86,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.57,
+   "latency_p95": 0.57,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      869.78,
+      858.27,
+      1147.77,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.145,
+   "latency_p95": 0.145,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.167,
+   "latency_p95": 0.167,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.124,
+   "latency_p95": 0.124,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.123,
+   "latency_p95": 0.123,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not illuminated"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "not illuminated",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.145,
+   "latency_p95": 0.145,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible"
+   ],
+   "kinds": [
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 1,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 12.626,
+   "latency_p95": 12.626,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 12.627,
+   "latency_p95": 12.627,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 12.624,
+   "latency_p95": 12.624,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 12.624,
+   "latency_p95": 12.624,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.676,
+   "latency_p95": 0.676,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.294,
+   "latency_p95": 0.294,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.357,
+   "latency_p95": 0.357,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.209,
+   "latency_p95": 0.209,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.379,
+   "latency_p95": 0.379,
+   "first_request_for_input": [
+    true
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.399,
+   "latency_p95": 0.399,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.229,
+   "latency_p95": 0.229,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.103,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.12,
+   "latency_p95": 2.12,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.106,
+   "latency_p95": 2.106,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.112,
+   "latency_p95": 2.112,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.106,
+   "latency_p95": 2.106,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.147,
+   "latency_p95": 2.147,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1476.0,
+      2908.0,
+      3000.0
+     ],
+     [
+      608.0,
+      306.0,
+      752.0,
+      516.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      795.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 17.445,
+   "latency_p95": 17.445,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    30
+   ],
+   "count_min": 30,
+   "count_max": 30,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      2721.0,
+      104.0,
+      2997.0
+     ],
+     [
+      224.0,
+      2571.0,
+      340.0,
+      2955.0
+     ],
+     [
+      296.0,
+      2595.0,
+      444.0,
+      2979.0
+     ],
+     [
+      368.0,
+      2475.0,
+      508.0,
+      2868.0
+     ],
+     [
+      476.0,
+      2661.0,
+      704.0,
+      2997.0
+     ],
+     [
+      540.0,
+      2388.0,
+      636.0,
+      2628.0
+     ],
+     [
+      548.0,
+      2502.0,
+      660.0,
+      2754.0
+     ],
+     [
+      616.0,
+      2712.0,
+      816.0,
+      2997.0
+     ],
+     [
+      696.0,
+      2820.0,
+      904.0,
+      2997.0
+     ],
+     [
+      1020.0,
+      2745.0,
+      1164.0,
+      2997.0
+     ],
+     [
+      1216.0,
+      2727.0,
+      1348.0,
+      2997.0
+     ],
+     [
+      1312.0,
+      2619.0,
+      1452.0,
+      2988.0
+     ],
+     [
+      1540.0,
+      2574.0,
+      1664.0,
+      2970.0
+     ],
+     [
+      1660.0,
+      2412.0,
+      1764.0,
+      2772.0
+     ],
+     [
+      1788.0,
+      2268.0,
+      1904.0,
+      2535.0
+     ],
+     [
+      1932.0,
+      2661.0,
+      2036.0,
+      2997.0
+     ],
+     [
+      1936.0,
+      2754.0,
+      2096.0,
+      2997.0
+     ],
+     [
+      1944.0,
+      2373.0,
+      2036.0,
+      2661.0
+     ],
+     [
+      2104.0,
+      2418.0,
+      2200.0,
+      2826.0
+     ],
+     [
+      2164.0,
+      2625.0,
+      2336.0,
+      2997.0
+     ],
+     [
+      2232.0,
+      2199.0,
+      2316.0,
+      2445.0
+     ],
+     [
+      2356.0,
+      2463.0,
+      2460.0,
+      2853.0
+     ],
+     [
+      2428.0,
+      2841.0,
+      2556.0,
+      2997.0
+     ],
+     [
+      2496.0,
+      2583.0,
+      2620.0,
+      2871.0
+     ],
+     [
+      2624.0,
+      2403.0,
+      2748.0,
+      2658.0
+     ],
+     [
+      2700.0,
+      2571.0,
+      2804.0,
+      2814.0
+     ],
+     [
+      2788.0,
+      2553.0,
+      2904.0,
+      2877.0
+     ],
+     [
+      3148.0,
+      1794.0,
+      3216.0,
+      1941.0
+     ],
+     [
+      3200.0,
+      1746.0,
+      3292.0,
+      1923.0
+     ],
+     [
+      3212.0,
+      1836.0,
+      3300.0,
+      1968.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 8.972,
+   "latency_p95": 8.972,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    14
+   ],
+   "count_min": 14,
+   "count_max": 14,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.0,
+      1383.0,
+      2916.0,
+      2997.0
+     ],
+     [
+      612.0,
+      306.0,
+      756.0,
+      510.0
+     ],
+     [
+      1936.0,
+      687.0,
+      2244.0,
+      939.0
+     ],
+     [
+      3084.0,
+      1806.0,
+      3200.0,
+      1941.0
+     ],
+     [
+      3200.0,
+      1749.0,
+      3300.0,
+      1890.0
+     ],
+     [
+      3208.0,
+      1791.0,
+      3296.0,
+      1971.0
+     ],
+     [
+      3216.0,
+      1878.0,
+      3280.0,
+      1974.0
+     ],
+     [
+      3224.0,
+      1740.0,
+      3304.0,
+      1875.0
+     ],
+     [
+      3224.0,
+      1869.0,
+      3292.0,
+      1953.0
+     ],
+     [
+      3304.0,
+      1743.0,
+      3336.0,
+      1863.0
+     ],
+     [
+      3492.0,
+      1749.0,
+      3564.0,
+      1797.0
+     ],
+     [
+      3552.0,
+      1743.0,
+      3612.0,
+      1803.0
+     ],
+     [
+      3652.0,
+      1740.0,
+      3764.0,
+      1803.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 65.095,
+   "latency_p95": 65.095,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "truncated": 1
+   },
+   "counts": [
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      612.0,
+      303.0,
+      748.0,
+      513.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.281,
+   "latency_p95": 0.281,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.28,
+   "latency_p95": 0.28,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.28,
+   "latency_p95": 0.28,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.287,
+   "latency_p95": 0.287,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.669,
+   "latency_p95": 0.669,
+   "first_request_for_input": [
+    true
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.815,
+   "latency_p95": 0.815,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.815,
+   "latency_p95": 0.815,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.383,
+   "latency_p95": 0.383,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null
+   ],
+   "kinds": [
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 1,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.16,
+   "latency_p95": 0.16,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.16,
+   "latency_p95": 0.16,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.163,
+   "latency_p95": 0.163,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.166,
+   "latency_p95": 0.166,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.234,
+   "latency_p95": 0.234,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.185,
+   "latency_p95": 0.185,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.331,
+   "latency_p95": 0.331,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.16,
+   "latency_p95": 0.16,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.557,
+   "latency_p95": 1.557,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.573,
+   "latency_p95": 1.573,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.556,
+   "latency_p95": 1.556,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.558,
+   "latency_p95": 1.558,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.591,
+   "latency_p95": 1.591,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      616.8,
+      844.8,
+      686.4,
+      950.4
+     ],
+     [
+      1286.4,
+      128.0,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      697.6,
+      1641.6,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.331,
+   "latency_p95": 1.331,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      561.6,
+      644.8,
+      847.2,
+      760.0
+     ],
+     [
+      1286.4,
+      126.4,
+      1761.6,
+      699.2
+     ],
+     [
+      1449.6,
+      694.4,
+      1641.6,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.979,
+   "latency_p95": 1.979,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      561.6,
+      646.4,
+      842.4,
+      756.8
+     ],
+     [
+      616.8,
+      843.2,
+      688.8,
+      945.6
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      992.0
+     ],
+     [
+      1288.8,
+      129.6,
+      1764.0,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1641.6,
+      979.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.591,
+   "latency_p95": 1.591,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 1
+   },
+   "counts": [
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      561.6,
+      644.8,
+      842.4,
+      758.4
+     ],
+     [
+      614.4,
+      843.2,
+      684.0,
+      947.2
+     ],
+     [
+      1284.0,
+      126.4,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      697.6,
+      1634.4,
+      977.6
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.232,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.232,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.232,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.232,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.728,
+   "latency_p95": 0.728,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal subway sign: subway 7-eleven sign: large pizza now $5.55 drive-thru sign: drive thru neighborhood sign: ne klickitat"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit sign: 35 no parking sign green street sign: siskiyou next signal subway sign: subway 7-eleven sign: large pizza now $5.55 drive-thru sign: drive thru neighborhood sign: ne klickitat",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.47,
+   "latency_p95": 0.47,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit sign: 35 no parking sign street name sign: siskiyou unreadable street sign: \"the original\""
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit sign: 35 no parking sign street name sign: siskiyou unreadable street sign: \"the original\"",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.362,
+   "latency_p95": 0.362,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35, no parking, street sign siskiyou, next signal, unreadable blue sign, unreadable green sign"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "speed limit 35, no parking, street sign siskiyou, next signal, unreadable blue sign, unreadable green sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.405,
+   "latency_p95": 0.405,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "visible traffic signs: speed limit sign: 35 no parking sign street sign: siskiyou street sign: 1 1/2 block"
+   ],
+   "kinds": [
+    "free"
+   ],
+   "norm_mode": "visible traffic signs: speed limit sign: 35 no parking sign street sign: siskiyou street sign: 1 1/2 block",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.103,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.103,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.103,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.102,
+   "latency_p95": 0.102,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    true
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.103,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.423,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.423,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.424,
+   "latency_p95": 0.424,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.423,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.298,
+   "latency_p95": 0.298,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.255,
+   "latency_p95": 0.255,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "latency_p95": 0.212,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 1,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.104,
+   "first_request_for_input": [
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green"
+   ],
+   "kinds": [
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": null
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s1",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 1.696,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s1",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 0.16,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s2",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 1.695,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s2",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 0.16,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s3",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 1.695,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s3",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 0.163,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s4",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 1.697,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.0_s4",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 0.166,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s1",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.663,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s1",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.234,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.1429,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s2",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.331,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s2",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.211,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s3",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.979,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s3",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.0714,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s4",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 7,
+   "api_error": 0,
+   "truncated": 1,
+   "latency_median": 1.708,
+   "repeat_iou_vs_first_mean": null,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A3_seed",
+   "label": "default",
+   "condition": "t0.7_s4",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 14,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.16,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.1429,
+   "scored_groups": 0
+  }
+ ],
+ "sensitivity": []
+}

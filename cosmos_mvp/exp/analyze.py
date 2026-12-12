@@ -86,6 +86,14 @@ def _boxes(r: dict) -> list[list[float]]:
     return [b["bbox_orig"] for b in (r.get("grounding") or {}).get("boxes", []) if b.get("valid") and b.get("bbox_orig")]
 
 
+def _comparable(r: dict) -> bool:
+    """A grounding answer that can be compared: complete (not truncated at max_tokens, no API error)
+    and parsed as boxes or as an explicit empty list. Truncated answers keep their partial boxes for
+    inspection, but are never compared or scored (MVP2 rule)."""
+    return (r["status"] not in ("truncated", "api_error")
+            and (r.get("grounding") or {}).get("status") in ("detected", "none_detected"))
+
+
 def group_key(r: dict) -> tuple:
     return (r["experiment"], r["label"], r["image"], r["variant"], r["prompt"], r["condition"])
 
@@ -109,15 +117,16 @@ def summarize_group(rs: list[dict], gt: dict, gt_key: str | None) -> dict:
                    count_min=min(valid_counts) if valid_counts else None,
                    count_max=max(valid_counts) if valid_counts else None,
                    parse_error=sum(s in ("parse_error", "absent_answer", "unable") for s in st))
-        ref = _boxes(rs[0])
-        ious = [match_iou(ref, _boxes(r)) for r in rs[1:]]
+        comp = [r for r in rs if _comparable(r)]
+        out["comparable"] = [_comparable(r) for r in rs]
+        ious = [match_iou(_boxes(comp[0]), _boxes(r)) for r in comp[1:]] if comp else []
         ious = [v for v in ious if v is not None]
         out["repeat_iou_vs_first"] = round(statistics.mean(ious), 4) if ious else None
-        later = [_boxes(r) for r in rs[1:]]
+        later = [_boxes(r) for r in comp[1:]]
         pair = [match_iou(later[i], later[j]) for i in range(len(later)) for j in range(i + 1, len(later))]
         pair = [v for v in pair if v is not None]
         out["repeat_iou_among_later"] = round(statistics.mean(pair), 4) if pair else None
-        singles = [_boxes(r)[0] for r in rs if len(_boxes(r)) == 1]
+        singles = [_boxes(r)[0] for r in comp if len(_boxes(r)) == 1]
         if len(singles) >= 2:
             cx = [(b[0] + b[2]) / 2 for b in singles]
             cy = [(b[1] + b[3]) / 2 for b in singles]
@@ -228,8 +237,9 @@ def sensitivity(gsum: list[dict], groups: dict) -> list[dict]:
             if "accuracy_all" in g:
                 row["accuracy_all"], row["reference_accuracy_all"] = g["accuracy_all"], ref.get("accuracy_all")
         else:
-            ref_boxes = ref["boxes"][0] if ref["boxes"] else []
-            vals = [match_iou(ref_boxes, b) for b in g["boxes"]]
+            ref_ok = [b for b, ok in zip(ref["boxes"], ref.get("comparable", [True] * len(ref["boxes"]))) if ok]
+            mine = [b for b, ok in zip(g["boxes"], g.get("comparable", [True] * len(g["boxes"]))) if ok]
+            vals = [match_iou(ref_ok[0], b) for b in mine] if ref_ok else []
             vals = [v for v in vals if v is not None]
             row["iou_to_reference_median"] = round(statistics.median(vals), 4) if vals else None
             row["reference_repeat_iou"] = ref.get("repeat_iou_vs_first")

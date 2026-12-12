@@ -1,0 +1,71 @@
+# MVP2.1 recommended settings for using Cosmos 3 Nano Reasoner as an evaluator (PROVISIONAL).
+# Evidence: docs/mvp2.1/results.md and docs/mvp2.1/evidence/summary_*.json. Tuned on 5 images; the
+# ground-truth candidates are not confirmed by a person yet, so accuracy is NOT established — these
+# settings make the evaluator deterministic and parseable, and keep it to the targets where it held up.
+# Rationale and scope in docs/mvp2.1/recommendation.md. tests/test_exp.py checks this file
+# (params are valid InferenceParams, NIM keys are ones stack.sh nim-env accepts, templates exist).
+schema: recog-mock/mvp2.1-recommended/1
+status: provisional
+
+nim:
+  # Same image and profile as MVP2 / MVP2.1 (cosmos_mvp/ops/nim.conf). Outputs differ across server
+  # settings (A4: KV reuse, DFlash on/off), so record these with every evaluation and do not mix runs.
+  image: nvcr.io/nim/nvidia/cosmos3:2.2.0
+  image_digest: sha256:778f48a0f0e466f3d2f9b36a173645b84722e40a28deefc5ac150e1019561abb
+  profile: 9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c   # ModelOpt FP8 + DFlash
+  env:                      # apply with: cosmos_mvp/ops/ec2/stack.sh nim-env K=V ... && stack.sh up
+    NIM_ENABLE_KV_CACHE_REUSE: "false"   # A4: removes the first-request difference (grounding 7/7 identical vs 1/6); ~+30% grounding time
+  record: [image_digest, profile, env, app_git_commit]
+
+vqa:
+  params:                   # A3: temperature 0.0 is seed-independent (0/21 answers changed vs 12/21 at 0.7)
+    temperature: 0.0
+    top_p: 0.8
+    top_k: 20
+    seed: 0
+    presence_penalty: 0.0
+    repetition_penalty: 1.0   # A5: 1.05 / 1.1 changed no VQA answer, but is not needed for VQA
+    max_tokens: 512           # answers are short; a free-text loop (A1, Seattle road text) stops early
+    enable_thinking: false    # D: the native flag had no effect; D2: prompt thinking changed 5/14 answers both ways, 7-20x slower
+  format: b3s                 # JSON with schema (or b2 choice). B: unable 0-2.9%, parse errors 0 (free text: 17.6% / 8.8%)
+  alternatives: [b3, b2]
+  avoid: [b1]                 # free text: unable 17.6%, parse errors 8.8%
+
+grounding:
+  params:
+    temperature: 0.0
+    top_p: 0.8
+    top_k: 20
+    seed: 0
+    presence_penalty: 0.0
+    repetition_penalty: 1.0   # A5: 1.05 stops one loop (40 s -> 1.4 s) but cuts boxes (traffic signs 8 -> 2, cars 7 -> 5)
+    max_tokens: 1024          # a looping list fails fast instead of running 40-50 s to 4096 tokens
+    enable_thinking: false
+  truncated: unscorable       # never compare or score a truncated answer (count it and report it)
+  templates:                  # B_grounding / V_coco: no single template is right for every target
+    present_or_absent_objects: g2   # returns [] for absent / removed objects and painted symbols; misses regions, loops on crowds
+    regions: g1                     # crosswalk-like areas (g2 / g3 missed them); also boxes absent objects
+    avoid: [g3, g3s]                # COCO recall 0.07-0.39; returned [] for a clearly visible speed sign
+  not_for: [object_counting, crowds, detection_precision]   # V_coco: precision 0.12-0.31 (g1); use RT-DETRv2-L
+
+input:
+  resolution: original        # C: local downscaling flipped an arrow, lost "50", traffic-light IoU 0.56 -> 0.17
+  server_resize: none         # mm_processor_kwargs works on 2.2.0 but is undocumented; not needed below ~12.8 MP
+  roi:                        # C_roi: small / far targets; the same box in the real and the generated image
+    use_for: [small_signs, far_signs, traffic_light_color, road_surface_text, lane_marking_type]
+    map_boxes_back: true
+
+targets:                      # where Cosmos held up in MVP2.1 (exploratory; 5 tuning images + COCO 16)
+  use:
+    - {id: sign_text_large, method: vqa, note: "readable to blur sigma 16; occlusion answers follow the visible part (E1, E3)"}
+    - {id: object_presence, method: vqa, note: "COCO presence: person 47/48, traffic light 42/48"}
+    - {id: small_object_position_change, method: grounding_iou, note: "blur sigma 4: traffic-light IoU 0.77 (E1b); compare against the same-setting repeat"}
+  with_roi:
+    - {id: sign_text_small, note: "full image: '50' misread as '30' at sigma 2, lost at 4; ROI fixed far signs (C_roi)"}
+    - {id: traffic_light_color, note: "colour change detected; grayscale answered 'green' (E5) - check saturation separately"}
+  not_use:
+    - {id: lane_marking_fade_or_removal, note: "edge-line removal not detected (E2); centre-line inputs invalid, re-run pending"}
+    - {id: lane_marking_colour, note: "answers the green strip, not the line (E5)"}
+    - {id: object_detection_and_counting, note: "V_coco: boxes on all 13 image-target pairs without objects; RT-DETRv2-L P 0.61-0.87"}
+    - {id: distance, note: "no physical ground truth; numbers without basis (MVP2)"}
+  untested: [brake_lamp_state, turn_signal_state, bf16_precision]

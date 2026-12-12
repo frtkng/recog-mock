@@ -1,8 +1,36 @@
 # HANDOVER — recog-mock 引き継ぎ資料
 
-別の PC・AWS アカウント・Claude Code セッションで作業を再開するための資料です（最終更新: 2026-12-12）。
+別の PC・AWS アカウント・Claude Code セッションで作業を再開するための資料です（最終更新: 2026-12-12 夜）。
 開発ルールは [CLAUDE.md](CLAUDE.md)、利用方法は [README.md](README.md)、AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、
 検証結果の詳細は [docs/validation/index.html](docs/validation/index.html) にあります。
+
+## MVP2.1（評価器としての妥当性）の状況 — ブランチ `feature/mvp2.1-evaluator-validation`（2026-12-12）
+
+* **目的**: Cosmos 3 Nano Reasoner を NuRec の品質評価器として、どの条件で、どの評価対象に使えるかを実測で確かめる（仮説 H1〜H6）。
+  計画 [docs/mvp2.1/experiment_plan.md](docs/mvp2.1/experiment_plan.md)、結果 [results.md](docs/mvp2.1/results.md)、
+  推奨設定 [recommendation.md](docs/mvp2.1/recommendation.md)（機械可読: `cosmos_mvp/exp/configs/mvp2.1/recommended.yaml`）、
+  図表 [report/index.html](docs/mvp2.1/report/index.html)。起点はタグ `mvp2-verified`。
+* **実施**: 2026-12-12 20:45〜22:48 JST に MVP2 のインスタンスで 21 実験・3,378 リクエスト（API エラー 0、打ち切り 86）。RT-DETRv2-L は手元の CPU。
+  GPU 2 時間 3 分（約 $5.5、目標 2 時間を約 3 分超過）。利用者の指示で当日 22:00 の自動停止を取り消し、終了後に手動で停止した。
+* **主な所見**: temperature 0.0 + KV キャッシュ再利用 OFF で決定的（同じ設定の反復のばらつき 0）。MVP2 の 0.7 は seed を変えると 12/21 組で回答が変わる。
+  選択式・JSON で回答不能・解析エラーがほぼ 0。縮小は小さい対象を崩し、ROI は改善した例がある。Thinking は効果なし／不安定。
+  小さい物体の Grounding・小さい文字はぼかしに反応、白黒で信号を green と答える・左端線の消去に反応しない。
+  COCO 16 枚で Cosmos g1 の Precision 0.12〜0.31（RT-DETRv2-L 0.61〜0.87）、注釈 0 件の 13 組すべてで箱を返した。
+  → VQA（意味の質問）は ROI と組み合わせて使える見込み、物体の検出・個数は RT-DETRv2-L に任せる。
+* **集計中に直したこと**: 打ち切りの応答を IoU の比較から除外（`analyze._comparable`）。E2 の中央線の入力が不完全だったことを発見し、
+  結論から外して修正版の入力 `center2_*` を追加（未実行）。
+* **`main` へは未マージ**。
+
+### MVP2.1 の残課題（優先順）
+
+1. **人による正解の確認**: [docs/mvp2.1/gt_review.md](docs/mvp2.1/gt_review.md) の 42 項目を確認し、`gt.yaml` を `status: confirmed` にする。
+   その後 `python -m cosmos_mvp.exp analyze <結果> --out docs/mvp2.1/evidence/summary_<実験>.json` と `python -m cosmos_mvp.exp.report` で再集計（GPU 不要）。
+   生の結果は `docs/mvp2.1/evidence/raw/*.results.jsonl.gz`（展開して `<実験>/<ラベル>/results.jsonl` に置けば analyze に渡せる）。
+2. **E2 中央線の再実験**（48 リクエスト、GPU 約 20 分・約 $1）: `start` → `deploy` → 
+   `run -c 'cd ~/recog-mock && cosmos_mvp/ops/ec2/stack.sh run python -m cosmos_mvp.exp run E2_fade --label default'`
+   （ホストの `~/recog-mvp2/outputs/exp/E2_fade/default/` に 1 回目の結果が残っているので、未実行の `center2_*` だけが走る）→ 結果を取得 → `stop`。
+3. BF16 との比較（実施するかの判断が必要。モデルのダウンロード約 16 GB、RAM 24 GiB の下限）。
+4. ブレーキランプ・ウインカーの点灯が明確な公開画像、NuRec の実画像・生成画像のペアでの確認、推奨設定の別画像での確認。
 
 ## MVP2（Cosmos 3 Nano Reasoner）の状況 — ブランチ `feature/mvp2-cosmos3-nano`（2026-12-12）
 
@@ -20,7 +48,7 @@
 ### MVP2 の残課題（優先順）
 
 1. 実際の NuRec 再構成画像と実カメラ画像のペアでの評価（今回は公開写真と人工的な劣化のみ）。
-2. 評価器の妥当性: 人手の正解（少数でよい）・既知の劣化条件での反復評価と、RT-DETR（MVP1）との比較 → 採用判断（A / B / C、仕様 §16）。
+2. 評価器の妥当性 → **MVP2.1 で実施**（上記）。人手の正解の確認と採用判断（A / B / C、仕様 §16）が残る。
 3. BF16 プロファイルとの比較（`nim.conf` の `NIM_MODEL_PROFILE` を変える。RAM 不足なら g6e.2xlarge）。
 4. 未検証の機能: Grounding の `schema` / `schema_allow_empty` モード、thinking モード、1 回目とそれ以降で出力が変わる原因。
 5. MVP2 環境の `down`（削除）の実行確認（コードは実装済み。削除するかは利用者の判断）。
@@ -29,7 +57,7 @@
 
 * スタック `recog-mock-mvp2`（東京）: EC2 g6e.xlarge・EBS gp3 200 GB・SG（インバウンド 0）・IAM ロール / プロファイル（SSM + NGC パラメータ読み取り）、
   SSM パラメータ `/recog-mock-mvp2/ngc-api-key`（SecureString、利用者が登録）。ID はこの PC の `deploy/state/recog-mock-mvp2.env`（git 管理外）。
-* **停止状態で引き渡し**（2026-12-12 14:50 に停止）。費用: 稼働中 $2.699/時、停止中は EBS 約 $19.2/月。毎日 22:00 に自動停止。2026-12-12 の稼働は約 3.8 時間（約 $10）。デプロイ済みコミット `eefb3f3`（以降の変更は文書とレポート生成のみ）。再開は `connect`（利用者）または `start`。
+* **停止状態で引き渡し**（2026-12-12 22:48 に停止）。費用: 稼働中 $2.699/時、停止中は EBS 約 $19.2/月。毎日 22:00 に自動停止（起動・デプロイのたびに予約。21:30 以降なら 2 時間後）。2026-12-12 の稼働は MVP2 約 3.8 時間（約 $10）+ MVP2.1 約 2.1 時間（約 $5.5）。デプロイ済みコミット `af2c375`（MVP2.1 の実験コード。以降の変更は解析・レポート・文書と E2 の修正入力）。NIM の上書き設定（`nim-env`）は既定に戻してある。再開は `connect`（利用者）または `start`。
 * 設定ファイル: `deploy/aws-mvp2.env`（git 管理外。テンプレートは `cosmos_mvp/ops/aws-mvp2.env.example`）。操作は `RECOG_AWS_ENV=deploy/aws-mvp2.env scripts/aws/recog-aws.sh <command>`。
 
 ## MVP1 の開発状況（2026-12-03）

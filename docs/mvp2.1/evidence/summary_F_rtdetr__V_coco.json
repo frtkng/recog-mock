@@ -1,0 +1,7422 @@
+{
+ "groups": [
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      283.34,
+      291.71,
+      305.4,
+      307.27
+     ]
+    ],
+    [
+     [
+      283.34,
+      291.71,
+      305.4,
+      307.27
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4618,
+    0.4618
+   ],
+   "gt_count": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      117.34,
+      165.58,
+      131.14,
+      201.72
+     ],
+     [
+      486.81,
+      229.77,
+      495.61,
+      252.44
+     ],
+     [
+      193.99,
+      213.61,
+      204.51,
+      235.0
+     ],
+     [
+      627.56,
+      91.39,
+      639.7,
+      133.71
+     ],
+     [
+      64.25,
+      186.27,
+      75.88,
+      208.64
+     ],
+     [
+      89.83,
+      177.07,
+      100.63,
+      202.46
+     ],
+     [
+      531.27,
+      224.87,
+      545.95,
+      254.89
+     ]
+    ],
+    [
+     [
+      117.34,
+      165.58,
+      131.14,
+      201.72
+     ],
+     [
+      486.81,
+      229.77,
+      495.61,
+      252.44
+     ],
+     [
+      193.99,
+      213.61,
+      204.51,
+      235.0
+     ],
+     [
+      627.56,
+      91.39,
+      639.7,
+      133.71
+     ],
+     [
+      64.25,
+      186.27,
+      75.88,
+      208.64
+     ],
+     [
+      89.83,
+      177.07,
+      100.63,
+      202.46
+     ],
+     [
+      531.27,
+      224.87,
+      545.95,
+      254.89
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4408,
+    0.4408
+   ],
+   "gt_count": 9,
+   "tp": 10,
+   "fp": 4,
+   "fn": 8,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_170545",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.744,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      283.34,
+      291.71,
+      305.4,
+      307.27
+     ]
+    ],
+    [
+     [
+      283.34,
+      291.71,
+      305.4,
+      307.27
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4618,
+    0.4618
+   ],
+   "gt_count": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      557.34,
+      224.35,
+      629.13,
+      247.31
+     ],
+     [
+      39.29,
+      216.27,
+      53.58,
+      239.68
+     ]
+    ],
+    [
+     [
+      557.34,
+      224.35,
+      629.13,
+      247.31
+     ],
+     [
+      39.29,
+      216.27,
+      53.58,
+      239.68
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2911,
+    0.2911
+   ],
+   "gt_count": 5,
+   "tp": 4,
+   "fp": 0,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      62.27,
+      210.49,
+      82.49,
+      257.66
+     ],
+     [
+      214.98,
+      215.83,
+      226.81,
+      253.36
+     ],
+     [
+      396.75,
+      195.16,
+      425.63,
+      221.22
+     ],
+     [
+      448.24,
+      237.38,
+      474.75,
+      269.51
+     ],
+     [
+      470.68,
+      197.63,
+      494.42,
+      223.45
+     ],
+     [
+      471.04,
+      238.48,
+      494.34,
+      270.15
+     ],
+     [
+      201.99,
+      220.32,
+      217.48,
+      253.79
+     ]
+    ],
+    [
+     [
+      62.27,
+      210.49,
+      82.49,
+      257.66
+     ],
+     [
+      214.98,
+      215.83,
+      226.81,
+      253.36
+     ],
+     [
+      396.75,
+      195.16,
+      425.63,
+      221.22
+     ],
+     [
+      448.24,
+      237.38,
+      474.75,
+      269.51
+     ],
+     [
+      470.68,
+      197.63,
+      494.42,
+      223.45
+     ],
+     [
+      471.04,
+      238.48,
+      494.34,
+      270.15
+     ],
+     [
+      201.99,
+      220.32,
+      217.48,
+      253.79
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3387,
+    0.3387
+   ],
+   "gt_count": 5,
+   "tp": 6,
+   "fp": 8,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 2,
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_176037",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.612,
+   "latency_p95": 0.617,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      271.9,
+      127.36,
+      539.66,
+      322.0
+     ],
+     [
+      557.34,
+      224.35,
+      629.13,
+      247.31
+     ],
+     [
+      39.29,
+      216.27,
+      53.58,
+      239.68
+     ]
+    ],
+    [
+     [
+      271.9,
+      127.36,
+      539.66,
+      322.0
+     ],
+     [
+      557.34,
+      224.35,
+      629.13,
+      247.31
+     ],
+     [
+      39.29,
+      216.27,
+      53.58,
+      239.68
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4031,
+    0.4031
+   ],
+   "gt_count": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.36,
+      244.91,
+      239.78,
+      475.76
+     ],
+     [
+      553.1,
+      171.45,
+      639.64,
+      476.64
+     ]
+    ],
+    [
+     [
+      0.36,
+      244.91,
+      239.78,
+      475.76
+     ],
+     [
+      553.1,
+      171.45,
+      639.64,
+      476.64
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2845,
+    0.2845
+   ],
+   "gt_count": 3,
+   "tp": 2,
+   "fp": 2,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    6,
+    6
+   ],
+   "count_min": 6,
+   "count_max": 6,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      471.94,
+      196.1,
+      564.48,
+      357.29
+     ],
+     [
+      62.3,
+      231.92,
+      81.6,
+      248.22
+     ],
+     [
+      191.52,
+      200.32,
+      203.38,
+      214.49
+     ],
+     [
+      521.21,
+      203.36,
+      567.76,
+      289.86
+     ],
+     [
+      520.76,
+      203.05,
+      570.68,
+      356.33
+     ],
+     [
+      81.37,
+      228.53,
+      108.13,
+      253.98
+     ]
+    ],
+    [
+     [
+      471.94,
+      196.1,
+      564.48,
+      357.29
+     ],
+     [
+      62.3,
+      231.92,
+      81.6,
+      248.22
+     ],
+     [
+      191.52,
+      200.32,
+      203.38,
+      214.49
+     ],
+     [
+      521.21,
+      203.36,
+      567.76,
+      289.86
+     ],
+     [
+      520.76,
+      203.05,
+      570.68,
+      356.33
+     ],
+     [
+      81.37,
+      228.53,
+      108.13,
+      253.98
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2708,
+    0.2708
+   ],
+   "gt_count": 2,
+   "tp": 4,
+   "fp": 8,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_206487",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.596,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.36,
+      244.91,
+      239.78,
+      475.76
+     ],
+     [
+      0.83,
+      102.38,
+      450.67,
+      320.18
+     ],
+     [
+      552.71,
+      171.89,
+      640.01,
+      477.11
+     ],
+     [
+      553.1,
+      171.45,
+      639.64,
+      476.64
+     ]
+    ],
+    [
+     [
+      0.36,
+      244.91,
+      239.78,
+      475.76
+     ],
+     [
+      0.83,
+      102.38,
+      450.67,
+      320.18
+     ],
+     [
+      552.71,
+      171.89,
+      640.01,
+      477.11
+     ],
+     [
+      553.1,
+      171.45,
+      639.64,
+      476.64
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4402,
+    0.4402
+   ],
+   "gt_count": 6,
+   "tp": 6,
+   "fp": 2,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      432.28,
+      151.97,
+      525.72,
+      302.25
+     ],
+     [
+      75.42,
+      97.6,
+      147.62,
+      210.21
+     ],
+     [
+      219.16,
+      109.56,
+      276.85,
+      218.08
+     ],
+     [
+      360.28,
+      127.69,
+      433.66,
+      247.32
+     ],
+     [
+      149.85,
+      120.89,
+      220.02,
+      213.28
+     ]
+    ],
+    [
+     [
+      432.28,
+      151.97,
+      525.72,
+      302.25
+     ],
+     [
+      75.42,
+      97.6,
+      147.62,
+      210.21
+     ],
+     [
+      219.16,
+      109.56,
+      276.85,
+      218.08
+     ],
+     [
+      360.28,
+      127.69,
+      433.66,
+      247.32
+     ],
+     [
+      149.85,
+      120.89,
+      220.02,
+      213.28
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.7923,
+    0.7923
+   ],
+   "gt_count": 5,
+   "tp": 8,
+   "fp": 2,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      436.6,
+      82.57,
+      480.7,
+      127.69
+     ]
+    ],
+    [
+     [
+      436.6,
+      82.57,
+      480.7,
+      127.69
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.9006,
+    0.9006
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_246963",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.577,
+   "latency_p95": 0.612,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 5,
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      29.84,
+      387.97,
+      212.8,
+      479.02
+     ],
+     [
+      0.12,
+      391.79,
+      85.79,
+      478.98
+     ]
+    ],
+    [
+     [
+      29.84,
+      387.97,
+      212.8,
+      479.02
+     ],
+     [
+      0.12,
+      391.79,
+      85.79,
+      478.98
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.9168,
+    0.9168
+   ],
+   "gt_count": 2,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      256.74,
+      359.18,
+      329.81,
+      406.51
+     ],
+     [
+      149.98,
+      411.16,
+      176.01,
+      437.11
+     ],
+     [
+      83.0,
+      406.79,
+      115.01,
+      435.75
+     ],
+     [
+      379.7,
+      379.26,
+      403.67,
+      401.66
+     ]
+    ],
+    [
+     [
+      256.74,
+      359.18,
+      329.81,
+      406.51
+     ],
+     [
+      149.98,
+      411.16,
+      176.01,
+      437.11
+     ],
+     [
+      83.0,
+      406.79,
+      115.01,
+      435.75
+     ],
+     [
+      379.7,
+      379.26,
+      403.67,
+      401.66
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2983,
+    0.2983
+   ],
+   "gt_count": 4,
+   "tp": 4,
+   "fp": 4,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      564.27,
+      190.05,
+      606.51,
+      220.06
+     ],
+     [
+      211.36,
+      189.45,
+      252.95,
+      228.12
+     ],
+     [
+      390.28,
+      141.14,
+      432.69,
+      196.87
+     ],
+     [
+      265.18,
+      141.43,
+      307.81,
+      198.39
+     ]
+    ],
+    [
+     [
+      564.27,
+      190.05,
+      606.51,
+      220.06
+     ],
+     [
+      211.36,
+      189.45,
+      252.95,
+      228.12
+     ],
+     [
+      390.28,
+      141.14,
+      432.69,
+      196.87
+     ],
+     [
+      265.18,
+      141.43,
+      307.81,
+      198.39
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4075,
+    0.4075
+   ],
+   "gt_count": 2,
+   "tp": 4,
+   "fp": 4,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_274272",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.586,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      183.15,
+      193.03,
+      639.45,
+      476.5
+     ],
+     [
+      29.84,
+      387.97,
+      212.8,
+      479.02
+     ],
+     [
+      0.12,
+      391.79,
+      85.79,
+      478.98
+     ]
+    ],
+    [
+     [
+      183.15,
+      193.03,
+      639.45,
+      476.5
+     ],
+     [
+      29.84,
+      387.97,
+      212.8,
+      479.02
+     ],
+     [
+      0.12,
+      391.79,
+      85.79,
+      478.98
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.9319,
+    0.9319
+   ],
+   "gt_count": 3,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    11,
+    11
+   ],
+   "count_min": 11,
+   "count_max": 11,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      158.12,
+      276.04,
+      252.29,
+      478.7
+     ],
+     [
+      515.02,
+      272.8,
+      581.04,
+      442.96
+     ],
+     [
+      599.29,
+      290.46,
+      634.39,
+      368.44
+     ],
+     [
+      275.81,
+      293.93,
+      340.31,
+      478.93
+     ],
+     [
+      28.74,
+      273.8,
+      100.51,
+      478.39
+     ],
+     [
+      265.19,
+      289.6,
+      288.25,
+      353.49
+     ],
+     [
+      439.78,
+      288.02,
+      466.52,
+      366.22
+     ],
+     [
+      333.63,
+      284.93,
+      359.18,
+      359.35
+     ],
+     [
+      26.8,
+      288.89,
+      35.47,
+      311.32
+     ],
+     [
+      86.61,
+      287.89,
+      106.8,
+      350.31
+     ],
+     [
+      46.79,
+      282.26,
+      59.21,
+      319.37
+     ]
+    ],
+    [
+     [
+      158.12,
+      276.04,
+      252.29,
+      478.7
+     ],
+     [
+      515.02,
+      272.8,
+      581.04,
+      442.96
+     ],
+     [
+      599.29,
+      290.46,
+      634.39,
+      368.44
+     ],
+     [
+      275.81,
+      293.93,
+      340.31,
+      478.93
+     ],
+     [
+      28.74,
+      273.8,
+      100.51,
+      478.39
+     ],
+     [
+      265.19,
+      289.6,
+      288.25,
+      353.49
+     ],
+     [
+      439.78,
+      288.02,
+      466.52,
+      366.22
+     ],
+     [
+      333.63,
+      284.93,
+      359.18,
+      359.35
+     ],
+     [
+      26.8,
+      288.89,
+      35.47,
+      311.32
+     ],
+     [
+      86.61,
+      287.89,
+      106.8,
+      350.31
+     ],
+     [
+      46.79,
+      282.26,
+      59.21,
+      319.37
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.7141,
+    0.7141
+   ],
+   "gt_count": 11,
+   "tp": 18,
+   "fp": 4,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      44.39,
+      258.06,
+      49.84,
+      270.63
+     ]
+    ],
+    [
+     [
+      44.39,
+      258.06,
+      49.84,
+      270.63
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3391,
+    0.3391
+   ],
+   "gt_count": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_280710",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.651,
+   "latency_p95": 0.735,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      156.19,
+      209.07,
+      500.14,
+      353.55
+     ],
+     [
+      83.41,
+      241.87,
+      141.69,
+      320.18
+     ],
+     [
+      495.08,
+      260.57,
+      520.66,
+      312.73
+     ]
+    ],
+    [
+     [
+      156.19,
+      209.07,
+      500.14,
+      353.55
+     ],
+     [
+      83.41,
+      241.87,
+      141.69,
+      320.18
+     ],
+     [
+      495.08,
+      260.57,
+      520.66,
+      312.73
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.5178,
+    0.5178
+   ],
+   "gt_count": 4,
+   "tp": 4,
+   "fp": 2,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      31.58,
+      239.74,
+      43.31,
+      276.02
+     ],
+     [
+      63.99,
+      244.26,
+      74.04,
+      272.93
+     ],
+     [
+      147.28,
+      244.85,
+      155.8,
+      271.93
+     ],
+     [
+      136.0,
+      245.51,
+      145.38,
+      272.01
+     ],
+     [
+      88.48,
+      241.47,
+      99.95,
+      272.27
+     ],
+     [
+      157.08,
+      242.93,
+      166.17,
+      254.41
+     ],
+     [
+      98.57,
+      244.65,
+      107.91,
+      272.13
+     ]
+    ],
+    [
+     [
+      31.58,
+      239.74,
+      43.31,
+      276.02
+     ],
+     [
+      63.99,
+      244.26,
+      74.04,
+      272.93
+     ],
+     [
+      147.28,
+      244.85,
+      155.8,
+      271.93
+     ],
+     [
+      136.0,
+      245.51,
+      145.38,
+      272.01
+     ],
+     [
+      88.48,
+      241.47,
+      99.95,
+      272.27
+     ],
+     [
+      157.08,
+      242.93,
+      166.17,
+      254.41
+     ],
+     [
+      98.57,
+      244.65,
+      107.91,
+      272.13
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4937,
+    0.4937
+   ],
+   "gt_count": 9,
+   "tp": 10,
+   "fp": 4,
+   "fn": 8,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 3,
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_28993",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.607,
+   "latency_p95": 0.624,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    9,
+    9
+   ],
+   "count_min": 9,
+   "count_max": 9,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      291.87,
+      396.6,
+      344.8,
+      436.76
+     ],
+     [
+      377.53,
+      399.36,
+      402.3,
+      416.08
+     ],
+     [
+      340.6,
+      401.97,
+      363.09,
+      428.96
+     ],
+     [
+      498.41,
+      394.88,
+      508.8,
+      404.14
+     ],
+     [
+      352.45,
+      401.82,
+      369.85,
+      425.1
+     ],
+     [
+      395.82,
+      397.09,
+      408.83,
+      412.15
+     ],
+     [
+      412.39,
+      391.14,
+      431.76,
+      413.17
+     ],
+     [
+      397.2,
+      395.47,
+      411.94,
+      411.36
+     ],
+     [
+      480.88,
+      393.87,
+      490.37,
+      401.26
+     ]
+    ],
+    [
+     [
+      291.87,
+      396.6,
+      344.8,
+      436.76
+     ],
+     [
+      377.53,
+      399.36,
+      402.3,
+      416.08
+     ],
+     [
+      340.6,
+      401.97,
+      363.09,
+      428.96
+     ],
+     [
+      498.41,
+      394.88,
+      508.8,
+      404.14
+     ],
+     [
+      352.45,
+      401.82,
+      369.85,
+      425.1
+     ],
+     [
+      395.82,
+      397.09,
+      408.83,
+      412.15
+     ],
+     [
+      412.39,
+      391.14,
+      431.76,
+      413.17
+     ],
+     [
+      397.2,
+      395.47,
+      411.94,
+      411.36
+     ],
+     [
+      480.88,
+      393.87,
+      490.37,
+      401.26
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.6456,
+    0.6456
+   ],
+   "gt_count": 10,
+   "tp": 16,
+   "fp": 2,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      468.79,
+      378.5,
+      471.81,
+      382.47
+     ]
+    ],
+    [
+     [
+      468.79,
+      378.5,
+      471.81,
+      382.47
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2371,
+    0.2371
+   ],
+   "gt_count": 3,
+   "tp": 2,
+   "fp": 0,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_326627",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "latency_p95": 0.605,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    11,
+    11
+   ],
+   "count_min": 11,
+   "count_max": 11,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      291.87,
+      396.6,
+      344.8,
+      436.76
+     ],
+     [
+      377.53,
+      399.36,
+      402.3,
+      416.08
+     ],
+     [
+      340.6,
+      401.97,
+      363.09,
+      428.96
+     ],
+     [
+      498.41,
+      394.88,
+      508.8,
+      404.14
+     ],
+     [
+      352.45,
+      401.82,
+      369.85,
+      425.1
+     ],
+     [
+      412.37,
+      390.94,
+      431.85,
+      413.15
+     ],
+     [
+      480.46,
+      384.17,
+      491.46,
+      400.99
+     ],
+     [
+      395.82,
+      397.09,
+      408.83,
+      412.15
+     ],
+     [
+      412.39,
+      391.14,
+      431.76,
+      413.17
+     ],
+     [
+      397.2,
+      395.47,
+      411.94,
+      411.36
+     ],
+     [
+      480.88,
+      393.87,
+      490.37,
+      401.26
+     ]
+    ],
+    [
+     [
+      291.87,
+      396.6,
+      344.8,
+      436.76
+     ],
+     [
+      377.53,
+      399.36,
+      402.3,
+      416.08
+     ],
+     [
+      340.6,
+      401.97,
+      363.09,
+      428.96
+     ],
+     [
+      498.41,
+      394.88,
+      508.8,
+      404.14
+     ],
+     [
+      352.45,
+      401.82,
+      369.85,
+      425.1
+     ],
+     [
+      412.37,
+      390.94,
+      431.85,
+      413.15
+     ],
+     [
+      480.46,
+      384.17,
+      491.46,
+      400.99
+     ],
+     [
+      395.82,
+      397.09,
+      408.83,
+      412.15
+     ],
+     [
+      412.39,
+      391.14,
+      431.76,
+      413.17
+     ],
+     [
+      397.2,
+      395.47,
+      411.94,
+      411.36
+     ],
+     [
+      480.88,
+      393.87,
+      490.37,
+      401.26
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.5869,
+    0.5869
+   ],
+   "gt_count": 10,
+   "tp": 16,
+   "fp": 6,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    6,
+    6
+   ],
+   "count_min": 6,
+   "count_max": 6,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      37.86,
+      206.9,
+      105.67,
+      246.87
+     ],
+     [
+      0.02,
+      208.25,
+      39.64,
+      249.72
+     ],
+     [
+      450.58,
+      208.03,
+      504.27,
+      225.47
+     ],
+     [
+      405.58,
+      208.82,
+      430.06,
+      223.71
+     ],
+     [
+      428.01,
+      200.9,
+      480.22,
+      223.62
+     ],
+     [
+      488.42,
+      205.12,
+      526.03,
+      223.11
+     ]
+    ],
+    [
+     [
+      37.86,
+      206.9,
+      105.67,
+      246.87
+     ],
+     [
+      0.02,
+      208.25,
+      39.64,
+      249.72
+     ],
+     [
+      450.58,
+      208.03,
+      504.27,
+      225.47
+     ],
+     [
+      405.58,
+      208.82,
+      430.06,
+      223.71
+     ],
+     [
+      428.01,
+      200.9,
+      480.22,
+      223.62
+     ],
+     [
+      488.42,
+      205.12,
+      526.03,
+      223.11
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.845,
+    0.845
+   ],
+   "gt_count": 6,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      92.52,
+      193.71,
+      154.98,
+      337.65
+     ]
+    ],
+    [
+     [
+      92.52,
+      193.71,
+      154.98,
+      337.65
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.9541,
+    0.9541
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      587.61,
+      110.39,
+      596.59,
+      130.62
+     ],
+     [
+      485.9,
+      122.7,
+      494.44,
+      139.08
+     ],
+     [
+      507.02,
+      173.0,
+      512.85,
+      183.2
+     ],
+     [
+      440.49,
+      72.81,
+      455.91,
+      88.0
+     ],
+     [
+      495.43,
+      173.48,
+      503.26,
+      183.15
+     ]
+    ],
+    [
+     [
+      587.61,
+      110.39,
+      596.59,
+      130.62
+     ],
+     [
+      485.9,
+      122.7,
+      494.44,
+      139.08
+     ],
+     [
+      507.02,
+      173.0,
+      512.85,
+      183.2
+     ],
+     [
+      440.49,
+      72.81,
+      455.91,
+      88.0
+     ],
+     [
+      495.43,
+      173.48,
+      503.26,
+      183.15
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.5282,
+    0.5282
+   ],
+   "gt_count": 6,
+   "tp": 8,
+   "fp": 2,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_393226",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.619,
+   "latency_p95": 0.625,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    8,
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      128.21,
+      124.55,
+      417.0,
+      310.76
+     ],
+     [
+      37.86,
+      206.9,
+      105.67,
+      246.87
+     ],
+     [
+      0.02,
+      208.25,
+      39.64,
+      249.72
+     ],
+     [
+      506.26,
+      195.17,
+      635.16,
+      280.52
+     ],
+     [
+      450.58,
+      208.03,
+      504.27,
+      225.47
+     ],
+     [
+      405.58,
+      208.82,
+      430.06,
+      223.71
+     ],
+     [
+      428.01,
+      200.9,
+      480.22,
+      223.62
+     ],
+     [
+      488.42,
+      205.12,
+      526.03,
+      223.11
+     ]
+    ],
+    [
+     [
+      128.21,
+      124.55,
+      417.0,
+      310.76
+     ],
+     [
+      37.86,
+      206.9,
+      105.67,
+      246.87
+     ],
+     [
+      0.02,
+      208.25,
+      39.64,
+      249.72
+     ],
+     [
+      506.26,
+      195.17,
+      635.16,
+      280.52
+     ],
+     [
+      450.58,
+      208.03,
+      504.27,
+      225.47
+     ],
+     [
+      405.58,
+      208.82,
+      430.06,
+      223.71
+     ],
+     [
+      428.01,
+      200.9,
+      480.22,
+      223.62
+     ],
+     [
+      488.42,
+      205.12,
+      526.03,
+      223.11
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.8666,
+    0.8666
+   ],
+   "gt_count": 8,
+   "tp": 16,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      407.02,
+      340.7,
+      572.76,
+      468.11
+     ],
+     [
+      -0.11,
+      152.64,
+      56.99,
+      222.94
+     ],
+     [
+      126.03,
+      288.46,
+      266.08,
+      401.47
+     ],
+     [
+      557.75,
+      383.64,
+      639.95,
+      478.96
+     ],
+     [
+      335.78,
+      467.26,
+      455.76,
+      480.05
+     ]
+    ],
+    [
+     [
+      407.02,
+      340.7,
+      572.76,
+      468.11
+     ],
+     [
+      -0.11,
+      152.64,
+      56.99,
+      222.94
+     ],
+     [
+      126.03,
+      288.46,
+      266.08,
+      401.47
+     ],
+     [
+      557.75,
+      383.64,
+      639.95,
+      478.96
+     ],
+     [
+      335.78,
+      467.26,
+      455.76,
+      480.05
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.7641,
+    0.7641
+   ],
+   "gt_count": 4,
+   "tp": 8,
+   "fp": 2,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      13.57,
+      61.55,
+      33.63,
+      108.24
+     ],
+     [
+      119.61,
+      115.55,
+      141.12,
+      137.7
+     ],
+     [
+      571.77,
+      56.31,
+      582.41,
+      93.9
+     ],
+     [
+      159.38,
+      312.31,
+      180.81,
+      337.21
+     ],
+     [
+      321.6,
+      232.93,
+      341.52,
+      272.07
+     ]
+    ],
+    [
+     [
+      13.57,
+      61.55,
+      33.63,
+      108.24
+     ],
+     [
+      119.61,
+      115.55,
+      141.12,
+      137.7
+     ],
+     [
+      571.77,
+      56.31,
+      582.41,
+      93.9
+     ],
+     [
+      159.38,
+      312.31,
+      180.81,
+      337.21
+     ],
+     [
+      321.6,
+      232.93,
+      341.52,
+      272.07
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.524,
+    0.524
+   ],
+   "gt_count": 5,
+   "tp": 8,
+   "fp": 2,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    0.0,
+    0.0
+   ],
+   "gt_count": 1,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_423617",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.611,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      53.75,
+      50.42,
+      209.62,
+      194.39
+     ],
+     [
+      151.45,
+      112.59,
+      453.39,
+      341.31
+     ],
+     [
+      407.02,
+      340.7,
+      572.76,
+      468.11
+     ],
+     [
+      -0.11,
+      152.64,
+      56.99,
+      222.94
+     ],
+     [
+      126.03,
+      288.46,
+      266.08,
+      401.47
+     ],
+     [
+      557.75,
+      383.64,
+      639.95,
+      478.96
+     ],
+     [
+      335.78,
+      467.26,
+      455.76,
+      480.05
+     ]
+    ],
+    [
+     [
+      53.75,
+      50.42,
+      209.62,
+      194.39
+     ],
+     [
+      151.45,
+      112.59,
+      453.39,
+      341.31
+     ],
+     [
+      407.02,
+      340.7,
+      572.76,
+      468.11
+     ],
+     [
+      -0.11,
+      152.64,
+      56.99,
+      222.94
+     ],
+     [
+      126.03,
+      288.46,
+      266.08,
+      401.47
+     ],
+     [
+      557.75,
+      383.64,
+      639.95,
+      478.96
+     ],
+     [
+      335.78,
+      467.26,
+      455.76,
+      480.05
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.8014,
+    0.8014
+   ],
+   "gt_count": 7,
+   "tp": 12,
+   "fp": 2,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.13,
+      92.27,
+      129.33,
+      216.7
+     ]
+    ],
+    [
+     [
+      0.13,
+      92.27,
+      129.33,
+      216.7
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.1441,
+    0.1441
+   ],
+   "gt_count": 4,
+   "tp": 2,
+   "fp": 0,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      111.92,
+      36.43,
+      230.03,
+      281.22
+     ],
+     [
+      606.24,
+      19.86,
+      640.16,
+      128.38
+     ]
+    ],
+    [
+     [
+      111.92,
+      36.43,
+      230.03,
+      281.22
+     ],
+     [
+      606.24,
+      19.86,
+      640.16,
+      128.38
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.957,
+    0.957
+   ],
+   "gt_count": 2,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_442456",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.562,
+   "latency_p95": 0.63,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      0.13,
+      92.27,
+      129.33,
+      216.7
+     ],
+     [
+      0.16,
+      22.99,
+      450.42,
+      106.63
+     ],
+     [
+      204.65,
+      69.3,
+      621.99,
+      247.95
+     ],
+     [
+      1.71,
+      66.95,
+      620.77,
+      305.06
+     ]
+    ],
+    [
+     [
+      0.13,
+      92.27,
+      129.33,
+      216.7
+     ],
+     [
+      0.16,
+      22.99,
+      450.42,
+      106.63
+     ],
+     [
+      204.65,
+      69.3,
+      621.99,
+      247.95
+     ],
+     [
+      1.71,
+      66.95,
+      620.77,
+      305.06
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4695,
+    0.4695
+   ],
+   "gt_count": 5,
+   "tp": 4,
+   "fp": 4,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    6,
+    6
+   ],
+   "count_min": 6,
+   "count_max": 6,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      574.6,
+      265.82,
+      607.14,
+      290.83
+     ],
+     [
+      545.55,
+      256.96,
+      560.07,
+      268.65
+     ],
+     [
+      575.1,
+      258.22,
+      590.26,
+      266.38
+     ],
+     [
+      601.52,
+      255.63,
+      614.41,
+      266.83
+     ],
+     [
+      573.67,
+      262.09,
+      590.54,
+      275.31
+     ],
+     [
+      573.63,
+      260.1,
+      590.86,
+      274.01
+     ]
+    ],
+    [
+     [
+      574.6,
+      265.82,
+      607.14,
+      290.83
+     ],
+     [
+      545.55,
+      256.96,
+      560.07,
+      268.65
+     ],
+     [
+      575.1,
+      258.22,
+      590.26,
+      266.38
+     ],
+     [
+      601.52,
+      255.63,
+      614.41,
+      266.83
+     ],
+     [
+      573.67,
+      262.09,
+      590.54,
+      275.31
+     ],
+     [
+      573.63,
+      260.1,
+      590.86,
+      274.01
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3954,
+    0.3954
+   ],
+   "gt_count": 3,
+   "tp": 6,
+   "fp": 6,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      474.82,
+      150.47,
+      486.92,
+      176.29
+     ],
+     [
+      165.37,
+      228.67,
+      179.17,
+      240.88
+     ]
+    ],
+    [
+     [
+      474.82,
+      150.47,
+      486.92,
+      176.29
+     ],
+     [
+      165.37,
+      228.67,
+      179.17,
+      240.88
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3179,
+    0.3179
+   ],
+   "gt_count": 3,
+   "tp": 2,
+   "fp": 2,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_514376",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.578,
+   "latency_p95": 0.596,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      289.63,
+      181.65,
+      505.68,
+      342.86
+     ],
+     [
+      574.6,
+      265.82,
+      607.14,
+      290.83
+     ],
+     [
+      545.55,
+      256.96,
+      560.07,
+      268.65
+     ],
+     [
+      575.1,
+      258.22,
+      590.26,
+      266.38
+     ],
+     [
+      601.52,
+      255.63,
+      614.41,
+      266.83
+     ],
+     [
+      573.67,
+      262.09,
+      590.54,
+      275.31
+     ],
+     [
+      573.63,
+      260.1,
+      590.86,
+      274.01
+     ]
+    ],
+    [
+     [
+      289.63,
+      181.65,
+      505.68,
+      342.86
+     ],
+     [
+      574.6,
+      265.82,
+      607.14,
+      290.83
+     ],
+     [
+      545.55,
+      256.96,
+      560.07,
+      268.65
+     ],
+     [
+      575.1,
+      258.22,
+      590.26,
+      266.38
+     ],
+     [
+      601.52,
+      255.63,
+      614.41,
+      266.83
+     ],
+     [
+      573.67,
+      262.09,
+      590.54,
+      275.31
+     ],
+     [
+      573.63,
+      260.1,
+      590.86,
+      274.01
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.4751,
+    0.4751
+   ],
+   "gt_count": 4,
+   "tp": 8,
+   "fp": 6,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      109.14,
+      217.31,
+      130.25,
+      225.54
+     ],
+     [
+      16.41,
+      217.17,
+      36.9,
+      223.67
+     ],
+     [
+      54.76,
+      217.65,
+      75.27,
+      224.76
+     ]
+    ],
+    [
+     [
+      109.14,
+      217.31,
+      130.25,
+      225.54
+     ],
+     [
+      16.41,
+      217.17,
+      36.9,
+      223.67
+     ],
+     [
+      54.76,
+      217.65,
+      75.27,
+      224.76
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3605,
+    0.3605
+   ],
+   "gt_count": 7,
+   "tp": 6,
+   "fp": 0,
+   "fn": 8,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      349.67,
+      203.94,
+      427.86,
+      343.63
+     ]
+    ],
+    [
+     [
+      349.67,
+      203.94,
+      427.86,
+      343.63
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.1803,
+    0.1803
+   ],
+   "gt_count": 4,
+   "tp": 2,
+   "fp": 0,
+   "fn": 6,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542423",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.599,
+   "latency_p95": 0.615,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      109.14,
+      217.31,
+      130.25,
+      225.54
+     ],
+     [
+      16.41,
+      217.17,
+      36.9,
+      223.67
+     ],
+     [
+      54.76,
+      217.65,
+      75.27,
+      224.76
+     ]
+    ],
+    [
+     [
+      109.14,
+      217.31,
+      130.25,
+      225.54
+     ],
+     [
+      16.41,
+      217.17,
+      36.9,
+      223.67
+     ],
+     [
+      54.76,
+      217.65,
+      75.27,
+      224.76
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3605,
+    0.3605
+   ],
+   "gt_count": 7,
+   "tp": 6,
+   "fp": 0,
+   "fn": 8,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      288.22,
+      222.29,
+      639.71,
+      475.31
+     ],
+     [
+      520.1,
+      150.54,
+      639.94,
+      227.75
+     ],
+     [
+      374.38,
+      147.96,
+      490.88,
+      209.8
+     ],
+     [
+      624.52,
+      183.95,
+      640.18,
+      224.07
+     ],
+     [
+      82.02,
+      181.65,
+      135.15,
+      228.33
+     ]
+    ],
+    [
+     [
+      288.22,
+      222.29,
+      639.71,
+      475.31
+     ],
+     [
+      520.1,
+      150.54,
+      639.94,
+      227.75
+     ],
+     [
+      374.38,
+      147.96,
+      490.88,
+      209.8
+     ],
+     [
+      624.52,
+      183.95,
+      640.18,
+      224.07
+     ],
+     [
+      82.02,
+      181.65,
+      135.15,
+      228.33
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.7714,
+    0.7714
+   ],
+   "gt_count": 6,
+   "tp": 10,
+   "fp": 0,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      138.19,
+      59.35,
+      149.85,
+      88.69
+     ],
+     [
+      411.84,
+      1.53,
+      431.28,
+      15.32
+     ]
+    ],
+    [
+     [
+      138.19,
+      59.35,
+      149.85,
+      88.69
+     ],
+     [
+      411.84,
+      1.53,
+      431.28,
+      15.32
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.3646,
+    0.3646
+   ],
+   "gt_count": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_542625",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.566,
+   "latency_p95": 0.593,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      288.22,
+      222.29,
+      639.71,
+      475.31
+     ],
+     [
+      520.1,
+      150.54,
+      639.94,
+      227.75
+     ],
+     [
+      374.38,
+      147.96,
+      490.88,
+      209.8
+     ],
+     [
+      624.52,
+      183.95,
+      640.18,
+      224.07
+     ],
+     [
+      -0.23,
+      0.41,
+      149.8,
+      349.09
+     ],
+     [
+      82.02,
+      181.65,
+      135.15,
+      228.33
+     ],
+     [
+      0.26,
+      0.66,
+      87.15,
+      254.37
+     ]
+    ],
+    [
+     [
+      288.22,
+      222.29,
+      639.71,
+      475.31
+     ],
+     [
+      520.1,
+      150.54,
+      639.94,
+      227.75
+     ],
+     [
+      374.38,
+      147.96,
+      490.88,
+      209.8
+     ],
+     [
+      624.52,
+      183.95,
+      640.18,
+      224.07
+     ],
+     [
+      -0.23,
+      0.41,
+      149.8,
+      349.09
+     ],
+     [
+      82.02,
+      181.65,
+      135.15,
+      228.33
+     ],
+     [
+      0.26,
+      0.66,
+      87.15,
+      254.37
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.795,
+    0.795
+   ],
+   "gt_count": 7,
+   "tp": 12,
+   "fp": 2,
+   "fn": 2,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      538.79,
+      285.75,
+      629.78,
+      324.88
+     ]
+    ],
+    [
+     [
+      538.79,
+      285.75,
+      629.78,
+      324.88
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.6547,
+    0.6547
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      258.57,
+      182.01,
+      285.36,
+      214.78
+     ],
+     [
+      197.95,
+      181.35,
+      221.3,
+      211.75
+     ],
+     [
+      402.6,
+      209.53,
+      439.97,
+      254.02
+     ],
+     [
+      572.98,
+      103.77,
+      619.7,
+      161.14
+     ],
+     [
+      333.32,
+      188.89,
+      356.45,
+      220.52
+     ],
+     [
+      408.47,
+      249.37,
+      431.73,
+      281.55
+     ],
+     [
+      302.46,
+      214.97,
+      324.01,
+      243.53
+     ]
+    ],
+    [
+     [
+      258.57,
+      182.01,
+      285.36,
+      214.78
+     ],
+     [
+      197.95,
+      181.35,
+      221.3,
+      211.75
+     ],
+     [
+      402.6,
+      209.53,
+      439.97,
+      254.02
+     ],
+     [
+      572.98,
+      103.77,
+      619.7,
+      161.14
+     ],
+     [
+      333.32,
+      188.89,
+      356.45,
+      220.52
+     ],
+     [
+      408.47,
+      249.37,
+      431.73,
+      281.55
+     ],
+     [
+      302.46,
+      214.97,
+      324.01,
+      243.53
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2809,
+    0.2809
+   ],
+   "gt_count": 4,
+   "tp": 4,
+   "fp": 10,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_558558",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.591,
+   "latency_p95": 0.602,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      538.79,
+      285.75,
+      629.78,
+      324.88
+     ]
+    ],
+    [
+     [
+      538.79,
+      285.75,
+      629.78,
+      324.88
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.6547,
+    0.6547
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.car",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      182.97,
+      227.4,
+      267.71,
+      281.23
+     ],
+     [
+      500.27,
+      254.29,
+      640.02,
+      537.81
+     ],
+     [
+      42.27,
+      220.4,
+      102.82,
+      270.02
+     ],
+     [
+      0.26,
+      196.44,
+      12.67,
+      213.54
+     ]
+    ],
+    [
+     [
+      182.97,
+      227.4,
+      267.71,
+      281.23
+     ],
+     [
+      500.27,
+      254.29,
+      640.02,
+      537.81
+     ],
+     [
+      42.27,
+      220.4,
+      102.82,
+      270.02
+     ],
+     [
+      0.26,
+      196.44,
+      12.67,
+      213.54
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.8847,
+    0.8847
+   ],
+   "gt_count": 4,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.person",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    12,
+    12
+   ],
+   "count_min": 12,
+   "count_max": 12,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      434.76,
+      231.93,
+      460.82,
+      329.34
+     ],
+     [
+      289.6,
+      232.02,
+      375.49,
+      479.54
+     ],
+     [
+      386.12,
+      234.5,
+      412.97,
+      331.82
+     ],
+     [
+      240.95,
+      234.0,
+      311.5,
+      487.82
+     ],
+     [
+      152.18,
+      207.86,
+      170.24,
+      259.77
+     ],
+     [
+      129.05,
+      212.24,
+      145.51,
+      260.49
+     ],
+     [
+      327.78,
+      215.22,
+      349.92,
+      257.18
+     ],
+     [
+      298.01,
+      215.44,
+      319.45,
+      240.38
+     ],
+     [
+      346.34,
+      218.46,
+      367.41,
+      255.98
+     ],
+     [
+      216.83,
+      211.15,
+      235.69,
+      228.91
+     ],
+     [
+      120.05,
+      194.89,
+      134.46,
+      246.18
+     ],
+     [
+      40.43,
+      193.18,
+      56.56,
+      218.76
+     ]
+    ],
+    [
+     [
+      434.76,
+      231.93,
+      460.82,
+      329.34
+     ],
+     [
+      289.6,
+      232.02,
+      375.49,
+      479.54
+     ],
+     [
+      386.12,
+      234.5,
+      412.97,
+      331.82
+     ],
+     [
+      240.95,
+      234.0,
+      311.5,
+      487.82
+     ],
+     [
+      152.18,
+      207.86,
+      170.24,
+      259.77
+     ],
+     [
+      129.05,
+      212.24,
+      145.51,
+      260.49
+     ],
+     [
+      327.78,
+      215.22,
+      349.92,
+      257.18
+     ],
+     [
+      298.01,
+      215.44,
+      319.45,
+      240.38
+     ],
+     [
+      346.34,
+      218.46,
+      367.41,
+      255.98
+     ],
+     [
+      216.83,
+      211.15,
+      235.69,
+      228.91
+     ],
+     [
+      120.05,
+      194.89,
+      134.46,
+      246.18
+     ],
+     [
+      40.43,
+      193.18,
+      56.56,
+      218.76
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.6829,
+    0.6829
+   ],
+   "gt_count": 11,
+   "tp": 18,
+   "fp": 6,
+   "fn": 4,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.stop_sign",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "none_detected": 2
+   },
+   "counts": [
+    0,
+    0
+   ],
+   "count_min": 0,
+   "count_max": 0,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [],
+    []
+   ],
+   "gt_box_iou": [
+    null,
+    null
+   ],
+   "gt_count": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.traffic_light",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      84.44,
+      139.13,
+      100.26,
+      179.18
+     ],
+     [
+      10.01,
+      141.72,
+      20.71,
+      169.58
+     ]
+    ],
+    [
+     [
+      84.44,
+      139.13,
+      100.26,
+      179.18
+     ],
+     [
+      10.01,
+      141.72,
+      20.71,
+      169.58
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.2502,
+    0.2502
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 2,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.two_wheeler",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      303.05,
+      362.63,
+      340.55,
+      491.44
+     ]
+    ],
+    [
+     [
+      303.05,
+      362.63,
+      340.55,
+      491.44
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.9031,
+    0.9031
+   ],
+   "gt_count": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  },
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "image": "coco_577932",
+   "variant": "orig",
+   "prompt": "rtdetr.vehicle",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "prompt_format": "",
+   "n": 2,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.581,
+   "latency_p95": 0.595,
+   "first_request_for_input": [
+    null,
+    null
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 2
+   },
+   "counts": [
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      182.97,
+      227.4,
+      267.71,
+      281.23
+     ],
+     [
+      500.27,
+      254.29,
+      640.02,
+      537.81
+     ],
+     [
+      42.27,
+      220.4,
+      102.82,
+      270.02
+     ],
+     [
+      0.26,
+      196.44,
+      12.67,
+      213.54
+     ]
+    ],
+    [
+     [
+      182.97,
+      227.4,
+      267.71,
+      281.23
+     ],
+     [
+      500.27,
+      254.29,
+      640.02,
+      537.81
+     ],
+     [
+      42.27,
+      220.4,
+      102.82,
+      270.02
+     ],
+     [
+      0.26,
+      196.44,
+      12.67,
+      213.54
+     ]
+    ]
+   ],
+   "gt_box_iou": [
+    0.8847,
+    0.8847
+   ],
+   "gt_count": 4,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "scored_repeats": 2
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "F_rtdetr__V_coco",
+   "label": "default",
+   "condition": "conf0.5",
+   "kind": "grounding",
+   "groups": 96,
+   "images": 16,
+   "requests": 192,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.594,
+   "repeat_iou_vs_first_mean": 1.0,
+   "repeat_iou_among_later_mean": null,
+   "count_varies": 0,
+   "scored_groups": 96,
+   "tp": 316,
+   "fp": 98,
+   "fn": 170,
+   "precision": 0.7633,
+   "recall": 0.6502,
+   "parse_error_rate": 0.0
+  }
+ ],
+ "sensitivity": []
+}

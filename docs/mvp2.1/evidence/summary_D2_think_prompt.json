@@ -1,0 +1,557 @@
+{
+ "groups": [
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "speed_limit_value.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.514,
+   "latency_p95": 1.933,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    50,
+    50,
+    50
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 50,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "tl_color.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.561,
+   "latency_p95": 3.728,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "arrow_left_dir.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.122,
+   "latency_p95": 2.364,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "right",
+    "right",
+    "right"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "right",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "arrow_right_dir.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.309,
+   "latency_p95": 2.309,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "right",
+    "right",
+    "right"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "right",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "center_line_type.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.241,
+   "latency_p95": 2.293,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.6666666666666666,
+   "distinct_raw": 2,
+   "values": [
+    "solid",
+    "dashed",
+    "dashed"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "dashed",
+   "norm_mode_share": 0.6667,
+   "distinct_norm": 2,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": false
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "crosswalk_present.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.863,
+   "latency_p95": 2.643,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "edge_left_color.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.17,
+   "latency_p95": 3.451,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "stop_line_present.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.144,
+   "latency_p95": 2.16,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.6666666666666666,
+   "distinct_raw": 2,
+   "values": [
+    "no",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 0.6667,
+   "distinct_norm": 2,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": false
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "bicycle_symbol.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.182,
+   "latency_p95": 1.405,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "brake_state.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.927,
+   "latency_p95": 0.973,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.6666666666666666,
+   "distinct_raw": 2,
+   "values": [
+    "not illuminated",
+    "illuminated",
+    "illuminated"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "illuminated",
+   "norm_mode_share": 0.6667,
+   "distinct_norm": 2,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": false
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "stop_sign_present.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.936,
+   "latency_p95": 0.972,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "no",
+    "no",
+    "no"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "no",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "brake_state.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.833,
+   "latency_p95": 0.837,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not illuminated",
+    "not illuminated",
+    "not illuminated"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "not illuminated",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "speed_limit_value.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.983,
+   "latency_p95": 2.082,
+   "first_request_for_input": [
+    true,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "tl_color.b4t",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "b4t",
+   "n": 3,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.919,
+   "latency_p95": 1.095,
+   "first_request_for_input": [
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "D2_think_prompt",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 4,
+   "requests": 42,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.514,
+   "norm_mode_share_mean": 0.9286,
+   "exact_mode_share_mean": 0.9286,
+   "all_repeats_same_norm": 11,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.0,
+   "scored_groups": 0
+  }
+ ],
+ "sensitivity": []
+}

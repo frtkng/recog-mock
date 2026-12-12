@@ -12,6 +12,8 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
   * **MVP1（構築済み・`main`）**: RT-DETRv2-L による物体認識の一致性評価（Detection-level）。`app/`、`main.py`。
   * **MVP2（開発中・`feature/mvp2-cosmos3-nano`）**: NVIDIA Cosmos 3 Nano Reasoner（NIM）による環境理解の一致性評価
     （Semantic-level: 2D Grounding・VQA。静止画）。`cosmos_mvp/`、文書は `docs/mvp2/`。Cosmos の正式採用を意味しない。
+    * **MVP2.1（検証済み・`feature/mvp2.1-evaluator-validation`）**: Cosmos を NuRec の品質評価器として使える条件と対象の検証
+      （推論パラメータ・プロンプト・解像度・劣化感度・RT-DETR との比較）。実験フレームワークは `cosmos_mvp/exp/`、文書は `docs/mvp2.1/`。
   * **MVP3（将来・未着手）**: NVIDIA Alpamayo 2 Super による走行判断の一致性評価（Behavior-level）。
 * **方針**
   * PoC。不要な機能追加・過剰なインフラ（IaC など）は入れない。AWS は AWS CLI のスクリプトのみ（[scripts/aws/](scripts/aws/)）。
@@ -24,6 +26,7 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 * `main` は **MVP1 の動作確認済みベースライン**。タグ `mvp1-baseline` が AWS 検証済みの MVP1 を指す。
 * MVP2 の開発は `feature/mvp2-cosmos3-nano`（`main` から分岐）で行う。`main` への直接コミット、既存機能の削除、
   `main` へのマージはしない。MVP2 の統合方法は技術検証の結果（docs/mvp2/ の採用判断）を見て、承認後に決める。
+* MVP2.1 は `feature/mvp2.1-evaluator-validation`（タグ `mvp2-verified` から分岐）。MVP2 の結果（`docs/mvp2/`）は上書きしない。
 * MVP1 の作業は従来どおり `dev` → 承認後 `main`。
 
 ## 2. アーキテクチャ
@@ -65,6 +68,8 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 | `cosmos_mvp/` | MVP2: NIM クライアント・Grounding 解析・VQA プリセット（`presets/*.yaml`）・比較・保存・UI・CLI・Fake NIM・テスト |
 | `cosmos_mvp/ops/` | MVP2 の運用: NIM 固定値（`nim.conf`）・compose・アプリの Dockerfile・ホスト用スクリプト・`aws-mvp2.env.example` |
 | `docs/mvp2/` | MVP2 の設計・選定理由・AWS 手順・検証結果 |
+| `cosmos_mvp/exp/` | MVP2.1: 実験フレームワーク（YAML 設定 → 試行、再開可能な実行、画像加工、回答の正規化、集計、事例画像、HTML レポート、RT-DETR 比較）。設定は `configs/mvp2.1/` |
+| `docs/mvp2.1/` | MVP2.1 の計画・データ・結果・推奨設定・正解候補の確認表・レポート（`report/`）・証跡（`evidence/`: 集計・生の記録・事例画像） |
 
 ## 4. 評価指標（定義の正本は README §3）
 
@@ -87,6 +92,17 @@ AWS 手順は [docs/deploy_ec2.md](docs/deploy_ec2.md)、検証結果は [docs/v
 * 幾何比較は MVP1 と同じ規則（解像度が同じときだけ、1 対 1 のときだけ IoU、符号は生成 − 実）。VQA は自動採点しない。
 * NIM はタグ固定（`latest` 禁止、`cosmos_mvp/ops/nim.conf`）。NGC API キーは利用者が `recog-aws.sh ngc-key` で
   SSM Parameter Store に保存し、チャット・Git・ログ・コマンド引数に出さない。
+
+### 4.2 MVP2.1 の約束事
+
+* **正解を Cosmos に作らせない。Claude の目視による読み取りは `status: candidate` で、採点に使わない**（`spec.scorable_gt` は
+  `confirmed` / `public` だけを返す。テストで検査）。正答率・Precision・Recall と呼ぶのは人が確認した正解と公開アノテーション（COCO）に対する値だけ。
+* 出力が max_tokens で打ち切られた応答（`truncated`）は、部分的な箱を記録に残すが**比較にも採点にも使わない**（`analyze._comparable`）。
+* 数値は `docs/mvp2.1/evidence/summary_*.json`（`python -m cosmos_mvp.exp analyze`）から作る。レポートは `python -m cosmos_mvp.exp.report`、
+  事例画像は `python -m cosmos_mvp.exp.cases`（入力を再生成し、記録の SHA-256 と一致しなければ止まる）で生成し、手で書いた数値を図表に入れない。
+* 加工した入力（`transforms.py`）は、結論に使う前に原寸で目視して意図どおりか確認する（E2 の中央線で加工の不完全を見落とした）。
+* 実験の結果は NIM の設定（KV キャッシュ再利用など）で変わる。manifest の NIM 設定を確かめ、設定の違う実行の結果を混ぜない。
+* 同じ実験・同じラベルの `run` は未実行の試行だけを続ける（試行 ID は入力の中身を含まない）。加工を直すときは新しい variant 名にする。
 
 ## 5. 守るべき設計上の制約
 

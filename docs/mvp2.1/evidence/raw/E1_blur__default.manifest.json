@@ -1,0 +1,412 @@
+{
+ "schema": "recog-mock/mvp2.1-experiment/1",
+ "experiment": {
+  "id": "E1_blur",
+  "hypothesis": "H5",
+  "description": "Gaussian blur, sigma in pixels of the original image (Pillow GaussianBlur radius = standard deviation; MVP2 blur4 = sigma 4).",
+  "params": {
+   "max_tokens": 4096,
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "enable_thinking": false
+  },
+  "cases": [
+   {
+    "image": "niigata_road",
+    "prompts": [
+     "edge_left_color.b4",
+     "center_line_type.b4",
+     "crosswalk_present.b4",
+     "stop_line_present.b4",
+     "g.crosswalk.g3"
+    ]
+   },
+   {
+    "image": "speed35",
+    "prompts": [
+     "speed_limit_value.b4",
+     "g.speed_limit_sign.g3"
+    ]
+   },
+   {
+    "image": "intersection_night",
+    "prompts": [
+     "tl_color.b4",
+     "speed_limit_value.b4",
+     "g.traffic_light.g3"
+    ]
+   }
+  ],
+  "variants": {
+   "orig": [],
+   "blur1": [
+    {
+     "op": "blur",
+     "sigma": 1
+    }
+   ],
+   "blur2": [
+    {
+     "op": "blur",
+     "sigma": 2
+    }
+   ],
+   "blur4": [
+    {
+     "op": "blur",
+     "sigma": 4
+    }
+   ],
+   "blur6": [
+    {
+     "op": "blur",
+     "sigma": 6
+    }
+   ],
+   "blur8": [
+    {
+     "op": "blur",
+     "sigma": 8
+    }
+   ],
+   "blur10": [
+    {
+     "op": "blur",
+     "sigma": 10
+    }
+   ],
+   "blur16": [
+    {
+     "op": "blur",
+     "sigma": 16
+    }
+   ]
+  },
+  "conditions": {
+   "t0.0": {
+    "params": {
+     "temperature": 0.0
+    }
+   }
+  },
+  "repeats": 3,
+  "order": "blocked"
+ },
+ "prompts": {
+  "center_line_type.b4": {
+   "rendered": "Is the painted line between the two lanes, near the bottom of the image, solid or dashed? Choose exactly one of: solid, dashed, no line, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "solid",
+     "dashed",
+     "no line",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "lane.center.type",
+   "format": "b4",
+   "response_format": null
+  },
+  "crosswalk_present.b4": {
+   "rendered": "Is there a pedestrian crosswalk (zebra crossing) painted on the road? Choose exactly one of: yes, no, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "yes",
+     "no",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "crosswalk.present",
+   "format": "b4",
+   "response_format": null
+  },
+  "edge_left_color.b4": {
+   "rendered": "What color is the painted line at the left edge of the road? Choose exactly one of: white, yellow, green, other, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "white",
+     "yellow",
+     "green",
+     "other",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "lane.edge_left.color",
+   "format": "b4",
+   "response_format": null
+  },
+  "g.crosswalk.g3": {
+   "rendered": "Locate every individual crosswalk that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a crosswalk. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"crosswalk\"}. If there is no real crosswalk, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.crosswalk",
+   "format": "g3",
+   "response_format": null
+  },
+  "g.speed_limit_sign.g3": {
+   "rendered": "Locate every individual speed limit sign that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a speed limit sign. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"speed limit sign\"}. If there is no real speed limit sign, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.speed_limit_sign",
+   "format": "g3",
+   "response_format": null
+  },
+  "g.traffic_light.g3": {
+   "rendered": "Locate every individual traffic light that physically exists in the scene. Draw one tight box around each single object; never put several objects in one box. Do not include pictures, posters, advertisements, screens, or symbols painted on the road that only depict a traffic light. Return a json list of objects {\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"traffic light\"}. If there is no real traffic light, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.traffic_light",
+   "format": "g3",
+   "response_format": null
+  },
+  "speed_limit_value.b4": {
+   "rendered": "What speed limit number is shown on the speed limit sign? Answer with the number only. Answer \"none\" if there is no speed limit sign. Answer \"uncertain\" if the number cannot be read.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "number",
+    "choices": [
+     "none",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {
+     "no speed limit sign": "none"
+    }
+   },
+   "gt": "speed_limit.value",
+   "format": "b4",
+   "response_format": null
+  },
+  "stop_line_present.b4": {
+   "rendered": "Is there a stop line (a solid white line across the lane where vehicles stop) painted on the road? Choose exactly one of: yes, no, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "yes",
+     "no",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {}
+   },
+   "gt": "stop_line.present",
+   "format": "b4",
+   "response_format": null
+  },
+  "tl_color.b4": {
+   "rendered": "What color is the lit lamp of the most prominent traffic light? Choose exactly one of: red, yellow, green, no lamp lit, no traffic light, not visible, uncertain. Answer with that option only.\n\nUse only what is directly visible in this image. Do not infer anything from typical road layouts, traffic rules or what is usually there. If the thing asked about cannot be seen, answer \"not visible\". If it can be seen but you cannot read or judge it, answer \"uncertain\". If it is clearly absent from the scene, answer \"no\" (or \"none\").",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "red",
+     "yellow",
+     "green",
+     "no lamp lit",
+     "no traffic light",
+     "not visible",
+     "uncertain"
+    ],
+    "aliases": {
+     "amber": "yellow"
+    }
+   },
+   "gt": "traffic_light.color",
+   "format": "b4",
+   "response_format": null
+  }
+ },
+ "dataset": {
+  "niigata_road": {
+   "file": "niigata_road.jpg",
+   "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59",
+   "size": [
+    3648,
+    2736
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Niigata_Prefectural_Road_35.JPG",
+   "license": "CC BY-SA 3.0 (Altomarina)"
+  },
+  "speed35": {
+   "file": "speed35.jpg",
+   "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65",
+   "size": [
+    2400,
+    1600
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Speed_35_Sign_(31131310246).jpg",
+   "license": "CC BY-SA 2.0 (formulanone)"
+  },
+  "intersection_night": {
+   "file": "intersection_night.jpg",
+   "sha256": "1d7e1c040f9ac0edbedfb2dc7f56900b0218509204a72012f2bcbe535249c8d5",
+   "size": [
+    2160,
+    3840
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Intersection-at-night.jpg",
+   "license": "CC BY-SA 4.0",
+   "note": "pixels stored sideways with EXIF orientation 6; size is the displayed size"
+  }
+ },
+ "sessions": [
+  {
+   "started_at": "2026-12-12T12:11:23.676Z",
+   "label": "default",
+   "planned": 240,
+   "already_done": 0,
+   "nim_config": "default",
+   "metrics_before": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "3.595087e+06",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "3.52096e+06",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "3.595087e+06",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "481.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "24.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   },
+   "finished_at": "2026-12-12T12:13:53.689Z",
+   "sent": 240,
+   "api_errors": 0,
+   "wall_s": 150.0,
+   "metrics_after": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "5.568655e+06",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "5.32528e+06",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "5.568655e+06",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "721.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "24.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   }
+  }
+ ],
+ "app": {
+  "git_commit": "535a8577d429021f068ee32da3629d945a9ec894"
+ },
+ "fake": false,
+ "backend": {
+  "model": "nvidia/cosmos3-nano-reasoner",
+  "metadata": {
+   "assetInfo": [
+    ""
+   ],
+   "licenseInfo": {
+    "name": "LICENSE",
+    "path": "/opt/nim/LICENSE",
+    "sha": "f6fcee9533b6fbdb3032fa632342044628418d6c",
+    "size": 459,
+    "url": "",
+    "type": "file",
+    "content": "**GOVERNING DOWNLOAD TERMS:** Use of this container is governed by the [NVIDIA Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/), [Product-Specific Terms for NVIDIA AI Products](https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/), and [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)."
+   },
+   "modelInfo": [
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2",
+     "shortName": "cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2"
+    },
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:dflash-nano-bf16-v1-v2",
+     "shortName": "cosmos3:dflash-nano-bf16-v1-v2"
+    }
+   ],
+   "repository_override": "",
+   "version": "2.2.0",
+   "selectedModelProfileId": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "checkpoint": "default",
+   "model_type": "reasoner",
+   "inference_endpoint": "/v1/chat/completions"
+  },
+  "profile": {
+   "selected_profile_id": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "manifest_bytes": 9236600,
+   "manifest_sha256": "78e599e39603b3533c9a70786fdcb7b49e1bece28276cfec95e78468985e98be",
+   "release": "2.2.0",
+   "selected_profile_tags": {
+    "backend": "vllm",
+    "feat_dflash": "true",
+    "feat_lora": "false",
+    "llm_engine": "vllm",
+    "min_system_memory_gib": "17",
+    "min_vram_per_device_gb": "23.1",
+    "model_type": "reasoner",
+    "model_variant": "nano",
+    "n_gpus": "1",
+    "nim_dp": "1",
+    "nim_gp": "1",
+    "nim_tp": "1",
+    "nim_up": "1",
+    "precision": "fp8",
+    "tp": "1"
+   }
+  },
+  "version": {
+   "release": "2.2.0",
+   "api": "3.1.0"
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-1073-aws-x86_64-with-glibc2.36",
+  "nim_image": "nvcr.io/nim/nvidia/cosmos3:2.2.0",
+  "nim_image_digest": "sha256:778f48a0f0e466f3d2f9b36a173645b84722e40a28deefc5ac150e1019561abb",
+  "host_gpu": "NVIDIA L40S, 595.112.13, 46068 MiB"
+ }
+}

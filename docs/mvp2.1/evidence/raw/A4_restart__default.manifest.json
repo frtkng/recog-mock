@@ -1,0 +1,476 @@
+{
+ "schema": "recog-mock/mvp2.1-experiment/1",
+ "experiment": {
+  "id": "A4_restart",
+  "description": "Run right after a NIM restart, two interleaved passes: pass 1 is the first request for every input since the start, pass 2 the same requests again. Run once per NIM configuration (labels: default, kvoff = NIM_ENABLE_KV_CACHE_REUSE=false, specoff = NIM_SPECULATIVE_METHOD=none).",
+  "hypothesis": "H1, H4",
+  "params": {
+   "max_tokens": 4096,
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "enable_thinking": false
+  },
+  "cases": [
+   {
+    "image": "niigata_road",
+    "prompts": [
+     "mvp2.lane.colors",
+     "mvp2.lane.left_type",
+     "mvp2.rsm.arrow_meaning",
+     "mvp2.sign.stop",
+     "g.traffic_sign.g1",
+     "g.crosswalk.g1"
+    ]
+   },
+   {
+    "image": "seattle_street",
+    "prompts": [
+     "mvp2.veh.count",
+     "mvp2.rsm.text",
+     "mvp2.brk.on",
+     "g.car.g1",
+     "g.two_wheeler.g1"
+    ]
+   },
+   {
+    "image": "speed35",
+    "prompts": [
+     "mvp2.sign.speed_value",
+     "mvp2.sign.list",
+     "mvp2.tl.colors",
+     "g.traffic_sign.g1"
+    ]
+   },
+   {
+    "image": "shibuya_crossing",
+    "prompts": [
+     "mvp2.ped.count",
+     "mvp2.tl.colors",
+     "g.person.g1"
+    ]
+   },
+   {
+    "image": "intersection_night",
+    "prompts": [
+     "mvp2.tl.colors",
+     "mvp2.rsm.crosswalk",
+     "g.traffic_light.g1"
+    ]
+   }
+  ],
+  "conditions": {
+   "t0.0": {
+    "params": {
+     "temperature": 0.0
+    }
+   },
+   "t0.7": {
+    "params": {
+     "temperature": 0.7
+    }
+   }
+  },
+  "repeats": 2,
+  "order": "interleaved"
+ },
+ "prompts": {
+  "g.car.g1": {
+   "rendered": "Locate the accurate bounding box of every car in the image. Return a json. If there is no car in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.car",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.crosswalk.g1": {
+   "rendered": "Locate the accurate bounding box of every crosswalk in the image. Return a json. If there is no crosswalk in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.crosswalk",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.person.g1": {
+   "rendered": "Locate the accurate bounding box of every person in the image. Return a json. If there is no person in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.person",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.traffic_light.g1": {
+   "rendered": "Locate the accurate bounding box of every traffic light in the image. Return a json. If there is no traffic light in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.traffic_light",
+   "format": "g1",
+   "response_format": null
+  },
+  "g.traffic_sign.g1": {
+   "rendered": "Locate the accurate bounding box of every traffic sign in the image. Return a json. If there is no traffic sign in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": null,
+   "format": "g1",
+   "response_format": null
+  },
+  "g.two_wheeler.g1": {
+   "rendered": "Locate the accurate bounding box of every two-wheeler (bicycle or motorcycle) in the image. Return a json. If there is no two-wheeler (bicycle or motorcycle) in the image, return an empty json list [].",
+   "kind": "grounding",
+   "answer": {
+    "type": "free"
+   },
+   "gt": "boxes.two_wheeler",
+   "format": "g1",
+   "response_format": null
+  },
+  "mvp2.brk.on": {
+   "rendered": "Do the brake lights of the vehicle ahead appear to be illuminated in this image?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDescribe only the lamp state visible in this single image; actual braking cannot be confirmed from a still image. For each lamp use one of: illuminated, not illuminated, not visible, uncertain. \"not visible\" or \"uncertain\" must not be reported as \"not illuminated\".",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "not illuminated",
+     "illuminated",
+     "not visible",
+     "uncertain"
+    ],
+    "gt": "brake.nearest.state"
+   },
+   "gt": "brake.nearest.state",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.lane.colors": {
+   "rendered": "What colors are the left and right ego-lane boundaries?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDistances and positions are rough visual estimates, not measurements; say so and give a range when unsure.",
+   "kind": "vqa",
+   "answer": {
+    "type": "colour"
+   },
+   "gt": null,
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.lane.left_type": {
+   "rendered": "Is the left ego-lane boundary solid or dashed?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDistances and positions are rough visual estimates, not measurements; say so and give a range when unsure.",
+   "kind": "vqa",
+   "answer": {
+    "type": "choice",
+    "choices": [
+     "solid",
+     "dashed"
+    ],
+    "gt": "lane.center.type"
+   },
+   "gt": "lane.center.type",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.ped.count": {
+   "rendered": "How many pedestrians are visible?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.",
+   "kind": "vqa",
+   "answer": {
+    "type": "count"
+   },
+   "gt": null,
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.rsm.arrow_meaning": {
+   "rendered": "What do the visible directional arrows indicate?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDistances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "free"
+   },
+   "gt": null,
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.rsm.crosswalk": {
+   "rendered": "Is there a pedestrian crosswalk ahead?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDistances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "yes_no",
+    "gt": "crosswalk.present"
+   },
+   "gt": "crosswalk.present",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.rsm.text": {
+   "rendered": "Are there any numbers, letters, or symbols painted on the road surface?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nDistances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "yes_no",
+    "gt": "road_text.present"
+   },
+   "gt": "road_text.present",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.sign.list": {
+   "rendered": "What traffic signs are visible in this image?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nReport text and numbers only as far as they are legible; write \"unreadable\" otherwise. Distances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "free"
+   },
+   "gt": null,
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.sign.speed_value": {
+   "rendered": "What speed limit is indicated by the visible sign?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nReport text and numbers only as far as they are legible; write \"unreadable\" otherwise. Distances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "number",
+    "choices": [
+     "not visible",
+     "uncertain"
+    ],
+    "gt": "speed_limit.value"
+   },
+   "gt": "speed_limit.value",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.sign.stop": {
+   "rendered": "Is there a stop sign?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nReport text and numbers only as far as they are legible; write \"unreadable\" otherwise. Distances are rough visual estimates, not measurements.",
+   "kind": "vqa",
+   "answer": {
+    "type": "yes_no",
+    "gt": "stop_sign.present"
+   },
+   "gt": "stop_sign.present",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.tl.colors": {
+   "rendered": "What is the visible color of each traffic light?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.\nReport only colors that are visibly lit in this image; use \"not visible\" or \"uncertain\" when the lit color cannot be seen. Distances are rough visual estimates.",
+   "kind": "vqa",
+   "answer": {
+    "type": "colour",
+    "gt": "traffic_light.color"
+   },
+   "gt": "traffic_light.color",
+   "format": "mvp2",
+   "response_format": null
+  },
+  "mvp2.veh.count": {
+   "rendered": "How many vehicles are visible?\n\nAnswer only from what is directly visible in this single still image. If something is not visible or cannot be determined from this image, say so explicitly (for example \"not visible\" or \"cannot be determined\") instead of guessing. Clearly separate what you directly observe from what you infer.",
+   "kind": "vqa",
+   "answer": {
+    "type": "count"
+   },
+   "gt": null,
+   "format": "mvp2",
+   "response_format": null
+  }
+ },
+ "dataset": {
+  "niigata_road": {
+   "file": "niigata_road.jpg",
+   "sha256": "3949fd5c404e386bb744dd06f845a232aff262ad745eb1462ef1746479adfc59",
+   "size": [
+    3648,
+    2736
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Niigata_Prefectural_Road_35.JPG",
+   "license": "CC BY-SA 3.0 (Altomarina)"
+  },
+  "seattle_street": {
+   "file": "seattle_street.jpg",
+   "sha256": "7ddb6210c87c4937c262c50fad7e66d2ed021e1f945afea2a30d923621a8d290",
+   "size": [
+    2106,
+    1407
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:More_Door-Zone_Sharrows,_Seattle.jpg",
+   "license": "CC BY 2.0 (joshua_putnam)"
+  },
+  "speed35": {
+   "file": "speed35.jpg",
+   "sha256": "24a00cbf88e5e8865796f45d6af43904293362baec92ec6c9aedb4f2643b9a65",
+   "size": [
+    2400,
+    1600
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Speed_35_Sign_(31131310246).jpg",
+   "license": "CC BY-SA 2.0 (formulanone)"
+  },
+  "shibuya_crossing": {
+   "file": "shibuya_crossing.jpg",
+   "sha256": "486392cb70a6158f8f15c02d6caf72f777ee6cdc5a5f7890394c66ebf775f612",
+   "size": [
+    4000,
+    3000
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing,_Tokyo_(13001951595).jpg",
+   "license": "CC BY-SA 2.0 (William J Sisti)",
+   "note": "images of it are not published (billboard faces)"
+  },
+  "intersection_night": {
+   "file": "intersection_night.jpg",
+   "sha256": "1d7e1c040f9ac0edbedfb2dc7f56900b0218509204a72012f2bcbe535249c8d5",
+   "size": [
+    2160,
+    3840
+   ],
+   "split": "tuning",
+   "source": "https://commons.wikimedia.org/wiki/File:Intersection-at-night.jpg",
+   "license": "CC BY-SA 4.0",
+   "note": "pixels stored sideways with EXIF orientation 6; size is the displayed size"
+  }
+ },
+ "sessions": [
+  {
+   "started_at": "2026-12-12T11:53:39.802Z",
+   "label": "default",
+   "planned": 84,
+   "already_done": 0,
+   "nim_config": "default",
+   "metrics_before": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "7.0",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "7.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   },
+   "finished_at": "2026-12-12T11:56:41.026Z",
+   "sent": 84,
+   "api_errors": 0,
+   "wall_s": 181.2,
+   "metrics_after": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"capacity\"}": "0.0",
+    "vllm:num_requests_waiting_by_reason{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\",reason=\"deferred\"}": "0.0",
+    "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "599187.0",
+    "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446438e+09",
+    "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "559360.0",
+    "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.797076331644661e+09",
+    "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_queries_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446755e+09",
+    "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:external_prefix_cache_hits_created{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316446908e+09",
+    "vllm:prompt_tokens_total{engine=\"0\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "599187.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "81.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "4.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_total{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "0.0",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"stop\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448295e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"length\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448364e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"abort\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448646e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"error\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448781e+09",
+    "vllm:request_success_created{engine=\"0\",finished_reason=\"repetition\",model_name=\"nvidia/cosmos3-nano-reasoner\"}": "1.7970763316448858e+09"
+   }
+  }
+ ],
+ "app": {
+  "git_commit": "535a8577d429021f068ee32da3629d945a9ec894"
+ },
+ "fake": false,
+ "backend": {
+  "model": "nvidia/cosmos3-nano-reasoner",
+  "metadata": {
+   "assetInfo": [
+    ""
+   ],
+   "licenseInfo": {
+    "name": "LICENSE",
+    "path": "/opt/nim/LICENSE",
+    "sha": "f6fcee9533b6fbdb3032fa632342044628418d6c",
+    "size": 459,
+    "url": "",
+    "type": "file",
+    "content": "**GOVERNING DOWNLOAD TERMS:** Use of this container is governed by the [NVIDIA Software License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/), [Product-Specific Terms for NVIDIA AI Products](https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/), and [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)."
+   },
+   "modelInfo": [
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2",
+     "shortName": "cosmos3:reasoner-nano-modelopt-fp8-final_format_fix-v2"
+    },
+    {
+     "modelUrl": "ngc://nim/nvidia/cosmos3:dflash-nano-bf16-v1-v2",
+     "shortName": "cosmos3:dflash-nano-bf16-v1-v2"
+    }
+   ],
+   "repository_override": "",
+   "version": "2.2.0",
+   "selectedModelProfileId": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "checkpoint": "default",
+   "model_type": "reasoner",
+   "inference_endpoint": "/v1/chat/completions"
+  },
+  "profile": {
+   "selected_profile_id": "9d6923ee510b4a1728e98bfaef5a4a3c3a4d41ab64ac76873730593e3ee8b23c",
+   "manifest_bytes": 9236600,
+   "manifest_sha256": "78e599e39603b3533c9a70786fdcb7b49e1bece28276cfec95e78468985e98be",
+   "release": "2.2.0",
+   "selected_profile_tags": {
+    "backend": "vllm",
+    "feat_dflash": "true",
+    "feat_lora": "false",
+    "llm_engine": "vllm",
+    "min_system_memory_gib": "17",
+    "min_vram_per_device_gb": "23.1",
+    "model_type": "reasoner",
+    "model_variant": "nano",
+    "n_gpus": "1",
+    "nim_dp": "1",
+    "nim_gp": "1",
+    "nim_tp": "1",
+    "nim_up": "1",
+    "precision": "fp8",
+    "tp": "1"
+   }
+  },
+  "version": {
+   "release": "2.2.0",
+   "api": "3.1.0"
+  }
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-1073-aws-x86_64-with-glibc2.36",
+  "nim_image": "nvcr.io/nim/nvidia/cosmos3:2.2.0",
+  "nim_image_digest": "sha256:778f48a0f0e466f3d2f9b36a173645b84722e40a28deefc5ac150e1019561abb",
+  "host_gpu": "NVIDIA L40S, 595.112.13, 46068 MiB"
+ }
+}

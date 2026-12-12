@@ -76,3 +76,13 @@ scripts/aws/recog-aws.sh run -c 'cd ~/recog-mock && S=cosmos_mvp/ops/ec2/stack.s
 ```
 
 結果は `~/recog-mvp2/outputs/exp/<実験>/<ラベル>/`（`results.jsonl` は 1 リクエストごとに追記。停止しても残る）。
+
+## 6. 実施時の変更（2026-12-12）
+
+* **追加した実験**: A5_reppen（temperature 0.0 で見つかった列挙の繰り返しへの対策、96 件）、D2_think_prompt（ネイティブの Thinking 指定が
+  効かなかったため、プロンプトでの指示を確認、42 件）、E1b_blur_g1（E1 の Grounding を g3 から g1 に替えて再実施、72 件）。合計 3,378 件。
+* **Grounding のテンプレート**: E1 で g3 が元画像の速度標識・横断歩道に [] を返したため、E3・E6・C・D の Grounding を MVP2 の g1 に替えた。
+* **GPU 時間**: 22:00 の自動停止を利用者の指示で取り消し、2 時間 3 分（目標 2 時間を約 3 分超過）で全実験を終えて停止した。
+* **E2 の中央線の入力が不完全**だったことを集計後に発見した（[results.md](results.md) §6.2）。修正した入力 `center2_*` を `E2_fade.yaml` に追加した（未実行）。
+  同じラベルで `run` すると未実行の `center2_*` だけが走る（48 件）。
+* **解析の修正**: 打ち切りの応答を IoU の比較から除外した（results §8）。

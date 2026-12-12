@@ -1,0 +1,3743 @@
+{
+ "groups": [
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.695,
+   "latency_p95": 1.706,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1102.08,
+      503.28,
+      1159.68
+     ],
+     [
+      1194.48,
+      1213.44,
+      1248.48,
+      1309.44
+     ],
+     [
+      1339.2,
+      1198.08,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "g.traffic_light.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.125,
+   "latency_p95": 2.157,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ],
+    [
+     [
+      375.84,
+      1105.92,
+      453.6,
+      1152.0
+     ],
+     [
+      444.96,
+      1102.08,
+      486.0,
+      1148.16
+     ],
+     [
+      1192.32,
+      1217.28,
+      1250.64,
+      1313.28
+     ],
+     [
+      1334.88,
+      1194.24,
+      1391.04,
+      1294.08
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.141,
+   "latency_p95": 0.151,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.crosswalk",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 0.144,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.142,
+   "latency_p95": 1.152,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "intersection_night",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.143,
+   "latency_p95": 0.154,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.653,
+   "latency_p95": 0.661,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2424.1,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.crosswalk.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.634,
+   "latency_p95": 0.635,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ],
+    [
+     [
+      0.0,
+      2437.78,
+      3644.35,
+      2733.26
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 40.434,
+   "latency_p95": 41.325,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "truncated": 5
+   },
+   "counts": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "count_min": null,
+   "count_max": null,
+   "parse_error": 0,
+   "comparable": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "repeat_iou_vs_first": null,
+   "repeat_iou_among_later": null,
+   "boxes": [
+    [
+     [
+      798.91,
+      1414.51,
+      937.54,
+      1523.95
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ],
+    [
+     [
+      798.91,
+      1518.48,
+      933.89,
+      1573.2
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.601,
+   "latency_p95": 4.608,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "count_min": 8,
+   "count_max": 8,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ],
+    [
+     [
+      802.56,
+      1430.93,
+      937.54,
+      1523.95
+     ],
+     [
+      802.56,
+      1518.48,
+      933.89,
+      1570.46
+     ],
+     [
+      1233.02,
+      1652.54,
+      1262.21,
+      1701.79
+     ],
+     [
+      1353.41,
+      1332.43,
+      1499.33,
+      1444.61
+     ],
+     [
+      3228.48,
+      1168.27,
+      3323.33,
+      1280.45
+     ],
+     [
+      3228.48,
+      1280.45,
+      3323.33,
+      1348.85
+     ],
+     [
+      3228.48,
+      1422.72,
+      3330.62,
+      1537.63
+     ],
+     [
+      3232.13,
+      1540.37,
+      3337.92,
+      1649.81
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.312,
+   "latency_p95": 1.687,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.236,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "white",
+    "white",
+    "white",
+    "white",
+    "white"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "white",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.228,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.lane.left_type",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "latency_p95": 0.236,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "solid",
+    "solid",
+    "solid",
+    "solid",
+    "solid"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "solid",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.445,
+   "latency_p95": 0.451,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+    "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "the visible directional arrows indicate the following: - left lane: straight ahead - right lane: straight ahead and right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.arrow_meaning",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.399,
+   "latency_p95": 0.414,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+    "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "visible directional arrows on the road indicate the following: left lane: straight ahead right lane: right turn",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.115,
+   "latency_p95": 0.131,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "niigata_road",
+   "variant": "orig",
+   "prompt": "mvp2.sign.stop",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.116,
+   "latency_p95": 0.118,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.588,
+   "latency_p95": 2.6,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "count_min": 7,
+   "count_max": 7,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ],
+    [
+     [
+      1202.53,
+      641.59,
+      1539.49,
+      876.56
+     ],
+     [
+      1141.45,
+      600.79,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1080.38,
+      689.43,
+      1151.98,
+      745.71
+     ],
+     [
+      922.43,
+      680.99,
+      949.81,
+      703.5
+     ],
+     [
+      972.97,
+      683.8,
+      991.93,
+      696.47
+     ],
+     [
+      1025.62,
+      683.8,
+      1044.58,
+      700.69
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.car.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 4.468,
+   "latency_p95": 4.473,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    13,
+    13,
+    13,
+    13,
+    13
+   ],
+   "count_min": 13,
+   "count_max": 13,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ],
+    [
+     [
+      1204.63,
+      643.0,
+      1539.49,
+      880.78
+     ],
+     [
+      1143.56,
+      602.2,
+      1375.22,
+      801.99
+     ],
+     [
+      1078.27,
+      686.62,
+      1101.44,
+      733.05
+     ],
+     [
+      1078.27,
+      689.43,
+      1151.98,
+      747.12
+     ],
+     [
+      920.32,
+      683.8,
+      951.91,
+      703.5
+     ],
+     [
+      1027.73,
+      683.8,
+      1044.58,
+      700.69
+     ],
+     [
+      972.97,
+      685.21,
+      989.82,
+      696.47
+     ],
+     [
+      983.5,
+      682.39,
+      996.14,
+      695.06
+     ],
+     [
+      994.03,
+      682.39,
+      1004.56,
+      692.24
+     ],
+     [
+      1034.05,
+      685.21,
+      1044.58,
+      699.28
+     ],
+     [
+      1044.58,
+      685.21,
+      1055.11,
+      697.87
+     ],
+     [
+      1055.11,
+      685.21,
+      1065.64,
+      696.47
+     ],
+     [
+      1038.26,
+      683.8,
+      1048.79,
+      699.28
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.544,
+   "latency_p95": 0.567,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9869,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.28,
+   "boxes": [
+    [
+     [
+      869.78,
+      859.68,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ],
+    [
+     [
+      869.78,
+      861.08,
+      1145.66,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "g.two_wheeler.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.548,
+   "latency_p95": 0.551,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count_min": 1,
+   "count_max": 1,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "center_std_px": 0.0,
+   "boxes": [
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ],
+    [
+     [
+      867.67,
+      861.08,
+      1147.77,
+      966.61
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.145,
+   "latency_p95": 0.154,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible",
+    "not visible"
+   ],
+   "kinds": [
+    "unable",
+    "unable",
+    "unable",
+    "unable",
+    "unable"
+   ],
+   "norm_mode": "not visible",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 5,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.brk.on",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.124,
+   "latency_p95": 0.139,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated",
+    "not illuminated"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "not illuminated",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 12.626,
+   "latency_p95": 12.99,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "values": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "yes",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.rsm.text",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.252,
+   "latency_p95": 0.266,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kinds": [
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 5,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.144,
+   "latency_p95": 0.147,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 2,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "seattle_street",
+   "variant": "orig",
+   "prompt": "mvp2.veh.count",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.23,
+   "latency_p95": 0.23,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 3,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 2.107,
+   "latency_p95": 2.123,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "count_min": 3,
+   "count_max": 3,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1380.0,
+      3760.0,
+      2997.0
+     ],
+     [
+      608.0,
+      303.0,
+      752.0,
+      513.0
+     ],
+     [
+      3744.0,
+      594.0,
+      3904.0,
+      792.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "g.person.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.468,
+   "latency_p95": 1.477,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "count_min": 2,
+   "count_max": 2,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      0.0,
+      1362.0,
+      3596.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3596.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3596.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3596.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1362.0,
+      3596.0,
+      2997.0
+     ],
+     [
+      3748.0,
+      594.0,
+      3912.0,
+      798.0
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.297,
+   "latency_p95": 2.553,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "values": [
+    100,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kinds": [
+    "ok",
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 0.8,
+   "distinct_norm": 2,
+   "unable": 0,
+   "parse_error": 4,
+   "first_matches_mode_of_rest": false
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.ped.count",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.058,
+   "latency_p95": 1.087,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "kinds": [
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error",
+    "parse_error"
+   ],
+   "norm_mode": null,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 5,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.165,
+   "latency_p95": 0.175,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "shibuya_crossing",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.262,
+   "latency_p95": 0.263,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "red",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.555,
+   "latency_p95": 1.587,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "count_min": 4,
+   "count_max": 4,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 0.9858,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      566.4,
+      649.6,
+      842.4,
+      756.8
+     ],
+     [
+      619.2,
+      846.4,
+      686.4,
+      948.8
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      696.0
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ],
+    [
+     [
+      566.4,
+      648.0,
+      844.8,
+      756.8
+     ],
+     [
+      619.2,
+      844.8,
+      686.4,
+      947.2
+     ],
+     [
+      1288.8,
+      128.0,
+      1761.6,
+      694.4
+     ],
+     [
+      1447.2,
+      696.0,
+      1639.2,
+      980.8
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "g.traffic_sign.g1",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "prompt_format": "g1",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.957,
+   "latency_p95": 1.974,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "statuses": {
+    "detected": 5
+   },
+   "counts": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "count_min": 5,
+   "count_max": 5,
+   "parse_error": 0,
+   "comparable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "repeat_iou_vs_first": 1.0,
+   "repeat_iou_among_later": 1.0,
+   "boxes": [
+    [
+     [
+      561.6,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      614.4,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      995.2
+     ],
+     [
+      1291.2,
+      129.6,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      696.0,
+      1639.2,
+      982.4
+     ]
+    ],
+    [
+     [
+      561.6,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      614.4,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      995.2
+     ],
+     [
+      1291.2,
+      129.6,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      696.0,
+      1639.2,
+      982.4
+     ]
+    ],
+    [
+     [
+      561.6,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      614.4,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      995.2
+     ],
+     [
+      1291.2,
+      129.6,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      696.0,
+      1639.2,
+      982.4
+     ]
+    ],
+    [
+     [
+      561.6,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      614.4,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      995.2
+     ],
+     [
+      1291.2,
+      129.6,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      696.0,
+      1639.2,
+      982.4
+     ]
+    ],
+    [
+     [
+      561.6,
+      648.0,
+      844.8,
+      755.2
+     ],
+     [
+      614.4,
+      846.4,
+      686.4,
+      947.2
+     ],
+     [
+      840.0,
+      969.6,
+      933.6,
+      995.2
+     ],
+     [
+      1291.2,
+      129.6,
+      1759.2,
+      694.4
+     ],
+     [
+      1444.8,
+      696.0,
+      1639.2,
+      982.4
+     ]
+    ]
+   ]
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.232,
+   "latency_p95": 0.235,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign",
+    "speed limit 35 sign no parking sign siskiyou next signal sign"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit 35 sign no parking sign siskiyou next signal sign",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.list",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.276,
+   "latency_p95": 0.277,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+    "speed limit sign: 35 no parking sign green street sign: siskiyou next signal"
+   ],
+   "kinds": [
+    "free",
+    "free",
+    "free",
+    "free",
+    "free"
+   ],
+   "norm_mode": "speed limit sign: 35 no parking sign green street sign: siskiyou next signal",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.103,
+   "latency_p95": 0.382,
+   "first_request_for_input": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.sign.speed_value",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.104,
+   "latency_p95": 0.105,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    35,
+    35,
+    35,
+    35,
+    35
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": 35,
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.423,
+   "latency_p95": 0.424,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 0.8,
+   "distinct_raw": 2,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "image": "speed35",
+   "variant": "orig",
+   "prompt": "mvp2.tl.colors",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "prompt_format": "mvp2",
+   "n": 5,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.212,
+   "latency_p95": 0.212,
+   "first_request_for_input": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "exact_mode_share": 1.0,
+   "distinct_raw": 1,
+   "values": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "kinds": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "norm_mode": "green",
+   "norm_mode_share": 1.0,
+   "distinct_norm": 1,
+   "unable": 0,
+   "parse_error": 0,
+   "first_matches_mode_of_rest": true
+  }
+ ],
+ "by_condition": [
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 1.695,
+   "repeat_iou_vs_first_mean": 0.9954,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "condition": "t0.0",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 5,
+   "latency_median": 0.165,
+   "norm_mode_share_mean": 0.9857,
+   "exact_mode_share_mean": 0.9571,
+   "all_repeats_same_norm": 13,
+   "unable_rate": 0.0714,
+   "parse_error_rate": 0.0571,
+   "scored_groups": 0
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "condition": "t0.7",
+   "kind": "grounding",
+   "groups": 7,
+   "images": 5,
+   "requests": 35,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 1.957,
+   "repeat_iou_vs_first_mean": 1.0,
+   "repeat_iou_among_later_mean": 1.0,
+   "count_varies": 0,
+   "parse_error_rate": 0.0
+  },
+  {
+   "experiment": "A2_order",
+   "label": "default",
+   "condition": "t0.7",
+   "kind": "vqa",
+   "groups": 14,
+   "images": 5,
+   "requests": 70,
+   "api_error": 0,
+   "truncated": 0,
+   "latency_median": 0.21,
+   "norm_mode_share_mean": 1.0,
+   "exact_mode_share_mean": 1.0,
+   "all_repeats_same_norm": 14,
+   "unable_rate": 0.0,
+   "parse_error_rate": 0.1429,
+   "scored_groups": 0
+  }
+ ],
+ "sensitivity": []
+}
