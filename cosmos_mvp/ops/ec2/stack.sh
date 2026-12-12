@@ -9,6 +9,8 @@
 #   stack.sh status         containers, app / NIM health, GPU memory, scheduled auto-stop
 #   stack.sh logs [nim|app] [N]
 #   stack.sh nim-info       NIM provenance: /v1/metadata, /v1/manifest, /v1/models, /v1/version
+#   stack.sh run CMD...     run CMD in a throw-away app container on the stack network
+#                           (CLI, tests; the NIM is http://nim:8000 there)
 #
 # Runs ON the host as the app user (from any directory). The NGC API key is read from
 # SSM Parameter Store (instance role) for `up` only and handed to the NIM container
@@ -98,6 +100,11 @@ case "${1:-status}" in
     done
     echo "== image"; docker image inspect -f '{{index .RepoDigests 0}} {{.Created}}' "$NIM_IMAGE"
     ;;
+  run)
+    shift
+    app_built || { echo "error: app image recog-mvp2-app:$GIT_COMMIT not built" >&2; exit 1; }
+    dc run --rm -T --no-deps app "$@"
+    ;;
   *)
-    echo "usage: $0 up|wait|wait-nim [SEC]|down|status|logs [nim|app] [N]|nim-info" >&2; exit 2 ;;
+    echo "usage: $0 up|wait|wait-nim [SEC]|down|status|logs [nim|app] [N]|nim-info|run CMD..." >&2; exit 2 ;;
 esac

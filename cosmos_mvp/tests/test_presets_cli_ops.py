@@ -12,6 +12,9 @@ from cosmos_mvp.vqa import PresetError, load_presets
 
 ROOT = Path(__file__).resolve().parents[2]
 OPS = ROOT / "cosmos_mvp" / "ops"
+#: Inside the app image only cosmos_mvp/, app/metrics.py and constraints.txt exist.
+needs_checkout = pytest.mark.skipif(not (ROOT / "scripts" / "aws").is_dir(),
+                                    reason="repository files are not in the app image")
 
 
 # ------------------------------------------------------------------ presets
@@ -92,6 +95,7 @@ def test_compose_publishes_on_loopback_only_and_keeps_the_cache():
     assert re.search(r"^\s+- NGC_API_KEY$", compose, re.M)   # pass-through, no value in the file
 
 
+@needs_checkout
 def test_ngc_key_never_lands_on_disk_or_in_arguments():
     setup = (OPS / "ec2" / "setup.sh").read_text()
     stack = (OPS / "ec2" / "stack.sh").read_text()
@@ -105,6 +109,7 @@ def test_ngc_key_never_lands_on_disk_or_in_arguments():
     assert "SecureString" in body
 
 
+@needs_checkout
 def test_aws_script_keeps_mvp1_defaults_and_cleans_up_mvp2_resources():
     aws = (ROOT / "scripts" / "aws" / "recog-aws.sh").read_text()
     for line in (': "${HOST_SETUP_SCRIPT:=scripts/ec2/setup.sh}"', ': "${HOST_APP_SCRIPT:=scripts/ec2/app.sh}"',
@@ -116,6 +121,7 @@ def test_aws_script_keeps_mvp1_defaults_and_cleans_up_mvp2_resources():
     assert '"Action\\":\\"ssm:GetParameter\\"' in up and "parameter$NGC_KEY_PARAM" in up
 
 
+@needs_checkout
 def test_app_image_matches_mvp1_base_and_pins():
     docker = (OPS / "Dockerfile").read_text()
     mvp1 = (ROOT / "Dockerfile").read_text()
@@ -135,6 +141,24 @@ def test_app_image_matches_mvp1_base_and_pins():
             assert pins[re.sub(r"[-_.]+", "-", n).lower()] == v, line
 
 
+@needs_checkout
 def test_mvp1_image_does_not_include_mvp2():
     mvp1 = (ROOT / "Dockerfile").read_text()
     assert "cosmos_mvp" not in mvp1
+
+
+def test_degradations_keep_the_resolution(tmp_path):
+    from PIL import Image
+    from cosmos_mvp.samples import SAMPLES, degrade
+    from .conftest import make_image
+    src = make_image(tmp_path / "s.png", size=(320, 200))
+    for i, kw in enumerate(({"blur": 3}, {"contrast": 0.5}, {"saturation": 0},
+                            {"covers": [(100, 50, 160, 150)]}, {"covers": [(100, 50, 160, 150)], "partial": True})):
+        out = degrade(src, tmp_path / f"d{i}.png", **kw)
+        with Image.open(out) as im:
+            assert im.size == (320, 200)
+    with Image.open(tmp_path / "d3.png") as full, Image.open(tmp_path / "d4.png") as half:
+        assert full.getpixel((130, 140)) != (200, 50, 50)      # object gone
+        assert half.getpixel((130, 140)) == (200, 50, 50)      # lower half kept
+    assert len({s.key for s in SAMPLES}) == len(SAMPLES)
+    assert all(len(s.sha256) == 64 and s.license.startswith("CC") for s in SAMPLES)
