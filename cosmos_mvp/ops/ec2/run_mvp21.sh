@@ -10,7 +10,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
 S=cosmos_mvp/ops/ec2/stack.sh
-STEPS="${MVP21_STEPS:-a4default a123 a4kvoff a4specoff default bcd e v}"
+STEPS="${MVP21_STEPS:-a4default a123 bcd e a4kvoff a4specoff default v}"
 
 ts() { date -u +%FT%TZ; }
 run() { echo "== $(ts) run $*"; "$S" run python -m cosmos_mvp.exp run "$@"; echo "== $(ts) rc=$?"; }
