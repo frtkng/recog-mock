@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 #: MPO is a camera JPEG with extra frames (e.g. a preview); its first frame is a normal
 #: JPEG and the file is sent as image/jpeg.
@@ -23,8 +23,16 @@ class ImageError(ValueError):
     """The input is not a readable PNG / JPEG still image."""
 
 
+#: EXIF orientations that swap width and height (90 / 270 degree rotations).
+_SWAPPING_ORIENTATIONS = {5, 6, 7, 8}
+
+
 @dataclass(frozen=True)
 class ImageInput:
+    """An input image. ``width`` / ``height`` are the *displayed* size, i.e. after the EXIF
+    orientation: the NIM was observed to apply it (verification 2026-12-12, docs/mvp2/results.md),
+    so grounding coordinates refer to the displayed image. The bytes are sent unchanged."""
+
     name: str
     data: bytes
     mime: str
@@ -32,6 +40,7 @@ class ImageInput:
     width: int
     height: int
     sha256: str
+    exif_orientation: int = 1
 
     @property
     def size(self) -> tuple[int, int]:
@@ -42,8 +51,10 @@ class ImageInput:
 
     def describe(self) -> dict:
         """Identification for manifests (never the pixels)."""
+        stored = (self.height, self.width) if self.exif_orientation in _SWAPPING_ORIENTATIONS else (self.width, self.height)
         return {"name": self.name, "sha256": self.sha256, "format": self.format, "mime": self.mime,
-                "width": self.width, "height": self.height, "bytes": len(self.data)}
+                "width": self.width, "height": self.height, "bytes": len(self.data),
+                "exif_orientation": self.exif_orientation, "stored_width": stored[0], "stored_height": stored[1]}
 
 
 def load_image(path: str | Path | None = None, *, data: bytes | None = None, name: str | None = None) -> ImageInput:
@@ -61,12 +72,16 @@ def load_image(path: str | Path | None = None, *, data: bytes | None = None, nam
             im.verify()
         with Image.open(io.BytesIO(data)) as im:
             width, height = im.size
+            orientation = int(im.getexif().get(0x0112, 1) or 1)
     except Exception as exc:  # noqa: BLE001 - Pillow raises many types
         raise ImageError(f"not a readable image: {exc}") from exc
     if fmt not in ALLOWED_FORMATS:
         raise ImageError(f"unsupported format {fmt or 'unknown'}: only PNG and JPEG are accepted")
+    if orientation in _SWAPPING_ORIENTATIONS:
+        width, height = height, width
     return ImageInput(name=name or "image", data=data, mime=ALLOWED_FORMATS[fmt], format=fmt,
-                      width=width, height=height, sha256=hashlib.sha256(data).hexdigest())
+                      width=width, height=height, sha256=hashlib.sha256(data).hexdigest(),
+                      exif_orientation=orientation)
 
 
 def _font(size: int):
@@ -83,7 +98,7 @@ def draw_boxes(image: ImageInput, boxes: Iterable[tuple[Sequence[float], str, st
     be mistaken for a real-model result.
     """
     with Image.open(io.BytesIO(image.data)) as src:
-        im = src.convert("RGB")
+        im = ImageOps.exif_transpose(src).convert("RGB")   # displayed orientation, as the model saw it
     draw = ImageDraw.Draw(im)
     line = max(2, round(min(im.size) / 300))
     font = _font(max(12, round(min(im.size) / 40)))

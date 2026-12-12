@@ -173,3 +173,23 @@ def test_request_validation(settings):
         EvalRequest(["car"], [], repeat=0).validate()
     with pytest.raises(ValueError):
         EvalRequest(["car"], [], grounding_mode="x").validate()
+
+
+def test_exif_rotated_jpeg_uses_the_displayed_size_and_orientation():
+    """The NIM applies the EXIF orientation (observed on AWS): sizes and drawing follow it."""
+    from PIL import Image
+    from cosmos_mvp.images import draw_boxes
+    raw = Image.new("RGB", (400, 200), (0, 0, 0))
+    raw.paste((255, 0, 0), (0, 0, 40, 200))            # red strip on the stored image's left edge
+    exif = Image.Exif()
+    exif[0x0112] = 6                                   # rotate 90 deg clockwise for display
+    buf = io.BytesIO()
+    raw.save(buf, format="JPEG", exif=exif.tobytes(), quality=95)
+    img = load_image(data=buf.getvalue())
+    assert (img.width, img.height) == (200, 400) and img.exif_orientation == 6
+    d = img.describe()
+    assert (d["stored_width"], d["stored_height"]) == (400, 200)
+    with Image.open(io.BytesIO(draw_boxes(img, []))) as out:
+        assert out.size == (200, 400)
+        r, g, b = out.convert("RGB").getpixel((100, 10))
+        assert r > 200 and g < 60                      # the strip is now at the top

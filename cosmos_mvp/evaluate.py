@@ -32,6 +32,8 @@ ASSUMPTIONS = [
     "no request contains the other image or any earlier answer.",
     "Grounding boxes are returned normalized to 0..1000 (origin top-left) and converted to "
     "pixels of the original image; boxes outside 0..1000 are not converted.",
+    "Images are taken in their EXIF display orientation (the NIM was observed to apply it); box "
+    "coordinates and sizes refer to the displayed image. The bytes are sent unchanged.",
     "The model returns no confidence score; none is shown or invented.",
     "absent_answer / unable are keyword heuristics on answers without JSON.",
     "A real/generated pair is assumed to show the same scene, camera and moment (not verified). "
