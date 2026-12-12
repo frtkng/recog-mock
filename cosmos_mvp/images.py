@@ -11,7 +11,9 @@ from typing import Iterable, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
-ALLOWED_FORMATS = {"PNG": "image/png", "JPEG": "image/jpeg"}
+#: MPO is a camera JPEG with extra frames (e.g. a preview); its first frame is a normal
+#: JPEG and the file is sent as image/jpeg.
+ALLOWED_FORMATS = {"PNG": "image/png", "JPEG": "image/jpeg", "MPO": "image/jpeg"}
 
 #: Distinct, colour-blind-friendly box colours (Okabe-Ito), cycled per target.
 PALETTE = ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#FFFFFF"]

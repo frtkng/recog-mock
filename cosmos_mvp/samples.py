@@ -18,6 +18,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import sys
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -69,7 +71,42 @@ SAMPLES = [
            "sent as-is it tests orientation handling. 3840x2160"),
 ]
 
+#: The official NIM cookbook assets (cosmos-framework, OpenMDW-1.1; Git LFS media URLs),
+#: used with the official prompts to reproduce the documented examples.
+OFFICIAL = [
+    Sample("official_grounding_2d",
+           "https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/reasoner/assets/grounding_2d.png",
+           "https://media.githubusercontent.com/media/NVIDIA/cosmos-framework/main/.agents/skills/cookbooks/cosmos3/reasoner/assets/grounding_2d.png",
+           "1f0559d413fa29170e078a2f5061518fe526d4956a480dba6abe41f05f7bf29a",
+           "NVIDIA (cosmos-framework cookbook asset)", "OpenMDW-1.1",
+           "https://github.com/NVIDIA/cosmos-framework/blob/main/LICENSE",
+           "Forklift carrying a palletised load (case grounding_2d: 'the load as a whole'). 624x416"),
+    Sample("official_robot_153",
+           "https://github.com/NVIDIA/cosmos-framework/blob/main/.agents/skills/cookbooks/cosmos3/reasoner/assets/robot_153.jpg",
+           "https://media.githubusercontent.com/media/NVIDIA/cosmos-framework/main/.agents/skills/cookbooks/cosmos3/reasoner/assets/robot_153.jpg",
+           "886e6cfa8a0d6c4d96459cfe79b51c56aff4d63e1c523f8366f1771ea9c2788d",
+           "NVIDIA (cosmos-framework cookbook asset)", "OpenMDW-1.1",
+           "https://github.com/NVIDIA/cosmos-framework/blob/main/LICENSE",
+           "Robot hands over a table (case image_caption: 'Caption the image in detail.'). 1280x720"),
+]
+
 USER_AGENT = "recog-mock-samples/1.0"
+
+
+def _download(opener, url: str, tries: int = 4) -> bytes:
+    """Polite download: one file at a time, back off on HTTP 429 (Wikimedia rate limit)."""
+    for attempt in range(tries):
+        try:
+            with opener.open(url, timeout=120) as r:
+                data = r.read()
+            time.sleep(1.0)
+            return data
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == tries - 1:
+                raise
+            wait = int(exc.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
+            time.sleep(min(wait, 60))
+    raise RuntimeError("unreachable")
 
 
 def fetch(dest: Path) -> list[Path]:
@@ -77,22 +114,21 @@ def fetch(dest: Path) -> list[Path]:
     opener = urllib.request.build_opener()
     opener.addheaders = [("User-Agent", USER_AGENT)]
     paths = []
-    for s in SAMPLES:
+    for s in SAMPLES + OFFICIAL:
         suffix = Path(s.url).suffix.lower()
         path = dest / f"{s.key}{suffix}"
         if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == s.sha256:
             paths.append(path)
             continue
-        with opener.open(s.url, timeout=120) as r:
-            data = r.read()
+        data = _download(opener, s.url)
         digest = hashlib.sha256(data).hexdigest()
         if digest != s.sha256:
             raise SystemExit(f"{s.key}: SHA-256 {digest} != pinned {s.sha256}; not saved")
         path.write_bytes(data)
         paths.append(path)
-    lines = ["# MVP2 test images (Wikimedia Commons)", "",
+    lines = ["# MVP2 test images (Wikimedia Commons; official cookbook assets)", "",
              "Downloaded by `python -m cosmos_mvp.samples fetch`; SHA-256 verified; not modified.", ""]
-    for s in SAMPLES:
+    for s in SAMPLES + OFFICIAL:
         lines += [f"## {s.key}", f"* Source: {s.file_page}", f"* Credit: {s.credit}",
                   f"* License: {s.license} ({s.license_url})", f"* SHA-256: `{s.sha256}`", f"* {s.note}", ""]
     (dest / "ATTRIBUTION.md").write_text("\n".join(lines), encoding="utf-8")

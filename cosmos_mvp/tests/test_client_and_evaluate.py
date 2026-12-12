@@ -1,5 +1,6 @@
 """Client, evaluation and storage against the fake NIM (no GPU)."""
 
+import io
 import json
 import zipfile
 
@@ -59,6 +60,11 @@ def test_only_png_and_jpeg_are_accepted(tmp_path):
         load_image(data=image_bytes(fmt="GIF"))
     with pytest.raises(ImageError):
         load_image(data=b"not an image")
+    mpo = io.BytesIO()
+    from PIL import Image
+    Image.new("RGB", (32, 24)).save(mpo, format="MPO", save_all=True, append_images=[Image.new("RGB", (8, 6))])
+    img = load_image(data=mpo.getvalue())
+    assert img.format == "MPO" and img.mime == "image/jpeg" and img.size == (32, 24)
 
 
 def test_params_ranges():
