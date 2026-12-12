@@ -29,7 +29,7 @@
 
 * スタック `recog-mock-mvp2`（東京）: EC2 g6e.xlarge・EBS gp3 200 GB・SG（インバウンド 0）・IAM ロール / プロファイル（SSM + NGC パラメータ読み取り）、
   SSM パラメータ `/recog-mock-mvp2/ngc-api-key`（SecureString、利用者が登録）。ID はこの PC の `deploy/state/recog-mock-mvp2.env`（git 管理外）。
-* 費用: 稼働中 $2.699/時、停止中は EBS 約 $19.2/月。毎日 22:00 に自動停止。2026-12-12 は約 4 時間稼働。
+* 費用: 稼働中 $2.699/時、停止中は EBS 約 $19.2/月。毎日 22:00 に自動停止。2026-12-12 は 10:58 から稼働（停止→起動の確認で約 6 分停止）。デプロイ済みコミット `eefb3f3`。
 * 設定ファイル: `deploy/aws-mvp2.env`（git 管理外。テンプレートは `cosmos_mvp/ops/aws-mvp2.env.example`）。操作は `RECOG_AWS_ENV=deploy/aws-mvp2.env scripts/aws/recog-aws.sh <command>`。
 
 ## MVP1 の開発状況（2026-12-03）

@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-12T13:43:12+0900",
+  "started": "2026-12-12T14:12:44+0900",
   "steps": [
     {
       "name": "home",
@@ -60,7 +60,7 @@
         {
           "check": "new inference run",
           "ok": true,
-          "detail": "New inference run.\n\nRun 20261212-044321-f99cf1 · 2026-12-12T04:43:21Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.969 s · app 4acf26c8b120\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen.jpg 2400×1600 sha256 314660a022b7…\n\nGrounding outcomes (run 1): both "
+          "detail": "New inference run.\n\nRun 20261212-051252-d6091e · 2026-12-12T05:12:52Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 6.581 s · app eefb3f3b2a45\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen.jpg 2400×1600 sha256 314660a022b7…\n\nGrounding outcomes (run 1): both "
         },
         {
           "check": "fake marking matches the backend",
@@ -85,17 +85,17 @@
         {
           "check": "comparison table lists both targets",
           "ok": true,
-          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (5)\ndetected (3)\nboth\nambiguous\n1\nvehicle\ndetected (2)\ndetected (2)\nboth\nambiguous"
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (4)\ndetected (2)\nboth\nambiguous\n1\nvehicle\ndetected (2)\ndetected (2)\nboth\nambiguous"
         },
         {
           "check": "geometry column filled",
           "ok": true,
-          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (5)\ndetected (3)\nboth\nambiguous\n1\nvehicle\ndetected (2)\ndetected (2)\nboth\nambiguous"
+          "detail": "Grounding comparison (generated − real)\n\nrepeat\n\t\ntarget\n\t\nreal\n\t\ngenerated\n\t\noutcome\n\t\ngeometry\n\t\nIoU\n\t\ndx px\n\t\ndy px\n\t\ndist px\n\t\narea gen/real\n\n\n1\ntraffic sign\ndetected (4)\ndetected (2)\nboth\nambiguous\n1\nvehicle\ndetected (2)\ndetected (2)\nboth\nambiguous"
         },
         {
           "check": "VQA side by side for the 3 questions",
           "ok": true,
-          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nYes\nYes\nanswered\nanswered\n0.104 / 0.084\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\n35\n35\nanswered\nanswered\n0.104 / 0.083\n1\n(free)\nIs the sign partially hidden by another object?\nThe sign in question i"
+          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nYes\nYes\nanswered\nanswered\n0.108 / 0.087\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\n35\n35\nanswered\nanswered\n0.107 / 0.087\n1\n(free)\nIs the sign partially hidden by another object?\nThe sign in question i"
         },
         {
           "check": "zip downloaded with manifest.json",
@@ -105,19 +105,19 @@
         {
           "check": "manifest: fake flag, pair, scene id, params recorded",
           "ok": true,
-          "detail": "{\"run_id\": \"20261212-044321-f99cf1\", \"fake\": false, \"mode\": \"pair\"}"
+          "detail": "{\"run_id\": \"20261212-051252-d6091e\", \"fake\": false, \"mode\": \"pair\"}"
         }
       ],
       "timings": {
-        "run_s": 8.85
+        "run_s": 9.45
       },
       "notes": {
         "pair_same_size_zip": {
-          "name": "20261212-044321-f99cf1.zip",
-          "bytes": 7297582,
+          "name": "20261212-051252-d6091e.zip",
+          "bytes": 7305030,
           "files": 9
         },
-        "run_id": "20261212-044321-f99cf1"
+        "run_id": "20261212-051252-d6091e"
       },
       "screenshots": [
         "03_pair_same_size.png"
@@ -130,7 +130,7 @@
         {
           "check": "new inference run",
           "ok": true,
-          "detail": "New inference run.\n\nRun 20261212-044345-e2db32 · 2026-12-12T04:43:45Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.156 s · app 4acf26c8b120\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×800 sha256 1b158f4697d6…\n\n⚠️ Resolutions differ ([2400"
+          "detail": "New inference run.\n\nRun 20261212-051316-6e6174 · 2026-12-12T05:13:16Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.266 s · app eefb3f3b2a45\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×800 sha256 1b158f4697d6…\n\n⚠️ Resolutions differ ([2400"
         },
         {
           "check": "fake marking matches the backend",
@@ -140,7 +140,7 @@
         {
           "check": "resolution guard shown",
           "ok": true,
-          "detail": "New inference run.\n\nRun 20261212-044345-e2db32 · 2026-12-12T04:43:45Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.156 s · app 4acf26c8b120\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×800 sha256 1b158f4697d6…\n\n⚠️ Resolutions differ ([2400"
+          "detail": "New inference run.\n\nRun 20261212-051316-6e6174 · 2026-12-12T05:13:16Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.266 s · app eefb3f3b2a45\n\nreal: real.jpg 2400×1600 sha256 24a00cbf88e5… · generated: gen_small.jpg 1200×800 sha256 1b158f4697d6…\n\n⚠️ Resolutions differ ([2400"
         },
         {
           "check": "pair-real-image rendered",
@@ -165,7 +165,7 @@
         {
           "check": "VQA side by side for the 3 questions",
           "ok": true,
-          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nYes\nYes\nanswered\nanswered\n0.104 / 0.068\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\n35\n35\nanswered\nanswered\n0.104 / 0.066\n1\n(free)\nIs the sign partially hidden by another object?\nThe sign in question i"
+          "detail": "VQA answers side by side\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nreal answer\n\t\ngenerated answer\n\t\nreal status\n\t\ngen status\n\t\nsec (r/g)\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nYes\nYes\nanswered\nanswered\n0.104 / 0.071\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\n35\n35\nanswered\nanswered\n0.103 / 0.07\n1\n(free)\nIs the sign partially hidden by another object?\nThe sign in question is"
         },
         {
           "check": "zip downloaded with manifest.json",
@@ -175,19 +175,19 @@
         {
           "check": "manifest: fake flag, pair, scene id, params recorded",
           "ok": true,
-          "detail": "{\"run_id\": \"20261212-044345-e2db32\", \"fake\": false, \"mode\": \"pair\"}"
+          "detail": "{\"run_id\": \"20261212-051316-6e6174\", \"fake\": false, \"mode\": \"pair\"}"
         }
       ],
       "timings": {
-        "run_s": 7.42
+        "run_s": 7.55
       },
       "notes": {
         "pair_resolution_guard_zip": {
-          "name": "20261212-044345-e2db32.zip",
-          "bytes": 6330766,
+          "name": "20261212-051316-6e6174.zip",
+          "bytes": 6329656,
           "files": 9
         },
-        "run_id": "20261212-044345-e2db32"
+        "run_id": "20261212-051316-6e6174"
       },
       "screenshots": [
         "03_pair_resolution_guard.png"
@@ -200,7 +200,7 @@
         {
           "check": "new inference run",
           "ok": true,
-          "detail": "New inference run.\n\nRun 20261212-044405-24c5c0 · 2026-12-12T04:44:05Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 3.393 s · app 4acf26c8b120\n\nsingle: real.jpg 2400×1600 sha256 24a00cbf88e5…\n\nStatuses: answered 3, detected 2"
+          "detail": "New inference run.\n\nRun 20261212-051336-ac7b47 · 2026-12-12T05:13:36Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 3.391 s · app eefb3f3b2a45\n\nsingle: real.jpg 2400×1600 sha256 24a00cbf88e5…\n\nStatuses: answered 3, detected 2"
         },
         {
           "check": "boxes image rendered",
@@ -210,12 +210,12 @@
         {
           "check": "boxes table filled",
           "ok": true,
-          "detail": "Boxes (pixels of the original image)\n\nrole\n\t\nrepeat\n\t\ntarget\n\t\nstatus\n\t\n#\n\t\nvalid\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\nnorm [0-1000]\n\t\nissue\n\t\nsec\n\n\nsingle\n1\ntraffic sign\ndetected\n1\ntrue\n566.4\n648\n844.8\n755.2\n[236.0, 405.0, 352.0, 472.0]\n1.957\nsingle\n1\ntraffic sign\ndetected\n2\ntrue\n616.8\n846.4\n686.4\n947.2\n[257.0, 5"
+          "detail": "Boxes (pixels of the original image)\n\nrole\n\t\nrepeat\n\t\ntarget\n\t\nstatus\n\t\n#\n\t\nvalid\n\t\nx1\n\t\ny1\n\t\nx2\n\t\ny2\n\t\nnorm [0-1000]\n\t\nissue\n\t\nsec\n\n\nsingle\n1\ntraffic sign\ndetected\n1\ntrue\n566.4\n648\n844.8\n755.2\n[236.0, 405.0, 352.0, 472.0]\n1.958\nsingle\n1\ntraffic sign\ndetected\n2\ntrue\n616.8\n846.4\n686.4\n947.2\n[257.0, 5"
         },
         {
           "check": "VQA answers listed",
           "ok": true,
-          "detail": "VQA answers\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nstatus\n\t\nanswer\n\t\nsec\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nanswered\nYes\n0.104\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\nanswered\n35\n0.104\n1\n(free)\nIs the sign partially hidden by another object?\nanswered\nThe sign in que"
+          "detail": "VQA answers\n\nrepeat\n\t\nid\n\t\nquestion\n\t\nstatus\n\t\nanswer\n\t\nsec\n\n\n1\nsign.speed_present\nIs there a speed limit sign?\nanswered\nYes\n0.103\n1\nsign.speed_value\nWhat speed limit is indicated by the visible sign?\nanswered\n35\n0.103\n1\n(free)\nIs the sign partially hidden by another object?\nanswered\nThe sign in que"
         },
         {
           "check": "zip offered",
@@ -224,12 +224,12 @@
         }
       ],
       "timings": {
-        "run_s": 5.3
+        "run_s": 5.31
       },
       "notes": {
         "single_zip": {
-          "name": "20261212-044405-24c5c0.zip",
-          "bytes": 5001939,
+          "name": "20261212-051336-ac7b47.zip",
+          "bytes": 5001961,
           "files": 6
         }
       },
@@ -244,12 +244,12 @@
         {
           "check": "the earlier run is listed",
           "ok": true,
-          "detail": "20261212-044321-f99cf1"
+          "detail": "20261212-051252-d6091e"
         },
         {
           "check": "marked as loaded, no inference",
           "ok": true,
-          "detail": "Loaded from a saved run — no inference was run now.\n\nRun 20261212-044321-f99cf1 · 2026-12-12T04:43:21Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 5.969 s · app 4acf26c8b120\n"
+          "detail": "Loaded from a saved run — no inference was run now.\n\nRun 20261212-051252-d6091e · 2026-12-12T05:12:52Z · backend: Cosmos3 Reasoner NIM: nvidia/cosmos3-nano-reasoner · total 6.581 s · app eefb3f3b2a45\n"
         }
       ],
       "timings": {
@@ -267,7 +267,7 @@
         {
           "check": "error toast shown",
           "ok": true,
-          "detail": "Error\n×\nnot a readable image: cannot identify image file <_io.BytesIO object at 0x7598fafa4270>"
+          "detail": "Error\n×\nnot a readable image: cannot identify image file <_io.BytesIO object at 0x7446bf713600>"
         }
       ],
       "timings": {},
@@ -284,5 +284,5 @@
   "client_os": "Windows 11",
   "total": 34,
   "passed": 34,
-  "finished": "2026-12-12T13:44:22+0900"
+  "finished": "2026-12-12T14:13:52+0900"
 }
